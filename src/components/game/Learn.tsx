@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { BigButton } from "@/components/kid/BigButton";
 import { ListenButton } from "@/components/kid/ListenButton";
 import { CitationCard } from "@/components/kid/CitationCard";
+import { Visual } from "@/components/kid/Visual";
 
 export function Learn({ steps, extras, onDone }: { steps: LessonStep[]; extras: ExtraCard[]; onDone: () => void }) {
   const total = steps.length + extras.length;
@@ -35,17 +36,26 @@ export function Learn({ steps, extras, onDone }: { steps: LessonStep[]; extras: 
 
       {step && (
         <article className="flex flex-col items-center gap-3 rounded-[2rem] bg-card p-4 text-center shadow-soft">
-          <img src={step.image} alt={step.title} width={640} height={640} className="aspect-square w-full max-w-72 rounded-3xl object-cover" />
+          <Visual visual={step} alt={step.title} size="lg" />
           <div className="flex items-center gap-2">
             <span className="rounded-full bg-secondary px-3 py-1 text-base font-bold text-secondary-foreground">ধাপ {toBn(index + 1)}</span>
-            <span className={cn("rounded-full px-3 py-1 text-base font-bold", step.kind === "ফরজ" ? "bg-coral text-coral-foreground" : "bg-sky text-sky-foreground")}>
-              {step.kind}
-            </span>
+            {step.kind && (
+              <span
+                className={cn(
+                  "rounded-full px-3 py-1 text-base font-bold",
+                  step.kind === "ফরজ" ? "bg-coral text-coral-foreground" : step.kind === "ওয়াজিব" ? "bg-sun text-sun-foreground" : "bg-sky text-sky-foreground",
+                )}
+              >
+                {step.kind}
+              </span>
+            )}
           </div>
           <h2 className="text-3xl font-extrabold leading-tight">{step.title}</h2>
           <p className="text-xl">{step.text}</p>
           {step.note && <p className="rounded-2xl bg-muted px-4 py-2 text-base font-semibold text-muted-foreground">{step.note}</p>}
           <ListenButton audio={step.audio} />
+          {step.citation && <CitationCard citation={step.citation} />}
+          {step.recitation && <ListenButton audio={step.recitation} label="তিলাওয়াত শোনো" className="bg-primary text-primary-foreground shadow-[0_5px_0_0_var(--primary-deep)]" />}
         </article>
       )}
 
@@ -60,7 +70,7 @@ export function Learn({ steps, extras, onDone }: { steps: LessonStep[]; extras: 
             <ul className="flex w-full flex-col gap-2 text-left">
               {extra.tips.map((tip) => (
                 <li key={tip} className="rounded-2xl bg-sky px-4 py-2 text-lg font-semibold text-sky-foreground">
-                  💧 {tip}
+                  {extra.tipEmoji ?? "🌟"} {tip}
                 </li>
               ))}
             </ul>

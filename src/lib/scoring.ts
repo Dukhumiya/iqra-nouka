@@ -13,3 +13,11 @@ export function misplaced(order: string[], correct: string[]): string[] {
 export function maxScore(roundCount: number, questionCount: number): number {
   return roundCount * 2 + questionCount;
 }
+
+/** One tap of a turn button in "কিবলা খোঁজো". */
+export const QIBLA_STEP = 45;
+
+/** True when the prayer mat points at the landmark; both are degrees, any number of full turns apart. */
+export function facesTarget(angle: number, target: number): boolean {
+  return (((angle - target) % 360) + 360) % 360 === 0;
+}

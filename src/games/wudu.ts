@@ -110,6 +110,7 @@ export const wuduContent: GameContent = {
       title: "পানি বাঁচাই",
       emoji: "💧",
       text: "পানি আল্লাহর নিয়ামত। ওযুর সময় আমরা পানি নষ্ট করি না।",
+      tipEmoji: "💧",
       tips: [
         "কল অল্প করে খুলি।",
         "হাত-মুখ ঘষার সময় কল বন্ধ রাখি।",
@@ -148,9 +149,9 @@ export const wuduContent: GameContent = {
     audio: "wudu-play",
   },
   rounds: [
-    { id: "first", title: "ওযুর শুরুর ধাপ", stepIds: ["niyyah", "bismillah", "hands", "mouth", "nose"] },
-    { id: "last", title: "ওযুর শেষের ধাপ", stepIds: ["face", "arms", "head", "ears", "feet"] },
-    { id: "fard", title: "ওযুর চার ফরজ", stepIds: ["face", "arms", "head", "feet"] },
+    { type: "sort", id: "first", title: "ওযুর শুরুর ধাপ", stepIds: ["niyyah", "bismillah", "hands", "mouth", "nose"] },
+    { type: "sort", id: "last", title: "ওযুর শেষের ধাপ", stepIds: ["face", "arms", "head", "ears", "feet"] },
+    { type: "sort", id: "fard", title: "ওযুর চার ফরজ", stepIds: ["face", "arms", "head", "feet"] },
   ],
   quiz: [
     {

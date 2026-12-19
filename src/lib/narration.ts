@@ -20,7 +20,8 @@ export function stopNarration(): void {
   notify(null);
 }
 
-export function playNarration(id: string): void {
+/** `onEnded` runs only when this clip plays to its end (or cannot load), never when it is stopped. */
+export function playNarration(id: string, onEnded?: () => void): void {
   stopNarration();
   const audio = new Audio(`/audio/${id}.mp3`);
   current = audio;
@@ -29,11 +30,26 @@ export function playNarration(id: string): void {
     if (current === audio) {
       current = null;
       notify(null);
+      onEnded?.();
     }
   };
   audio.addEventListener("ended", done);
   audio.addEventListener("error", done);
   void audio.play().catch(done);
+}
+
+/** Plays clips one after another as one story; started by a single tap. */
+export function playSequence(ids: string[], onDone: () => void, onPart?: (index: number) => void): void {
+  const step = (index: number) => {
+    const id = ids[index];
+    if (id === undefined) {
+      onDone();
+      return;
+    }
+    onPart?.(index);
+    playNarration(id, () => step(index + 1));
+  };
+  step(0);
 }
 
 export function useNarration() {

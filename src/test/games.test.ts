@@ -1,0 +1,107 @@
+import { describe, expect, it } from "vitest";
+import { GAMES, findGame, lessonIndexFor, todaysGame } from "@/games/registry";
+import { LETTERS } from "@/games/letters";
+import { facesTarget } from "@/lib/scoring";
+
+const lessons = GAMES.flatMap((game) => game.lessons.map((lesson) => ({ game: game.id, lesson })));
+
+describe("all ten games", () => {
+  it("are all playable: every game has at least one lesson", () => {
+    expect(GAMES.map((g) => g.id)).toEqual(["wudu", "namaz", "food", "prophets", "letters", "surah", "adab", "dua", "qibla", "sadaqah"]);
+    for (const game of GAMES) expect(game.lessons.length, game.id).toBeGreaterThan(0);
+  });
+
+  it("follow the same structure: steps to learn, something to play, a quiz of 3 to 5 questions, a real-life task", () => {
+    for (const { game, lesson } of lessons) {
+      expect(lesson.steps.length, game).toBeGreaterThan(0);
+      expect(lesson.rounds.length, game).toBeGreaterThan(0);
+      expect(lesson.quiz.length, game).toBeGreaterThanOrEqual(3);
+      expect(lesson.quiz.length, game).toBeLessThanOrEqual(5);
+      expect(lesson.realLife.text.length, game).toBeGreaterThan(0);
+    }
+  });
+
+  it("have answers that exist, and sorting rounds built only from that lesson's steps", () => {
+    for (const { game, lesson } of lessons) {
+      const stepIds = new Set(lesson.steps.map((s) => s.id));
+      for (const q of lesson.quiz) expect(q.options[q.answerIndex], `${game} ${q.question}`).toBeDefined();
+      for (const round of lesson.rounds) {
+        if (round.type === "pick") expect(round.options[round.answerIndex], `${game} ${round.id}`).toBeDefined();
+        if (round.type === "sort") for (const id of round.stepIds) expect(stepIds.has(id), `${game} ${id}`).toBe(true);
+      }
+    }
+  });
+
+  it("give every ayah or hadith its Arabic, Bangla transliteration, meaning and source", () => {
+    for (const { game, lesson } of lessons) {
+      for (const card of [...lesson.steps, ...lesson.extras]) {
+        if (!card.citation) continue;
+        for (const part of [card.citation.arabic, card.citation.transliteration, card.citation.meaning, card.citation.source]) {
+          expect(part.trim().length, `${game} ${card.id}`).toBeGreaterThan(0);
+        }
+      }
+    }
+  });
+
+  it("never show a face emoji", () => {
+    const faces = /[\u{1F600}-\u{1F64F}\u{1F466}-\u{1F478}\u{1F9D0}-\u{1F9DF}]/u;
+    for (const { game, lesson } of lessons) {
+      const emojis = [...lesson.steps.map((s) => s.emoji ?? ""), ...lesson.extras.map((x) => x.emoji), ...lesson.rounds.flatMap((r) => (r.type === "pick" ? r.options.map((o) => o.emoji ?? "") : []))];
+      for (const emoji of emojis) expect(faces.test(emoji), `${game} ${emoji}`).toBe(false);
+    }
+  });
+});
+
+describe("namaz content (Hanafi)", () => {
+  it("marks the fard, wajib parts of salat", () => {
+    const steps = findGame("namaz")?.lessons[0]?.steps ?? [];
+    const kind = (id: string) => steps.find((s) => s.id === id)?.kind;
+    for (const id of ["takbir", "qiyam", "ruku", "sajdah", "qadah"]) expect(kind(id), id).toBe("ফরজ");
+    for (const id of ["qawmah", "jalsa", "salam"]) expect(kind(id), id).toBe("ওয়াজিব");
+  });
+});
+
+describe("surah lessons", () => {
+  it("use a qari's recording for every ayah, never a narration clip", () => {
+    const surah = findGame("surah");
+    expect(surah?.lessons.map((l) => l.steps.length)).toEqual([5, 4]);
+    for (const lesson of surah?.lessons ?? []) {
+      for (const step of lesson.steps) expect(step.recitation, step.id).toMatch(/^qari\/\d{6}$/);
+    }
+  });
+});
+
+describe("letters garden", () => {
+  it("teaches all 28 letters, seven per lesson, each exactly once", () => {
+    expect(LETTERS.length).toBe(28);
+    const taught = (findGame("letters")?.lessons ?? []).flatMap((l) => l.steps.map((s) => s.glyph));
+    expect(taught.length).toBe(28);
+    expect(new Set(taught).size).toBe(28);
+  });
+});
+
+describe("lesson choice", () => {
+  it("gives the next lesson after each finished one and starts again at the end", () => {
+    const letters = findGame("letters");
+    if (!letters) throw new Error("letters game missing");
+    expect([0, 1, 2, 3, 4].map((plays) => lessonIndexFor(letters, plays))).toEqual([0, 1, 2, 3, 0]);
+  });
+
+  it("offers the first unplayed game as today's lesson, then one game per day in turn", () => {
+    expect(todaysGame({}, 0)?.id).toBe("wudu");
+    expect(todaysGame({ wudu: 2 }, 0)?.id).toBe("namaz");
+    const all = Object.fromEntries(GAMES.map((g) => [g.id, 1]));
+    expect(todaysGame(all, 12)?.id).toBe("food");
+    expect(todaysGame(all, 13)?.id).toBe("prophets");
+  });
+});
+
+describe("qibla round", () => {
+  it("is right only when the mat points at the landmark", () => {
+    expect(facesTarget(90, 90)).toBe(true);
+    expect(facesTarget(450, 90)).toBe(true);
+    expect(facesTarget(-270, 90)).toBe(true);
+    expect(facesTarget(135, 90)).toBe(false);
+    expect(facesTarget(270, 90)).toBe(false);
+  });
+});

@@ -29,8 +29,8 @@ function GamePage() {
   const { gameId } = Route.useParams();
   const game = findGame(gameId);
 
-  if (game?.content) {
-    return <GameFlow game={game} content={game.content} />;
+  if (game && game.lessons.length > 0) {
+    return <GameFlow key={game.id} game={game} />;
   }
 
   return (

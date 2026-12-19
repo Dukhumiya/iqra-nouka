@@ -1,0 +1,40 @@
+// Prints every Bangla narration line as JSON: the fixed lines in scripts/narration.json
+// plus the lines derived from the lessons in src/games. Run: bun scripts/narration.ts > /tmp/narration-all.json
+// Qur'an recitation is never generated: those clips are a qari's recordings in public/audio/qari.
+import fixed from "./narration.json";
+import { GAMES } from "../src/games/registry";
+
+const WORDS: Record<string, string> = { "০": "শূন্য", "১": "এক", "২": "দুই", "৩": "তিন", "৪": "চার", "৫": "পাঁচ", "৬": "ছয়", "৭": "সাত", "৮": "আট", "৯": "নয়" };
+const clean = (text: string) =>
+  text
+    .replace(/(?<![০-৯:–])[০-৯](?![০-৯:–])/g, (d) => WORDS[d] ?? d)
+    .replace(/[«»]/g, "")
+    .replace(/…/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+const isSource = (note: string) => /^(সূরা|সহিহ|জামে|সুনান)/.test(note);
+const choices = (options: string[]) =>
+  options.length < 2 ? options.join("") : `${options.slice(0, -1).join(", ")}, নাকি ${options[options.length - 1] ?? ""}?`;
+
+const lines: Record<string, string> = { ...fixed };
+const add = (id: string, text: string) => {
+  if (!(id in lines)) lines[id] = clean(text);
+};
+
+for (const game of GAMES) {
+  if (game.id === "wudu") continue; // written by hand in narration.json
+  for (const lesson of game.lessons) {
+    add(lesson.intro.audio, lesson.intro.say ?? lesson.intro.text);
+    for (const s of lesson.steps) add(s.audio, s.say ?? `${s.title}। ${s.text}${s.note && !isSource(s.note) ? ` ${s.note}` : ""}`);
+    for (const x of lesson.extras) add(x.audio, x.say ?? `${x.title}। ${x.text} ${(x.tips ?? []).join("। ")}`);
+    add(lesson.playIntro.audio, lesson.playIntro.text);
+    for (const r of lesson.rounds) {
+      if (r.type === "pick") add(r.audio, r.say ?? r.prompt);
+      if (r.type === "qibla") add(r.audio, r.say ?? r.hint);
+      if (r.type === "listen") for (const part of r.parts) add(part.audio, part.say);
+    }
+    for (const q of lesson.quiz) add(q.audio, q.say ?? `${q.question} ${choices(q.options)}`);
+    add(lesson.realLife.audio, lesson.realLife.text);
+  }
+}
+console.log(JSON.stringify(lines, null, 2));

@@ -24,6 +24,7 @@ import { playNarration } from "@/lib/narration";
 import { toBn } from "@/lib/bangla";
 import { cn } from "@/lib/utils";
 import { BigButton } from "@/components/kid/BigButton";
+import { Visual } from "@/components/kid/Visual";
 
 type Status = "arranging" | "correct" | "shown";
 
@@ -83,7 +84,7 @@ function SortCard({
         <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-secondary text-lg font-extrabold text-secondary-foreground">
           {toBn(index + 1)}
         </span>
-        <img src={step.image} alt="" width={64} height={64} className="size-16 shrink-0 rounded-2xl object-cover" draggable={false} />
+        <Visual visual={step} size="sm" />
         <span className="min-w-0 flex-1 text-lg font-bold leading-snug">{step.title}</span>
         {!locked && <GripVertical className="size-6 shrink-0 text-muted-foreground" aria-hidden />}
       </div>

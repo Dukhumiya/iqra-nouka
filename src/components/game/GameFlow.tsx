@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Home } from "lucide-react";
-import type { GameContent, GameMeta } from "@/games/types";
+import type { GameMeta } from "@/games/types";
+import { lessonIndexFor } from "@/games/registry";
 import { useProgress } from "@/hooks/use-progress";
 import { canPlayToday, starsFor } from "@/lib/progress";
 import { maxScore, roundPoints } from "@/lib/scoring";
@@ -14,6 +15,9 @@ import { Noor } from "@/components/kid/Noor";
 import { Stars } from "@/components/kid/Stars";
 import { Learn } from "./Learn";
 import { SortRound } from "./SortRound";
+import { PickRound } from "./PickRound";
+import { ListenRound } from "./ListenRound";
+import { QiblaRound } from "./QiblaRound";
 import { Quiz } from "./Quiz";
 import { Goodbye } from "./Goodbye";
 
@@ -29,14 +33,38 @@ const STAGE_LABELS: Record<Stage, string> = {
   real: "বাস্তবে",
 };
 
-export function GameFlow({ game, content }: { game: GameMeta; content: GameContent }) {
+export function GameFlow({ game }: { game: GameMeta }) {
   const { progress, today, ready, finishLesson } = useProgress();
+  // Which lesson of this game the child gets: chosen once, when the saved progress has been read.
+  const [lessonIndex, setLessonIndex] = useState(0);
+  const chosen = useRef(false);
+  const plays = progress.games[game.id]?.plays ?? 0;
+  useEffect(() => {
+    if (ready && !chosen.current) {
+      chosen.current = true;
+      setLessonIndex(lessonIndexFor(game, plays));
+    }
+  }, [ready, game, plays]);
   const [stage, setStage] = useState<Stage>("start");
   const [roundIndex, setRoundIndex] = useState(0);
   const [playPoints, setPlayPoints] = useState(0);
   const [result, setResult] = useState<{ score: number; stars: number } | null>(null);
 
+  const content = game.lessons[lessonIndex];
+  if (!content) return null;
   const total = maxScore(content.rounds.length, content.quiz.length);
+  const lastRound = roundIndex === content.rounds.length - 1;
+
+  function roundDone(firstTry: boolean) {
+    setPlayPoints((p) => p + roundPoints(firstTry));
+    if (lastRound) {
+      goTo("quiz");
+    } else {
+      stopNarration();
+      setRoundIndex((i) => i + 1);
+      window.scrollTo({ top: 0 });
+    }
+  }
 
   function goTo(next: Stage) {
     stopNarration();
@@ -85,6 +113,11 @@ export function GameFlow({ game, content }: { game: GameMeta; content: GameConte
           <h1 className="text-4xl font-extrabold">
             {game.title} <span aria-hidden>{game.emoji}</span>
           </h1>
+          {game.lessons.length > 1 && content.lessonTitle && (
+            <p className="rounded-full bg-secondary px-4 py-1 text-lg font-bold text-secondary-foreground">
+              পাঠ {toBn(lessonIndex + 1)} / {toBn(game.lessons.length)}: {content.lessonTitle}
+            </p>
+          )}
           <p className="text-xl">{content.intro.text}</p>
           <ListenButton audio={content.intro.audio} />
           <BigButton onClick={() => goTo("learn")} className="mt-auto">
@@ -104,22 +137,24 @@ export function GameFlow({ game, content }: { game: GameMeta; content: GameConte
             <p className="text-lg font-semibold">{content.playIntro.text}</p>
             <ListenButton audio={content.playIntro.audio} />
           </div>
-          <SortRound
-            key={round.id}
-            title={round.title}
-            steps={round.stepIds.flatMap((id) => content.steps.filter((s) => s.id === id))}
-            isLast={roundIndex === content.rounds.length - 1}
-            onDone={(firstTry) => {
-              setPlayPoints((p) => p + roundPoints(firstTry));
-              if (roundIndex === content.rounds.length - 1) {
-                goTo("quiz");
-              } else {
-                stopNarration();
-                setRoundIndex((i) => i + 1);
-                window.scrollTo({ top: 0 });
-              }
-            }}
-          />
+          {content.reward && (
+            <p className="rounded-3xl bg-card px-4 py-3 text-center text-xl font-bold shadow-soft" data-testid="reward">
+              {content.reward.label}: <span aria-hidden>{roundIndex === 0 ? "…" : content.reward.emoji.repeat(roundIndex)}</span>
+              <span className="sr-only">{toBn(roundIndex)}টি</span>
+            </p>
+          )}
+          {round.type === "sort" && (
+            <SortRound
+              key={round.id}
+              title={round.title}
+              steps={round.stepIds.flatMap((id) => content.steps.filter((s) => s.id === id))}
+              isLast={lastRound}
+              onDone={roundDone}
+            />
+          )}
+          {round.type === "pick" && <PickRound key={round.id} round={round} isLast={lastRound} onDone={roundDone} />}
+          {round.type === "listen" && <ListenRound key={round.id} round={round} isLast={lastRound} onDone={roundDone} />}
+          {round.type === "qibla" && <QiblaRound key={round.id} round={round} isLast={lastRound} onDone={roundDone} />}
         </section>
       )}
 

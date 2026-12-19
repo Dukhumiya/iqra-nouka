@@ -7,15 +7,24 @@ export type Citation = {
   source: string;
 };
 
-export type LessonStep = {
+export type StepKind = "ফরজ" | "ওয়াজিব" | "সুন্নত";
+
+/** A card's picture: a drawing, one large Arabic glyph, or an emoji (never a face). */
+export type Visual = { image?: string; glyph?: string; emoji?: string };
+
+export type LessonStep = Visual & {
   id: string;
   title: string;
-  /** e.g. ফরজ / সুন্নত */
-  kind: "ফরজ" | "সুন্নত";
+  kind?: StepKind;
   text: string;
   note?: string;
-  image: string;
+  /** Bangla narration clip id. */
   audio: string;
+  /** Narration wording when it differs from title + text. */
+  say?: string;
+  citation?: Citation;
+  /** A real qari's recording (clip id under /audio). Never an AI voice. */
+  recitation?: string;
 };
 
 export type ExtraCard = {
@@ -24,33 +33,47 @@ export type ExtraCard = {
   emoji: string;
   text: string;
   tips?: string[];
+  tipEmoji?: string;
   audio: string;
+  say?: string;
   citation?: Citation;
 };
 
-export type SortRound = {
-  id: string;
-  title: string;
-  /** Step ids in the correct order. */
-  stepIds: string[];
-};
+export type PickOption = Visual & { label: string };
+
+export type PlayRound =
+  /** Drag the steps into the right order. */
+  | { type: "sort"; id: string; title: string; stepIds: string[] }
+  /** Tap the one right card. */
+  | { type: "pick"; id: string; prompt: string; audio: string; say?: string; options: PickOption[]; answerIndex: number; explain: string }
+  /** Screen-off audio story: the screen dims and only the voice plays. */
+  | { type: "listen"; id: string; title: string; text: string; parts: { audio: string; say: string }[] }
+  /** Turn the prayer mat toward the landmark (degrees clockwise from the top of the scene). */
+  | { type: "qibla"; id: string; title: string; hint: string; audio: string; say?: string; target: number; landmark: "kaaba" | "sunset" };
 
 export type QuizQuestion = {
   id: string;
   question: string;
+  /** Optional large Arabic glyph shown with the question. */
+  glyph?: string;
   options: string[];
   answerIndex: number;
   /** Shown kindly after answering. */
   explain: string;
   audio: string;
+  say?: string;
 };
 
 export type GameContent = {
-  intro: { text: string; audio: string; image: string };
+  /** Shown as "পাঠ: …" when a game has several lessons. */
+  lessonTitle?: string;
+  intro: { text: string; audio: string; image: string; say?: string };
   steps: LessonStep[];
   extras: ExtraCard[];
   playIntro: { text: string; audio: string };
-  rounds: SortRound[];
+  /** Something the child collects, one per finished round (e.g. coins for the sadaqah box). */
+  reward?: { emoji: string; label: string };
+  rounds: PlayRound[];
   quiz: QuizQuestion[];
   realLife: { text: string; audio: string };
 };
@@ -62,5 +85,6 @@ export type GameMeta = {
   emoji: string;
   /** Tile colour token classes. */
   tile: string;
-  content?: GameContent;
+  /** One or more lessons; the child gets the next one each time a lesson is finished. */
+  lessons: GameContent[];
 };

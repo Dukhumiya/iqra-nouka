@@ -1,11 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Lock } from "lucide-react";
 import { GoodbyeCard } from "@/components/game/Goodbye";
 import { bigButtonClass } from "@/components/kid/BigButton";
 import { ListenButton } from "@/components/kid/ListenButton";
 import { Noor } from "@/components/kid/Noor";
 import { Stars } from "@/components/kid/Stars";
-import { GAMES, TODAYS_LESSON_ID, findGame } from "@/games/registry";
+import { GAMES, lessonFor, todaysGame } from "@/games/registry";
 import { useProgress } from "@/hooks/use-progress";
 import { DAILY_LESSON_LIMIT, canPlayToday, lessonsDoneToday } from "@/lib/progress";
 import { toBn } from "@/lib/bangla";
@@ -13,7 +12,7 @@ import { cn } from "@/lib/utils";
 
 const TITLE = "নূরের পাঠশালা — ছোটদের ইসলামিক শেখার খেলা";
 const DESCRIPTION =
-  "৪–৮ বছরের বাংলাভাষী মুসলিম শিশুদের জন্য খেলতে খেলতে শেখা: ওযু, নামাজ, দোয়া, আদব। বিজ্ঞাপন নেই, বাদ্যযন্ত্র নেই।";
+  "৪–৮ বছরের বাংলাভাষী মুসলিম শিশুদের জন্য খেলতে খেলতে শেখা: ওযু, নামাজ, সূরা, দোয়া, আদবসহ ১০টি খেলা। বিজ্ঞাপন নেই, বাদ্যযন্ত্র নেই।";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -31,7 +30,11 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   const { progress, today, ready } = useProgress();
-  const lesson = findGame(TODAYS_LESSON_ID);
+  const playsById = Object.fromEntries(Object.entries(progress.games).map(([id, record]) => [id, record.plays]));
+  // `today` is empty until the device's saved progress has been read.
+  const dayNumber = today ? Math.floor(Date.parse(today) / 86_400_000) : 0;
+  const lesson = todaysGame(playsById, dayNumber);
+  const lessonContent = lesson && lessonFor(lesson, playsById[lesson.id] ?? 0);
   const done = lessonsDoneToday(progress, today);
   const restTime = ready && !canPlayToday(progress, today);
 
@@ -60,9 +63,9 @@ function Index() {
         {restTime ? (
           <GoodbyeCard />
         ) : (
-          lesson?.content && (
+          lesson && lessonContent && (
             <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 rounded-[2rem] bg-primary p-4 text-primary-foreground shadow-soft">
-              <img src={lesson.content.intro.image} alt="" width={640} height={640} className="size-28 rounded-3xl object-cover" />
+              <img src={lessonContent.intro.image} alt="" width={640} height={640} className="size-28 rounded-3xl object-cover" />
               <div className="flex min-w-0 flex-col gap-2">
                 <h3 className="text-3xl font-extrabold leading-tight">{lesson.title}</h3>
                 <p className="text-lg">{lesson.tagline}</p>
@@ -81,7 +84,7 @@ function Index() {
         </h2>
         <ul className="grid grid-cols-2 gap-3">
           {GAMES.map((game) => {
-            const open = Boolean(game.content) && !restTime;
+            const open = !restTime;
             const stars = progress.games[game.id]?.bestStars ?? 0;
             const body = (
               <>
@@ -89,13 +92,7 @@ function Index() {
                   {game.emoji}
                 </span>
                 <span className="text-xl font-extrabold leading-tight">{game.title}</span>
-                {game.content ? (
-                  <Stars count={stars} size="sm" />
-                ) : (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-card/80 px-3 py-1 text-sm font-bold text-muted-foreground">
-                    <Lock className="size-3.5" aria-hidden /> শীঘ্রই আসছে
-                  </span>
-                )}
+                <Stars count={stars} size="sm" />
               </>
             );
             const tile = cn("flex h-full min-h-40 flex-col items-center justify-center gap-2 rounded-[2rem] p-3 text-center", game.tile);
@@ -110,7 +107,7 @@ function Index() {
                     {body}
                   </Link>
                 ) : (
-                  <div className={cn(tile, !game.content && "opacity-70")}>{body}</div>
+                  <div className={tile}>{body}</div>
                 )}
               </li>
             );

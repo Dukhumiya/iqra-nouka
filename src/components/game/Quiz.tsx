@@ -43,6 +43,11 @@ export function Quiz({ questions, onDone }: { questions: QuizQuestion[]; onDone:
         প্রশ্ন {toBn(index + 1)} / {toBn(questions.length)}
       </p>
       <div className="rounded-3xl bg-card p-5 text-center shadow-soft">
+        {question.glyph && (
+          <p lang="ar" dir="rtl" className="font-arabic pb-6 text-[6rem] leading-none text-primary-deep">
+            {question.glyph}
+          </p>
+        )}
         <h2 className="text-2xl font-extrabold leading-snug">{question.question}</h2>
         <ListenButton audio={question.audio} label="প্রশ্ন শোনো" className="mt-4" />
       </div>

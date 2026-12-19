@@ -35,3 +35,6 @@ use the editor.
 - Until that Supabase is connected, progress and scores are kept on the device only (`src/lib/progress.ts`). Why: no database in this phase.
 - Fonts (`public/fonts`, declared in `src/styles.css`), images and audio are bundled in the repo (no CDN, analytics or ad scripts). Why: children's privacy, no third-party requests.
 - Each game is a data module in `src/games/` rendered by the shared flow in `src/components/game/` (start → learn → play → quiz → score → real-life task). Why: all 10 games share one structure.
+- A game is a list of lessons built with `defineLesson` (`src/games/define.ts`); play rounds are one of the kinds in `PlayRound` (`src/games/types.ts`), each with its own component in `src/components/game/`. Why: new games add data, not new flows.
+- Bangla narration text is derived from the lesson data by `scripts/narration.ts` (fixed lines in `scripts/narration.json`); clips are `public/audio/<id>.mp3`. Why: text on screen and voice never drift apart.
+- Qur'an recitation clips are a qari's recordings in `public/audio/qari/`, referenced by a step's `recitation`; narration text must not contain Qur'an wording to be recited. Why: owner's rule, tilawat is never an AI voice.

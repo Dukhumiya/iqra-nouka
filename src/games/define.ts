@@ -1,0 +1,36 @@
+import type { ExtraCard, GameContent, LessonStep, PlayRound, QuizQuestion } from "./types";
+
+// Lessons are written without clip ids; this fills them in from the lesson key,
+// and scripts/narration.ts derives every Bangla narration line from the same data.
+type NoAudio<T> = Omit<T, "audio"> & { audio?: string };
+type Round<K extends PlayRound["type"]> = Extract<PlayRound, { type: K }>;
+export type RawRound = Round<"sort"> | Round<"listen"> | NoAudio<Round<"pick">> | NoAudio<Round<"qibla">>;
+
+export type RawLesson = {
+  lessonTitle?: string;
+  intro: { text: string; image: string; say?: string };
+  steps: NoAudio<LessonStep>[];
+  extras?: NoAudio<ExtraCard>[];
+  playIntro: string;
+  reward?: { emoji: string; label: string };
+  rounds: RawRound[];
+  quiz: (Omit<QuizQuestion, "audio" | "id"> & { audio?: string })[];
+  realLife: string;
+};
+
+export function defineLesson(key: string, raw: RawLesson): GameContent {
+  return {
+    ...(raw.lessonTitle ? { lessonTitle: raw.lessonTitle } : {}),
+    intro: { ...raw.intro, audio: `${key}-start` },
+    steps: raw.steps.map((s) => ({ ...s, audio: s.audio ?? `${key}-s-${s.id}` })),
+    extras: (raw.extras ?? []).map((x) => ({ ...x, audio: x.audio ?? `${key}-x-${x.id}` })),
+    playIntro: { text: raw.playIntro, audio: `${key}-play` },
+    ...(raw.reward ? { reward: raw.reward } : {}),
+    rounds: raw.rounds.map((r): PlayRound => {
+      if (r.type === "pick" || r.type === "qibla") return { ...r, audio: r.audio ?? `${key}-p-${r.id}` };
+      return r;
+    }),
+    quiz: raw.quiz.map((q, i) => ({ ...q, id: `q${i + 1}`, audio: q.audio ?? `${key}-q${i + 1}` })),
+    realLife: { text: raw.realLife, audio: `${key}-real` },
+  };
+}
