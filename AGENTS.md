@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Database and login live in the owner's own Supabase account, never Lovable Cloud; code is hosted on GitHub and deployed to Cloudflare Pages/Workers. Why: owner's stated stack.
+- Until that Supabase is connected, progress and scores are kept on the device only (`src/lib/progress.ts`). Why: no database in this phase.
+- Fonts (`public/fonts`, declared in `src/styles.css`), images and audio are bundled in the repo (no CDN, analytics or ad scripts). Why: children's privacy, no third-party requests.
+- Each game is a data module in `src/games/` rendered by the shared flow in `src/components/game/` (start → learn → play → quiz → score → real-life task). Why: all 10 games share one structure.

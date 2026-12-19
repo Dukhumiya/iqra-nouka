@@ -1,0 +1,91 @@
+// Progress and scores are kept on the device only (no database in this phase).
+
+/** How many lessons a child may finish in one day (anti-addiction rule). */
+export const DAILY_LESSON_LIMIT = 3;
+
+const STORAGE_KEY = "noor-progress-v1";
+
+export type GameRecord = {
+  bestStars: number;
+  bestScore: number;
+  plays: number;
+};
+
+export type Progress = {
+  day: string;
+  lessonsToday: number;
+  games: Record<string, GameRecord>;
+};
+
+export function emptyProgress(): Progress {
+  return { day: "", lessonsToday: 0, games: {} };
+}
+
+/** Local calendar day, e.g. "2026-12-19". */
+export function dayKey(date: Date): string {
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return `${date.getFullYear()}-${m}-${d}`;
+}
+
+export function lessonsDoneToday(progress: Progress, today: string): number {
+  return progress.day === today ? progress.lessonsToday : 0;
+}
+
+export function canPlayToday(progress: Progress, today: string): boolean {
+  return lessonsDoneToday(progress, today) < DAILY_LESSON_LIMIT;
+}
+
+/** Every finished lesson earns at least one star, so no child leaves discouraged. */
+export function starsFor(score: number, maxScore: number): 1 | 2 | 3 {
+  if (maxScore <= 0) return 1;
+  const ratio = score / maxScore;
+  if (ratio >= 0.85) return 3;
+  if (ratio >= 0.5) return 2;
+  return 1;
+}
+
+export function recordLesson(
+  progress: Progress,
+  gameId: string,
+  score: number,
+  stars: number,
+  today: string,
+): Progress {
+  const previous = progress.games[gameId];
+  return {
+    day: today,
+    lessonsToday: lessonsDoneToday(progress, today) + 1,
+    games: {
+      ...progress.games,
+      [gameId]: {
+        bestStars: Math.max(previous?.bestStars ?? 0, stars),
+        bestScore: Math.max(previous?.bestScore ?? 0, score),
+        plays: (previous?.plays ?? 0) + 1,
+      },
+    },
+  };
+}
+
+export function loadProgress(): Progress {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return emptyProgress();
+    const parsed = JSON.parse(raw) as Partial<Progress>;
+    return {
+      day: typeof parsed.day === "string" ? parsed.day : "",
+      lessonsToday: typeof parsed.lessonsToday === "number" ? parsed.lessonsToday : 0,
+      games: parsed.games && typeof parsed.games === "object" ? parsed.games : {},
+    };
+  } catch {
+    return emptyProgress();
+  }
+}
+
+export function saveProgress(progress: Progress): void {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+  } catch {
+    // Storage can be unavailable (private mode); the lesson still works.
+  }
+}

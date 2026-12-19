@@ -1,0 +1,167 @@
+import { useState } from "react";
+import { Link } from "@tanstack/react-router";
+import { Home } from "lucide-react";
+import type { GameContent, GameMeta } from "@/games/types";
+import { useProgress } from "@/hooks/use-progress";
+import { canPlayToday, starsFor } from "@/lib/progress";
+import { maxScore, roundPoints } from "@/lib/scoring";
+import { stopNarration } from "@/lib/narration";
+import { toBn } from "@/lib/bangla";
+import { cn } from "@/lib/utils";
+import { BigButton, bigButtonClass } from "@/components/kid/BigButton";
+import { ListenButton } from "@/components/kid/ListenButton";
+import { Noor } from "@/components/kid/Noor";
+import { Stars } from "@/components/kid/Stars";
+import { Learn } from "./Learn";
+import { SortRound } from "./SortRound";
+import { Quiz } from "./Quiz";
+import { Goodbye } from "./Goodbye";
+
+// Every game follows the same flow.
+const STAGES = ["start", "learn", "play", "quiz", "score", "real"] as const;
+type Stage = (typeof STAGES)[number];
+const STAGE_LABELS: Record<Stage, string> = {
+  start: "শুরু",
+  learn: "শেখা",
+  play: "খেলা",
+  quiz: "কুইজ",
+  score: "তারা",
+  real: "বাস্তবে",
+};
+
+export function GameFlow({ game, content }: { game: GameMeta; content: GameContent }) {
+  const { progress, today, ready, finishLesson } = useProgress();
+  const [stage, setStage] = useState<Stage>("start");
+  const [roundIndex, setRoundIndex] = useState(0);
+  const [playPoints, setPlayPoints] = useState(0);
+  const [result, setResult] = useState<{ score: number; stars: number } | null>(null);
+
+  const total = maxScore(content.rounds.length, content.quiz.length);
+
+  function goTo(next: Stage) {
+    stopNarration();
+    setStage(next);
+    window.scrollTo({ top: 0 });
+  }
+
+  // The daily limit is checked when a lesson starts, so a lesson in progress is never cut off.
+  if (ready && stage === "start" && !canPlayToday(progress, today)) {
+    return <Goodbye />;
+  }
+
+  const round = content.rounds[roundIndex];
+  const stageIndex = STAGES.indexOf(stage);
+
+  return (
+    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-4 px-4 pb-10 pt-4">
+      <header className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3">
+        <Link
+          to="/"
+          onClick={() => stopNarration()}
+          aria-label="হোমে ফিরি"
+          className="flex size-12 items-center justify-center rounded-2xl border-2 border-border bg-card text-primary-deep"
+        >
+          <Home className="size-6" aria-hidden />
+        </Link>
+        <ol className="flex min-w-0 items-center gap-1" aria-label="পাঠের ধাপ">
+          {STAGES.map((s, i) => (
+            <li
+              key={s}
+              aria-current={s === stage ? "step" : undefined}
+              className={cn(
+                "min-w-0 flex-1 truncate rounded-full px-1 py-1.5 text-center text-sm font-bold",
+                i === stageIndex ? "bg-primary text-primary-foreground" : i < stageIndex ? "bg-secondary text-secondary-foreground" : "bg-muted text-muted-foreground",
+              )}
+            >
+              {STAGE_LABELS[s]}
+            </li>
+          ))}
+        </ol>
+      </header>
+
+      {stage === "start" && (
+        <section className="flex flex-1 flex-col items-center gap-4 text-center">
+          <img src={content.intro.image} alt="" width={640} height={640} fetchPriority="high" className="aspect-square w-full max-w-64 rounded-[2rem] object-cover shadow-soft" />
+          <h1 className="text-4xl font-extrabold">
+            {game.title} <span aria-hidden>{game.emoji}</span>
+          </h1>
+          <p className="text-xl">{content.intro.text}</p>
+          <ListenButton audio={content.intro.audio} />
+          <BigButton onClick={() => goTo("learn")} className="mt-auto">
+            শুরু করি
+          </BigButton>
+        </section>
+      )}
+
+      {stage === "learn" && <Learn steps={content.steps} extras={content.extras} onDone={() => goTo("play")} />}
+
+      {stage === "play" && round && (
+        <section className="flex flex-col gap-3">
+          <div className="flex flex-col items-center gap-2 rounded-3xl bg-secondary p-4 text-center text-secondary-foreground">
+            <p className="text-base font-bold">
+              খেলা {toBn(roundIndex + 1)} / {toBn(content.rounds.length)}
+            </p>
+            <p className="text-lg font-semibold">{content.playIntro.text}</p>
+            <ListenButton audio={content.playIntro.audio} />
+          </div>
+          <SortRound
+            key={round.id}
+            title={round.title}
+            steps={round.stepIds.flatMap((id) => content.steps.filter((s) => s.id === id))}
+            isLast={roundIndex === content.rounds.length - 1}
+            onDone={(firstTry) => {
+              setPlayPoints((p) => p + roundPoints(firstTry));
+              if (roundIndex === content.rounds.length - 1) {
+                goTo("quiz");
+              } else {
+                stopNarration();
+                setRoundIndex((i) => i + 1);
+                window.scrollTo({ top: 0 });
+              }
+            }}
+          />
+        </section>
+      )}
+
+      {stage === "quiz" && (
+        <Quiz
+          questions={content.quiz}
+          onDone={(correctCount) => {
+            const score = playPoints + correctCount;
+            const stars = starsFor(score, total);
+            setResult({ score, stars });
+            finishLesson(game.id, score, stars);
+            goTo("score");
+          }}
+        />
+      )}
+
+      {stage === "score" && result && (
+        <section className="flex flex-1 flex-col items-center gap-4 text-center">
+          <Stars count={result.stars} size="lg" animate />
+          <h1 className="text-4xl font-extrabold">আলহামদুলিল্লাহ!</h1>
+          <p className="text-2xl font-bold">তুমি খুব সুন্দর শিখেছ।</p>
+          <p className="rounded-3xl bg-card px-6 py-4 text-xl font-semibold shadow-soft">
+            তোমার স্কোর: <span className="text-3xl font-extrabold text-primary-deep">{toBn(result.score)}</span> / {toBn(total)}
+          </p>
+          <ListenButton audio="score" />
+          <BigButton onClick={() => goTo("real")} className="mt-auto">
+            এরপর কী?
+          </BigButton>
+        </section>
+      )}
+
+      {stage === "real" && (
+        <section className="flex flex-1 flex-col items-center gap-4 text-center">
+          <Noor className="w-36" />
+          <h1 className="text-3xl font-extrabold">এখন বাস্তবে করো</h1>
+          <p className="rounded-[2rem] bg-sun px-6 py-5 text-2xl font-bold text-sun-foreground">{content.realLife.text}</p>
+          <ListenButton audio={content.realLife.audio} />
+          <Link to="/" onClick={() => stopNarration()} className={bigButtonClass("primary", "mt-auto")}>
+            হোমে ফিরি
+          </Link>
+        </section>
+      )}
+    </main>
+  );
+}
