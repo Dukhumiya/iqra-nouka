@@ -72,6 +72,13 @@ export function lessonLines(lesson: Lesson): Line[] {
     if (r.type === "pick") add(r.audio, r.say ?? r.prompt);
     if (r.type === "qibla") add(r.audio, r.say ?? r.hint);
     if (r.type === "listen") for (const part of r.parts) add(part.audio, part.say);
+    if (r.type === "match" || r.type === "colour" || r.type === "maze" || r.type === "find") {
+      add(r.audio, r.say ?? r.prompt);
+      add(r.doneAudio, r.done);
+    }
+    if (r.type === "match") for (const pair of r.pairs) add(pair.audio, pair.say);
+    if (r.type === "find")
+      for (const tile of r.tiles) if (tile.hidden) add(tile.hidden.audio, tile.hidden.say);
   }
   for (const q of lesson.quiz) add(q.audio, q.say ?? `${q.question} ${choices(q.options)}`);
   add(lesson.realLife.audio, lesson.realLife.text);

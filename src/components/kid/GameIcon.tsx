@@ -38,6 +38,151 @@ const STAR = "M0-7l2 4.3 4.7.6-3.4 3.3.8 4.7L0 3.6l-4.1 2.3.8-4.7-3.4-3.3 4.7-.6
 const SPARKLE = "M0-7l1.8 5.2L7 0 1.8 1.8 0 7l-1.8-5.2L-7 0l5.2-1.8Z";
 
 const ICONS: Record<string, { tone: string; art: ReactNode }> = {
+  "memory-cards": {
+    tone: "bg-sky-light",
+    art: (
+      <>
+        <rect x="5" y="12" width="25" height="40" rx="6" className="fill-river" />
+        <g transform="translate(17.5 32) scale(1.15)">
+          <path d={STAR} className="fill-card" />
+        </g>
+        <rect x="34" y="12" width="25" height="40" rx="6" className="fill-card" />
+        <path d="M38.5 41a8 8 0 0 1 16 0Z" className="fill-dawn" />
+        <rect x="38.5" y="41" width="16" height="6" rx="1.5" className="fill-dawn-deep" />
+        <circle cx="46.5" cy="29.5" r="2" className="fill-dawn-deep" />
+      </>
+    ),
+  },
+  "day-order": {
+    tone: "bg-dawn-light",
+    art: (
+      <>
+        <circle cx="15" cy="42" r="10" className="fill-dawn" />
+        <circle cx="15" cy="42" r="5" className="fill-dawn-deep" opacity=".45" />
+        <circle cx="47" cy="42" r="10" className="fill-river-deep" />
+        <circle cx="51.5" cy="38.5" r="8.5" className="fill-dawn-light" />
+        <path
+          d="M15 26C22 12 40 12 47 26"
+          fill="none"
+          className="stroke-river"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeDasharray="1 6"
+        />
+        <g className="fill-river">
+          <circle cx="20" cy="19" r="3" />
+          <circle cx="31" cy="14" r="3" />
+          <circle cx="42" cy="19" r="3" />
+        </g>
+      </>
+    ),
+  },
+  "pattern-colour": {
+    tone: "bg-lotus-light",
+    art: (
+      <>
+        <rect x="4" y="4" width="56" height="56" rx="10" className="fill-lotus" />
+        <path
+          d="M32.0 7.0L39.3 14.3L49.7 14.3L49.7 24.7L57.0 32.0L49.7 39.3L49.7 49.7L39.3 49.7L32.0 57.0L24.7 49.7L14.3 49.7L14.3 39.3L7.0 32.0L14.3 24.7L14.3 14.3L24.7 14.3Z"
+          className="fill-card"
+        />
+        <path
+          d="M24.7 14.3L32.0 7.0L39.3 14.3Z M39.3 49.7L32.0 57.0L24.7 49.7Z"
+          className="fill-dawn"
+        />
+        <path
+          d="M39.3 14.3L49.7 14.3L49.7 24.7Z M24.7 49.7L14.3 49.7L14.3 39.3Z"
+          className="fill-sky"
+        />
+        <circle cx="32" cy="32" r="7" className="fill-lotus-light" />
+      </>
+    ),
+  },
+  "moon-sky": {
+    tone: "bg-sky-light",
+    art: (
+      <>
+        <rect x="4" y="12" width="56" height="40" rx="12" className="fill-river-deep" />
+        <circle cx="16" cy="32" r="7.5" className="fill-dawn-light" />
+        <circle cx="19.5" cy="29.5" r="6.5" className="fill-river-deep" />
+        <path d="M32 24.5a7.5 7.5 0 0 1 0 15Z" className="fill-dawn-light" />
+        <circle cx="48" cy="32" r="7.5" className="fill-dawn-light" />
+      </>
+    ),
+  },
+  "honest-shop": {
+    tone: "bg-paddy-light",
+    art: (
+      <>
+        <rect x="30" y="12" width="4" height="40" rx="2" className="fill-river-deep" />
+        <rect x="19" y="50" width="26" height="7" rx="3.5" className="fill-river-deep" />
+        <rect x="8" y="14" width="48" height="4.5" rx="2.25" className="fill-river" />
+        <circle cx="32" cy="16" r="4.5" className="fill-dawn" />
+        <path
+          d="M13 18 6 36M13 18l7 18M51 18l-7 18M51 18l7 18"
+          fill="none"
+          className="stroke-river"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+        />
+        <path d="M3 36h20a10 8 0 0 1-20 0ZM41 36h20a10 8 0 0 1-20 0Z" className="fill-dawn" />
+      </>
+    ),
+  },
+  "halal-kitchen": {
+    tone: "bg-dawn-light",
+    art: (
+      <>
+        <path
+          d="M32 4c-5 4 5 7 0 12"
+          fill="none"
+          className="stroke-river"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          opacity=".55"
+        />
+        <circle cx="20" cy="29" r="8" className="fill-lotus" />
+        <ellipse cx="36" cy="28" rx="10" ry="6.5" className="fill-dawn" />
+        <path d="M44 30c0-8 5-12 13-12 0 8-5 12-13 12Z" className="fill-paddy" />
+        <path d="M6 33h52a26 24 0 0 1-52 0Z" className="fill-river" />
+        <rect x="22" y="54" width="20" height="5" rx="2.5" className="fill-river-deep" />
+      </>
+    ),
+  },
+  "masjid-maze": {
+    tone: "bg-river-light",
+    art: (
+      <>
+        <rect x="6" y="6" width="52" height="52" rx="8" className="fill-card" />
+        <path
+          d="M8 8h48v48H8ZM8 24h16M24 24v16M40 8v16M40 40h16M24 56V48M40 40v-4"
+          fill="none"
+          className="stroke-river"
+          strokeWidth="4.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <circle cx="16" cy="48" r="5" className="fill-dawn" />
+        <path d="M43 20a5.5 5.5 0 0 1 11 0Z" className="fill-dawn-deep" />
+        <circle cx="48.5" cy="12.5" r="1.5" className="fill-dawn-deep" />
+      </>
+    ),
+  },
+  "hidden-stars": {
+    tone: "bg-paddy-light",
+    art: (
+      <>
+        <g transform="translate(44 17) scale(2)">
+          <path d={STAR} className="fill-dawn" />
+        </g>
+        <circle cx="38" cy="40" r="15" className="fill-paddy-deep" opacity=".55" />
+        <circle cx="19" cy="42" r="14" className="fill-paddy" />
+        <circle cx="33" cy="33" r="13" className="fill-paddy" />
+        <circle cx="45" cy="46" r="12" className="fill-paddy" />
+        <rect x="6" y="50" width="52" height="8" rx="4" className="fill-paddy-deep" />
+      </>
+    ),
+  },
   "bangla-vowels": {
     tone: "bg-paddy-light",
     art: (

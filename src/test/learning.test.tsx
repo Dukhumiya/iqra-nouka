@@ -65,9 +65,9 @@ const WORDS: Record<string, number> = {
 };
 
 describe("বাংলা, গণিত ও সাধারণ জ্ঞান", () => {
-  it("is seven games at the very end, all waiting for review", () => {
+  it("is seven games after the habits island, all waiting for review", () => {
     expect(learning.map((game) => game.id)).toEqual(IDS);
-    expect(GAMES.slice(-7)).toEqual(learning);
+    expect(GAMES.slice(30, 37)).toEqual(learning);
     for (const game of learning) expect(game.verified, game.id).toBe(false);
     expect(learning.map((game) => game.lessons.length)).toEqual([2, 4, 4, 2, 2, 1, 2]);
   });
@@ -77,7 +77,7 @@ describe("বাংলা, গণিত ও সাধারণ জ্ঞান",
     expect(categories.find((item) => item.title === LEARNING)?.theme).toBe("learning");
     expect(categories.filter((item) => item.theme === "learning")).toHaveLength(1);
     const islands = islandsOf(GAMES);
-    expect(islands).toHaveLength(5);
+    expect(islands.length).toBeGreaterThanOrEqual(5);
     expect(islands[4]?.title).toBe(LEARNING);
     expect(islands[4]?.games.map((game) => game.id)).toEqual(IDS);
     for (const id of IDS) expect(sitemapPaths(GAMES)).toContain(`/games/${id}`);

@@ -29,6 +29,10 @@ import { SortRound } from "./SortRound";
 import { PickRound } from "./PickRound";
 import { ListenRound } from "./ListenRound";
 import { QiblaRound } from "./QiblaRound";
+import { MatchRound } from "./MatchRound";
+import { ColourRound } from "./ColourRound";
+import { MazeRound } from "./MazeRound";
+import { FindRound } from "./FindRound";
 import { Quiz } from "./Quiz";
 import { BreakCard } from "./BreakCard";
 
@@ -202,6 +206,18 @@ export function GameFlow({ game }: { game: GameMeta }) {
           )}
           {round.type === "qibla" && (
             <QiblaRound key={round.id} round={round} isLast={lastRound} onDone={roundDone} />
+          )}
+          {round.type === "match" && (
+            <MatchRound key={round.id} round={round} isLast={lastRound} onDone={roundDone} />
+          )}
+          {round.type === "colour" && (
+            <ColourRound key={round.id} round={round} isLast={lastRound} onDone={roundDone} />
+          )}
+          {round.type === "maze" && (
+            <MazeRound key={round.id} round={round} isLast={lastRound} onDone={roundDone} />
+          )}
+          {round.type === "find" && (
+            <FindRound key={round.id} round={round} isLast={lastRound} onDone={roundDone} />
           )}
         </section>
       )}

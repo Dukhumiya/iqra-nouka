@@ -59,7 +59,20 @@ export type PlayRound =
       parts: { audio: string; say: string }[];
     }
   /** Turn the prayer mat toward the landmark (degrees clockwise from the top of the scene). */
-  | { type: "qibla"; id: string; title: string; hint: string; audio: string; say?: string; target: number; landmark: "kaaba" | "sunset" };
+  | { type: "qibla"; id: string; title: string; hint: string; audio: string; say?: string; target: number; landmark: "kaaba" | "sunset" }
+  // Free play: these four have no wrong answer; finishing always gives full points.
+  /** Turn cards over and find the pairs. */
+  | { type: "match"; id: string; prompt: string; audio: string; say?: string; pairs: MatchPair[]; done: string; doneAudio: string }
+  /** Colour a pattern any way the child likes. */
+  | { type: "colour"; id: string; prompt: string; audio: string; say?: string; pattern: PatternId; done: string; doneAudio: string }
+  /** Steer the boat along the canal: "S" start, "G" goal, "." water, "*" water with a star, "#" land. */
+  | { type: "maze"; id: string; prompt: string; audio: string; say?: string; grid: string[]; goal: string; done: string; doneAudio: string }
+  /** Lift the covers and find what is hidden. */
+  | { type: "find"; id: string; prompt: string; audio: string; say?: string; tiles: FindTile[]; done: string; doneAudio: string };
+
+export type MatchPair = { id: string; a: PickOption; b: PickOption; say: string; audio: string };
+export type FindTile = { id: string; cover: PickOption; hidden?: { emoji: string; say: string; audio: string } };
+export type PatternId = "star-tile" | "flower-tile" | "arch-window" | "dome-mosque";
 
 export type QuizQuestion = {
   id: string;

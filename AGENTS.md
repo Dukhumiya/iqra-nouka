@@ -55,4 +55,5 @@ use the editor.
 - A button the narration names by colour keeps that colour (the "মিলিয়ে দেখি" check button is river green). Why: voice and screen never drift apart.
 
 - A card's `glyph` is drawn as Arabic (Amiri, right to left, pen strokes) only when it holds Arabic script; any other glyph is Bangla writing sized by `banglaFit` (`src/lib/bangla.ts`). Why: Bangla letters, digits and sums share the same cards.
+- Free-play rounds (match, colour, maze, find) have no wrong answer: finishing always gives full points, with no timer and no try counter. Why: the open-play island is pressure-free.
 - Category presentation data (`src/games/categories.ts`) supplies a rotating `theme`; shared CSS and category labels consume it without changing game groups or progress. Why: one colour family per category everywhere.

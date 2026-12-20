@@ -1,7 +1,15 @@
 import type { GameMeta } from "./types";
-import { GAMES, HABITS_ADAB, LEARNING } from "./registry";
+import { GAMES, HABITS_ADAB, LEARNING, PLAY_PUZZLE } from "./registry";
 
-export const CATEGORY_THEMES = ["daily", "arabic", "iman", "stories", "adab", "learning"] as const;
+export const CATEGORY_THEMES = [
+  "daily",
+  "arabic",
+  "iman",
+  "stories",
+  "adab",
+  "learning",
+  "play",
+] as const;
 export type CategoryTheme = (typeof CATEGORY_THEMES)[number];
 export type Category = { title: string; description: string; theme: CategoryTheme };
 export const DAILY_CATEGORY = "দৈনন্দিন আমল";
@@ -13,9 +21,10 @@ const DEFINITIONS: Category[] = [
   { title: "কুরআনের গল্প", description: "গল্পে গল্পে ভালো কাজ শিখি", theme: "stories" },
   { title: HABITS_ADAB, description: "প্রতিদিনের সুন্নত, সুন্দর ব্যবহার", theme: "adab" },
   { title: LEARNING, description: "নতুন কিছু জানতে শিখি", theme: "learning" },
+  { title: PLAY_PUZZLE, description: "চাপ ছাড়া খেলি, ভাবি, খুঁজি", theme: "play" },
 ];
 
-/** Existing groups stay untouched; unseen categories rotate through six visual themes. */
+/** Existing groups stay untouched; unseen categories rotate through the visual themes. */
 export function categoriesOf(games: GameMeta[]): Category[] {
   const groups = [...new Set(games.flatMap((game) => (game.group ? [game.group] : [])))];
   const titles = [...(games.some((game) => !game.group) ? [DAILY_CATEGORY] : []), ...groups];
