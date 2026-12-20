@@ -2,9 +2,9 @@
   "model": "google/gemini-3.8-flash-tts",
   "voice": "bn-in-podcaster-1",
   "style": "Speak in a gentle adult male Bengali voice, with clear standard Bengali pronunciation close to Bangladeshi Bangla. Slow, warm, patient and encouraging like a madrasa ustad teaching a young child. No advertising delivery, no music. Speak only the supplied Bengali words.",
-  "expected": 882,
-  "completed": 882,
-  "milli_credits": 7196,
+  "expected": 1324,
+  "completed": 1324,
+  "milli_credits": 10240,
   "clips": [
     {
       "id": "home-salam",
@@ -8825,6 +8825,4426 @@
       "milli_credits": 10,
       "duration": 10.68,
       "sha256": "d5ad23cad92697c01887d1f6fd8c9bbae24b60578b2175092ab78d41e9932372"
+    },
+    {
+      "id": "answer-93526bba",
+      "fingerprint": "1fa6a7128381d3ba99ad2a8f1d60f557264d353927dc0fe1ff00b332d309f124",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_5frpyn8h0z898t1gctxa00n7r7",
+      "milli_credits": 6,
+      "duration": 6.92,
+      "sha256": "d57add7509fa88eb6101dc4a0f84865dd528f40ae144dbaf931acc90fddee28b"
+    },
+    {
+      "id": "answer-fe8c5ab2",
+      "fingerprint": "78133b4c863f87740cf2a7cd44c2fcac4fc69764886b737ec1ab6178a801de67",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_76p34sv28g91q9ttwx5ytfwta5",
+      "milli_credits": 6,
+      "duration": 6.68,
+      "sha256": "7cffbdf7e160b0ce5973f8f79e27516c4c71888d8da8790a40c8ad140fb48c2f"
+    },
+    {
+      "id": "answer-ae513212",
+      "fingerprint": "534617145c97b3a2b53742d0d2b2c1737a5e09a5e25667c05b5f8e7fcc5f9c14",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_5a1twk463697v99heegres7e8f",
+      "milli_credits": 7,
+      "duration": 8.04,
+      "sha256": "f1177f50660ce403abc6b35458b2e987d330e44a6483968ae17ef28dbfaba1cc"
+    },
+    {
+      "id": "answer-ebc083c4",
+      "fingerprint": "9f1d5c9c74517cb8768c014cc66ccec05e78bf436446bb2670d2eeb28f1b94a5",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_08zmwk5anq8vtaa1h239gd23gf",
+      "milli_credits": 8,
+      "duration": 9.08,
+      "sha256": "9f05241b0249a348f17181f3c731ef906c2e2dc34d0c04720b6db563562c03ab"
+    },
+    {
+      "id": "gentle-f9ca0fa4",
+      "fingerprint": "65bb70f7e20fac2912e5b0dac7f17fd04f11c1b07efd97a0503e1cb203e662eb",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_70mm8bgaaw9n4r2h3wk5ej963b",
+      "milli_credits": 7,
+      "duration": 7.44,
+      "sha256": "f90de1549a3a1b4d789e149c3faecfbd2beea20bcf6bcf8ad4003d56e221c987"
+    },
+    {
+      "id": "answer-b54f797e",
+      "fingerprint": "305b8db66bede2140d06cf5fd534ffcd7f2dbfbcc8f542d874dd43ea5fee902b",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_7tk5k5a58b8b6rff7sxbpqfgp1",
+      "milli_credits": 6,
+      "duration": 7.0,
+      "sha256": "3792fcc658625e32d2f860e7e49d252c6698f17fca24b705a44717a98decac45"
+    },
+    {
+      "id": "gentle-4820f350",
+      "fingerprint": "1d2825df7aeeff8dc342ced2dc8de39726f71884af8c51dc95165936be54d6cf",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_1xjv56y1p98pnsfqde2skvk0pg",
+      "milli_credits": 6,
+      "duration": 6.64,
+      "sha256": "9551d9105e1eb557c3fc3becdb7b8ce3510ec679424c4737039e1d2a4c38cab6"
+    },
+    {
+      "id": "answer-b6e67f93",
+      "fingerprint": "eb910bf69d4e357500657ddbda9a2f004ba4f5daa5ede536bb3fb0a39ec507ec",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_7vsqwgfv668qr9bz07fq06ce00",
+      "milli_credits": 6,
+      "duration": 6.72,
+      "sha256": "c38cbd309cca71b54f7b825b57fd5daaa1a6ebe2c2bffb9719e2e22957c43874"
+    },
+    {
+      "id": "gentle-7578417d",
+      "fingerprint": "26580b1cf2633b82c5cdf686a3a260de5037cfc9bc739a64f1b50f085e15d4ae",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_1rf7fxdacf8gvv4wwp6927he8v",
+      "milli_credits": 6,
+      "duration": 6.72,
+      "sha256": "caabaa3c8962497b3de062950532cf78099feaf9a973e014e5d91f5f95abf354"
+    },
+    {
+      "id": "answer-f20a818",
+      "fingerprint": "466e96a8e19f2af884f608aa8c9af6b675b9443616a770bcf864599eba483bd1",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_4w8qgntkx49d7b1305bsy0nyqt",
+      "milli_credits": 7,
+      "duration": 7.12,
+      "sha256": "cfe0e1bf931a5943f39468fa4055dbd045766a262a2e1ec16a9b38ca25d2e195"
+    },
+    {
+      "id": "answer-21e1ce16",
+      "fingerprint": "56c916abaabba6aabd65574cf4ce3deab998c1cff745ac2e4b3887e3905e9645",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_0ba0n795qt89yv04e52s5rek7b",
+      "milli_credits": 7,
+      "duration": 7.88,
+      "sha256": "a29159b00b9ae9363bfda9dbd7c4bb087a0166d61d61e6c7049c4daa01249de8"
+    },
+    {
+      "id": "answer-f33e2c3",
+      "fingerprint": "32a511160e8f852c0ec292e00911c7d292e0e5c437c16f6cfc33beb03015790a",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_32ssp1grrk8eebv1n5r7swgqsd",
+      "milli_credits": 7,
+      "duration": 7.64,
+      "sha256": "72724363d20a49d46d72cbd2282d13a867b469b9587256458587602fa7ed0e66"
+    },
+    {
+      "id": "answer-68fb24e0",
+      "fingerprint": "4c90f51332fc747ffc9a373b306275888708abd35e59bac35f7233769a83680c",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_472sva82qz8pzt81yj63k9gp9j",
+      "milli_credits": 6,
+      "duration": 6.68,
+      "sha256": "a5645b24eb2cdb34da517e6f74c2dcdf49d17c156b1d35f005ef8a5066ec876c"
+    },
+    {
+      "id": "gentle-6992bf1a",
+      "fingerprint": "9e43c69ce857446c55e32dabcffbd00013ec8c856e86b1a88a87e139a726ba86",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_68bmfv4y0m8v3szgbh1tz01axx",
+      "milli_credits": 7,
+      "duration": 7.56,
+      "sha256": "0d5a0374fa2b093dbd32ad85d38019359727923f1c045c619b9eb5c0315142c3"
+    },
+    {
+      "id": "answer-f0ba015d",
+      "fingerprint": "96a4634bd14fd9faa31435b4e5cf8b2d1c0390f7770e8d2dd6d112b50bfaad19",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_20bg6y60yq86rs6rcwpwmj8b7p",
+      "milli_credits": 7,
+      "duration": 7.32,
+      "sha256": "2ec567f5f8ba1e8d866081322b14e42bcf2ca1f420e7916113e8ae7746588bd0"
+    },
+    {
+      "id": "gentle-5f9d1e43",
+      "fingerprint": "e5a06bb6650e42c412a40d2144a9f7ba5d1289c9a17c696ad23d3f794e6ea9a7",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_3wnbj6vnmf8qh8e5467k70sqtb",
+      "milli_credits": 7,
+      "duration": 7.16,
+      "sha256": "d566339593ba09424d568f593a556b6e6e4b3cbdf170e8c7ac5e0eb48f16d95e"
+    },
+    {
+      "id": "answer-640877f3",
+      "fingerprint": "dbe70b61346ab5caadfc6ff326c05ad2df865bbae2616eab0a95996cf1c4e2aa",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_6tpzvs87q68m0b26hwa5vr5qby",
+      "milli_credits": 7,
+      "duration": 7.84,
+      "sha256": "33d14c40333534bf862d82e4ff0e82e487f3ec961856bc04559e992eb1ea4575"
+    },
+    {
+      "id": "gentle-8d4cc755",
+      "fingerprint": "6d87df38238c8f16e6d190b49910361fae039db91d8a33417436c05decb1dfd7",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_51ewjzbx8q89yvkxayjjqnnerk",
+      "milli_credits": 5,
+      "duration": 5.92,
+      "sha256": "4ffe1bfbc8d74b3a61fdb526a4f6e19d4dbb8d47001ffe76c017784e7465ec5f"
+    },
+    {
+      "id": "bangla-vowels-1-start",
+      "fingerprint": "c437c375458081401b28593c24328a19e75de0d440fcafece09b7a7f21726f7c",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_2ege3mtqfa9zb8ryk201rh933r",
+      "milli_credits": 10,
+      "duration": 11.28,
+      "sha256": "3325daaf42056a593aaba2c874a4099550bb66bae2a7f9c1010dfdb6f18a9a58"
+    },
+    {
+      "id": "bangla-vowels-1-s-o",
+      "fingerprint": "66c8b53d210f1a6336d89578b1d8a089675ff3450a32426a16e1029a22f4123e",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_2833qnngc683ga54qsbvn2bdy6",
+      "milli_credits": 7,
+      "duration": 7.6,
+      "sha256": "3cbbfd7b79772903ee9cd77b37ec413fe97f6465932313f55f38ceb5866f1a5b"
+    },
+    {
+      "id": "bangla-vowels-1-s-aa",
+      "fingerprint": "b128472258369af565d3b988ba541be4bd058de43e9159728101a8c30ceb66a7",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_68cz4za8nj9v8ve7bm3s9kez4w",
+      "milli_credits": 7,
+      "duration": 7.4,
+      "sha256": "32a5f850394a212769141606eb42564afb156e19c6ce2689f471a7c5ee5182c1"
+    },
+    {
+      "id": "bangla-vowels-1-s-i",
+      "fingerprint": "1b4b47421ae24630b2054641a079cbada862d71ef098e7226b805db095486e06",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_3dytds42278hcrhzjzn2rs9d1v",
+      "milli_credits": 7,
+      "duration": 7.24,
+      "sha256": "87c7c524b4b879d5781b113d8f7a19beeb253cd4fd1b92c7f19e7a7cce1417e0"
+    },
+    {
+      "id": "bangla-vowels-1-s-ii",
+      "fingerprint": "41c59e742904307f4eff5eba27d26baeec7ada044873599538e85460ff6b0d5b",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_1kzqsckkqz9sn89yfmfs0v95t5",
+      "milli_credits": 7,
+      "duration": 7.2,
+      "sha256": "29355b730220a1c360c5723567bc3a7848a45dd404aa42cb7b771d8ba566a271"
+    },
+    {
+      "id": "bangla-vowels-1-s-u",
+      "fingerprint": "f840a706c7d48f3198ccaa03fb67034ae52f149d4b4c9d3bdda59ddb433adbfe",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_63j7pmwyp086h8txjbvttr2fvz",
+      "milli_credits": 8,
+      "duration": 8.72,
+      "sha256": "89d2be8d8eb6199131f3eaf326bae51cb91b603cefafbcecd5693d2f55699cd9"
+    },
+    {
+      "id": "bangla-vowels-1-s-uu",
+      "fingerprint": "4cb5457f58e5c1f0252a596e8dad3f0262ed289ac9b21288c60efb03dd1c918f",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_0p3sgkdsdj8g2vp2q5dc3whkta",
+      "milli_credits": 7,
+      "duration": 7.96,
+      "sha256": "e497b2bf89828ba047dd6fe42b18d6fff0812be122d85f978a3a4e08f71f6a17"
+    },
+    {
+      "id": "bangla-vowels-1-x-trace",
+      "fingerprint": "b51aed29f4189aae84f9be9a4ff82bf800a62b0ced4b45eaeec938ea8bfb47a3",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_5318m745t48c0btzgtb4jfxm0r",
+      "milli_credits": 11,
+      "duration": 11.88,
+      "sha256": "f52c4b70316aa26e04965a552609ac1d1c9e74897f04c52e66169de4a65ce2f5"
+    },
+    {
+      "id": "bangla-vowels-1-p-find-aa",
+      "fingerprint": "3f7a21a7b659cc274f813967fd2863464b27122f940d69077ea32de9dc117805",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_4ecydcsvr19a4tfctq00v415gg",
+      "milli_credits": 2,
+      "duration": 1.6,
+      "sha256": "bde21f82c7e7a12e5b1cefbc2ac1e25a658941da421c69806ae5c10eaf9df7da"
+    },
+    {
+      "id": "bangla-vowels-1-play",
+      "fingerprint": "1f047b11cda65a1e73ae518af24eb06ab5d9d5fa44a0f726971789c2a50efcb5",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_4az3yapxtc9et9rmfwy0s5h25t",
+      "milli_credits": 3,
+      "duration": 3.68,
+      "sha256": "000360a87e1449bee89e6386baa3f808f9e9c92c06e45841358807fe196ae94a"
+    },
+    {
+      "id": "bangla-vowels-1-p-find-ii",
+      "fingerprint": "841f07d8f89872f77432dcec9ff4598cec49445fc4e8f3b91ee99e19ddd46610",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_2bfbwhqka58frsqghmdk2mhyna",
+      "milli_credits": 2,
+      "duration": 2.08,
+      "sha256": "17d85ebf63fffa8b3dae9792c33369b0c96b942bfdcd2af3583f3fed793cda58"
+    },
+    {
+      "id": "bangla-vowels-1-p-mango",
+      "fingerprint": "451e7d54364957b15f1e8618967a528194d38328fea057f5bebf51e69b4c69b3",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_4dne1kh8zg8258xqd6d1993hab",
+      "milli_credits": 4,
+      "duration": 4.36,
+      "sha256": "cbcaeabae4cde3f892964a8034ec410ce57ff66d6f6b2671c688a99c8a167cb8"
+    },
+    {
+      "id": "bangla-vowels-1-q2",
+      "fingerprint": "a7bd60d19dbed0fd545eecff1212b1bd9e75c044ca6bd0c041e7e1848a4c9294",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_4s1d1gtdkg8khrqzpk2nxnrn60",
+      "milli_credits": 7,
+      "duration": 7.08,
+      "sha256": "8a993363b0a17ba74c360fefc80494ba6358086c9b3b7d1dc3c48c841d1d55dc"
+    },
+    {
+      "id": "bangla-vowels-1-q1",
+      "fingerprint": "af28037ab17471b23e640e41b783a51d8f03d8faa69f0c851f8830d6c15c0899",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_0zakd5mndy9psvmaqf53n8cz2z",
+      "milli_credits": 7,
+      "duration": 7.4,
+      "sha256": "d7ece52dc10d4e80fdb570dd5a8362165b59c4458fd31edb7252023d6e5c8f2e"
+    },
+    {
+      "id": "bangla-vowels-1-q3",
+      "fingerprint": "99388fcb0cfaf1a49b07f2dfc253db8d96a6c8e9146215590eae269c2c6fe025",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_791d8hknvr9nx8ankwk73yf12y",
+      "milli_credits": 7,
+      "duration": 7.72,
+      "sha256": "02d77a47557a9f60dae2d8ea88726bcd15139c5168b991dc9344f5de72273cd2"
+    },
+    {
+      "id": "bangla-vowels-1-real",
+      "fingerprint": "92c34c50a9979623a952185da604448e4226c44fc458978d8a97083a4a01ec9f",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_1n3vhmr8th984b8qw1zbypddsf",
+      "milli_credits": 7,
+      "duration": 7.68,
+      "sha256": "7bd3456b1217ca67278f7889d3695c2460fc40ea049f027a723f008bae852d86"
+    },
+    {
+      "id": "bangla-vowels-2-start",
+      "fingerprint": "964ed150091741065f4dd6cb1f651f3952a872454381863196c01a4313f1f9de",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_1fqxpx2gn88s8as1dn61a066gb",
+      "milli_credits": 5,
+      "duration": 5.88,
+      "sha256": "d75e482627d675744048944a6328c60e4f6bbc9897bbe06c235939431f0d70e8"
+    },
+    {
+      "id": "bangla-vowels-2-s-ri",
+      "fingerprint": "a44b2a0b4323d1a48fcd817c3be96fbbfeb8d807140cf4bd4cf85b63a40d129f",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_2thk9phv2e84vtfayene1s0qdx",
+      "milli_credits": 7,
+      "duration": 7.48,
+      "sha256": "bc1bacc390cd6804b0b009bd518303f130e288e7091e8abfb57ac4e9a02d8468"
+    },
+    {
+      "id": "bangla-vowels-2-s-e",
+      "fingerprint": "ba27d0dd0170ceb5cbebe05c0223773c0c0a3b333c8ab08dc6a1e6f29a58fdfa",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_4nzs2g10sa8j5v8gtjfe7qx8bw",
+      "milli_credits": 7,
+      "duration": 7.2,
+      "sha256": "843cea2c6611e03b8d2ddf019f908b993855414f4a018016f48d8907f4cfa738"
+    },
+    {
+      "id": "bangla-vowels-2-s-oi",
+      "fingerprint": "bd734de22f0d1d5417c8d910bf4a6b8c127096d546f08d1a3685bf69735af936",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_64vy81pgjn9k58jtb05z4vk4gb",
+      "milli_credits": 7,
+      "duration": 7.12,
+      "sha256": "f10912204c952d864f30872319b8298279eddea3d1f10583f9ada793f3459c6e"
+    },
+    {
+      "id": "bangla-vowels-2-s-oo",
+      "fingerprint": "d7904f68aaaba0af4f0cf6b174fbc2d82302694e82fa8dd82421fe1a718228c1",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_7znw5xnsmt86hsvffb21hr06ef",
+      "milli_credits": 7,
+      "duration": 7.56,
+      "sha256": "3af212ab45bc5ddf0090b51a9e715fb924fde7f41ac5ebc881bf949ee2995f42"
+    },
+    {
+      "id": "bangla-vowels-2-s-ou",
+      "fingerprint": "2549c29c4bca9a23718a3f381cc5b065e6a57d9f0d97f9c0ba8c0f6fd736237a",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_5n9xemr604993s1d8k935jfsp7",
+      "milli_credits": 9,
+      "duration": 10.08,
+      "sha256": "2176d82600e9bdcf459d3e9fa671a44d116ee152ea26c882b23c0cb01df275fa"
+    },
+    {
+      "id": "bangla-vowels-2-x-trace-2",
+      "fingerprint": "b51aed29f4189aae84f9be9a4ff82bf800a62b0ced4b45eaeec938ea8bfb47a3",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_5vmkef5cd49kbaz2rr4dqhp5tt",
+      "milli_credits": 12,
+      "duration": 12.64,
+      "sha256": "8948644224072bfdac00dbfab21a25f2c69d5026d9e1b8d3fe531ee1ac741756"
+    },
+    {
+      "id": "bangla-vowels-2-play",
+      "fingerprint": "1f047b11cda65a1e73ae518af24eb06ab5d9d5fa44a0f726971789c2a50efcb5",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_24j9tkqx6p8xqrnntk6c4beg2g",
+      "milli_credits": 3,
+      "duration": 3.04,
+      "sha256": "cad9bc9a24130fa3a3d3260bedf47f3140039d852485cc7f5cf102f4df7da20d"
+    },
+    {
+      "id": "bangla-vowels-2-p-find-oi",
+      "fingerprint": "aae7b14f60e17678d9d3d3898efd61f3d8084fc565ec69104facccfe08be4b31",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_0wgcjpesyv9rxb0byvfpnv7mng",
+      "milli_credits": 1,
+      "duration": 1.44,
+      "sha256": "3520f4886ea2d376c4175c5b10f7c6e3669473cfa5b5c7d0d1d8e6fe3ad551a7"
+    },
+    {
+      "id": "bangla-vowels-2-p-find-ri",
+      "fingerprint": "d28d701fa890fa9452c1bd7c542a1123316e318a3b2ebef05d8c7948457cfd29",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_0d5afct7am9byss5g12kt0f989",
+      "milli_credits": 2,
+      "duration": 2.28,
+      "sha256": "3353e9c69bc2c6a4763517395a563ed467c0aaaddfcb55634b11d489d2cb0e8c"
+    },
+    {
+      "id": "bangla-vowels-2-p-medicine",
+      "fingerprint": "026593831af3ba781df00bbeb4896c1d5186002195d7e30e8e2611f30431f119",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_32501ycs7n9gnbqt621h1nc4j8",
+      "milli_credits": 4,
+      "duration": 4.36,
+      "sha256": "81a028c5f7e0972eb029f7dd4db144fa86011e38ceade5556b1caa2da8c8c3ca"
+    },
+    {
+      "id": "bangla-vowels-2-q2",
+      "fingerprint": "952b7bab4d26bda080c160c73602fe086b9ecf6be9669b29c39523458c05ee93",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_2zssar4wq08wctatwv1p83x22a",
+      "milli_credits": 7,
+      "duration": 7.96,
+      "sha256": "e94415249cc6a9ad6bcc63672c896f0bc5ab810af6b1658ebeb58f7f1b4ddef6"
+    },
+    {
+      "id": "bangla-vowels-2-q1",
+      "fingerprint": "225326ca2ca113f23fe865c0f34b6dacb42f2ce60ea3036c58d97a12d40df060",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_0cbcyaw4w294h95vn0a7e8hp8k",
+      "milli_credits": 9,
+      "duration": 9.32,
+      "sha256": "87aa653d73232785ae87470ab97e3b456f54c8961112601a0bcf0bfef0e8b5ab"
+    },
+    {
+      "id": "bangla-vowels-2-q3",
+      "fingerprint": "221528431084f56cc8699f6a1bf9631c157b7bf33431eb07cec8adc284499582",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_5hhykrbrfk9g5rzgh4m17693gf",
+      "milli_credits": 7,
+      "duration": 7.8,
+      "sha256": "9062f9ab727747be3d63dd1f95961e06233c1ae3b619b1a67585c2e999767f8e"
+    },
+    {
+      "id": "bangla-vowels-2-real",
+      "fingerprint": "1e5ef8281bfaf5f2bb4637e9d08eb826fad061afa837278eb66d2677ca66eee5",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_1xs0qk6jnt94nt2d0g3krwn58d",
+      "milli_credits": 9,
+      "duration": 9.88,
+      "sha256": "d3913c0e53a7e500682a9985d5600563777497858ac2bd80730e978a8502819c"
+    },
+    {
+      "id": "answer-98d62d62",
+      "fingerprint": "e3f28286002f3de8e2ee7e45084867915b7fd1ab1ebdd052194589d9ef7fc0ac",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_10hjzx5jtm9jms1b4vbzf44wcg",
+      "milli_credits": 7,
+      "duration": 7.96,
+      "sha256": "9a077002c3c647c8250017f7f9ffb3acd0d6891ba00f842bda18a75932b2a297"
+    },
+    {
+      "id": "answer-76ad5087",
+      "fingerprint": "59a73a1d211a93194191282eb07f2a34f2358a39559050f4d98a471352f523b8",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_16qdh0zmcb90jam627sed335at",
+      "milli_credits": 6,
+      "duration": 6.88,
+      "sha256": "a64ffa0bc1b6c4d9e8f46c3880a171d640a9573bebdd58a01b89870e4974b32c"
+    },
+    {
+      "id": "answer-ba864",
+      "fingerprint": "204dce96acf6aa67f98c799f643251dc90ada3d2c5db90bbbf4f47a7252325d9",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_3rqvk086hm8029z2bpqvjptfaj",
+      "milli_credits": 7,
+      "duration": 7.64,
+      "sha256": "cc879165fa11cc653ad27596f96eab625f2e96fcc98d54b9e2b7bd1cd6a3e2b7"
+    },
+    {
+      "id": "gentle-f7554546",
+      "fingerprint": "e0bae8a8e55ab19ed13bcec21b5cf8980a90230d5d093907c790142396f4120c",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_0a6kq7r4wy900r03w1m9dvzk0m",
+      "milli_credits": 8,
+      "duration": 8.2,
+      "sha256": "d8efe15a59e8caaf578d715ac6e38d6d8aac158d86c1acf20bf6a99a6534e263"
+    },
+    {
+      "id": "gentle-1fed380a",
+      "fingerprint": "af0b5cf1e60131bf9b9be9c71a74e269ce279243f05f45f2b0d818a6b71a42d0",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_4d57mwqh2g8mwawavr4zq5283d",
+      "milli_credits": 6,
+      "duration": 6.84,
+      "sha256": "f7172fdede3a3e799335efabbcb8c99137d5a89a2920a535ce0d75a5b758e297"
+    },
+    {
+      "id": "answer-55930c",
+      "fingerprint": "fd5fa08336b01edb105e787b415d56c59776876cb22da5e48bda40ea9a977f8f",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_6j519bf3yc9hwsbbjh8dw4cvk5",
+      "milli_credits": 7,
+      "duration": 7.28,
+      "sha256": "c5867737e2135610f30e12d771cae34780caa071fa80779c4f9b4ffbe09486b5"
+    },
+    {
+      "id": "answer-c5763282",
+      "fingerprint": "a3da05fa58af2b482ce1a6a5e15a86fb2b6c3035bcf8f2f049bb675ef5db5671",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_7ycr0trvxj96vrsh9q5zm64c3b",
+      "milli_credits": 6,
+      "duration": 6.8,
+      "sha256": "c843600ae1f7ae4f4ca0c86d233b6857460beb746db630548358545a25f0abe9"
+    },
+    {
+      "id": "gentle-4009c7f4",
+      "fingerprint": "c7f387b0c320515dd0d41bae76a5134c55ba0b5ca85fcac3f99720f712ca081f",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_53wnwc17s581btnf21s3fxfh95",
+      "milli_credits": 7,
+      "duration": 7.24,
+      "sha256": "ce294b5f26dd45296fd0651a0fa5f26b35870c326f7cb31cf3ecd6f68839d98e"
+    },
+    {
+      "id": "answer-26f34fd6",
+      "fingerprint": "2308e85b11a53c62274119af82da1a68d5e1effbeea8999acd952d8a0567d342",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_060rrhkv4e84b8dsnzxc7arktt",
+      "milli_credits": 7,
+      "duration": 7.6,
+      "sha256": "e77042f18fe939066048009fbc20d9804099ead539a72230d3eb169edd10eabb"
+    },
+    {
+      "id": "answer-a1596feb",
+      "fingerprint": "aea1f484d23de5ccfea0f4aba3932c00b28f8ae583c3babd4978c14b8e5a4fbb",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_43cncv2j1w836b6yesqc28ewj7",
+      "milli_credits": 7,
+      "duration": 7.8,
+      "sha256": "5763e7b842717da594ef5226f249061ca87e40abb302d7cac8e76bb5e9343854"
+    },
+    {
+      "id": "answer-310fc712",
+      "fingerprint": "caaab0d4138fd8cb0f50329f42b61e6f68317b861428a7b40c54526b7baee8ee",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_73646sgdw382qvkfg22pv6nas8",
+      "milli_credits": 6,
+      "duration": 6.84,
+      "sha256": "53ca58dda9eb95b88e8ec0abc9569e9a83f3ee9a78a1cffbe16d2a7ac6e527ac"
+    },
+    {
+      "id": "gentle-64833df0",
+      "fingerprint": "801d27ec925e991b4f17b98c82fb8f5e86d0fd9888bed0db653a2799477703c2",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_37cv8pyjyz9h5sgn1yxmfzb31j",
+      "milli_credits": 6,
+      "duration": 6.56,
+      "sha256": "607bc43b1dfb120931317825767defbc59e609802080bba71a0fe5ffe4c4acc4"
+    },
+    {
+      "id": "answer-51ebe469",
+      "fingerprint": "9625b0f80e4c2e0ab35ae5d97e2c05d75034d131085761e285a15a797899ce43",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_49b9jmwa79925s8czmwdhedha7",
+      "milli_credits": 6,
+      "duration": 6.52,
+      "sha256": "e6aad881f75ae13bee490f623cea3e14f94351c30a51abe8c7ba49ace900b961"
+    },
+    {
+      "id": "gentle-53ab3667",
+      "fingerprint": "3e2a480d304d9e2d09cbaab34612bfad61188050d87e25fc379917c7e1dc3ccd",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_0h5wqfxqmy8s2acczqq3t7wzjx",
+      "milli_credits": 7,
+      "duration": 7.16,
+      "sha256": "01ac3b136f1dcb030329e04722d22ee5877ba46f5bf8d93b102d8e4490b94845"
+    },
+    {
+      "id": "answer-258edd8c",
+      "fingerprint": "31dec96c4f94c80161788da1b1f5a35516aba3bf53911a74ac1e5d92072c8cad",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_36ym2c0fdf8zg97gk93t3ksq4a",
+      "milli_credits": 7,
+      "duration": 7.6,
+      "sha256": "24f3ec7398c5f7fccf4909b6e1d6a638facfe56ddcb505f35d4e1cf70148e58c"
+    },
+    {
+      "id": "gentle-5258c42e",
+      "fingerprint": "61d5824e32a95d728704d944efcb1b30f52b05c682f55bda4c6196befbe629bf",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_16j68xty6w8pjthqs416y1zyvk",
+      "milli_credits": 7,
+      "duration": 7.12,
+      "sha256": "44ef26c1462d485902ce6e68c1ec4a60f7478a1f721a3811ac9e434d470f8b2f"
+    },
+    {
+      "id": "answer-583ac47",
+      "fingerprint": "6c3f1b9106ffd5490eb192ea7d28bc7edb39a6d7514b6a32eb4156e2216f8403",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_0jt7qvxxqd8xx9vwk04zces3cg",
+      "milli_credits": 9,
+      "duration": 9.48,
+      "sha256": "a10ba8c9a8d10087c77f270ecc33ac1609fe17c313d6df4a40f90288c89e5359"
+    },
+    {
+      "id": "answer-dde58a09",
+      "fingerprint": "a69970c4fe4439895157a83fd5b98346a3fa19e4314ab6b29aed1971c6964ef0",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_2fh0k4g65y8jq9y7pdtcp7jh1e",
+      "milli_credits": 6,
+      "duration": 6.56,
+      "sha256": "f3e0ddfd2c183ed8a59e8c3c3c1677dbf0aed037345a0f1913416dd15c73b1f2"
+    },
+    {
+      "id": "answer-52bdd3db",
+      "fingerprint": "1cd215ad52b52ccd0f1d8789a9c2d7e1102d0c55668c7f8405879d3d4a819731",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_49m8ja2hyd9cwshkkgf783e43s",
+      "milli_credits": 6,
+      "duration": 6.36,
+      "sha256": "78f350b204714eff1e493a5a017ba18ad9e78723fe8c992521c8985c71a78642"
+    },
+    {
+      "id": "gentle-83a4c98d",
+      "fingerprint": "7ba11e943d739617e295f73c34aa412173783f0839b81136dff19cba56645e51",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_05kd2sv9a69hnrev1x7tdqzqf6",
+      "milli_credits": 7,
+      "duration": 7.24,
+      "sha256": "b7172c7dff090250f97f4bb96bb26c7ba24f66d4fda0ccea31358c33c0786bfc"
+    },
+    {
+      "id": "answer-8a7b5a43",
+      "fingerprint": "f6a23bf973c137d0eda26e89808dec7ef06cfa8b54bbdf1a2a12108eb27d21c0",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_6t1vghamxx897re2c1m8r9te9m",
+      "milli_credits": 6,
+      "duration": 7.04,
+      "sha256": "c296f3b3eac72ee562d885fed3374ba8f21bc43b4c598d5c63a131b19eca4afa"
+    },
+    {
+      "id": "gentle-7e18e151",
+      "fingerprint": "3c7c5eea2faee1982f1975c4aeed27ecfd60c3edb5b7d6ab6ed4f5a5955b8d59",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_21rmgm3mtz88sv73m2k50qx566",
+      "milli_credits": 7,
+      "duration": 7.12,
+      "sha256": "43648b11f6637423af998d4e83e17137172d126558cc95d4d3a46be9ae571d42"
+    },
+    {
+      "id": "answer-1a5ec816",
+      "fingerprint": "c81951423bdb8d8fd317c2c0797cd84d8b9e0d3a8b55f55abac9ddf13fe9cef5",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_4bn62hdmhs9dy8f8j6p7gpmrmv",
+      "milli_credits": 7,
+      "duration": 7.36,
+      "sha256": "bafae2ca153de57177b8ec2406b87290c82316c37beab90740226717a468dd23"
+    },
+    {
+      "id": "gentle-8ef75730",
+      "fingerprint": "0005f77d1a5863082946d5841485cea7103791bf737ccdd111f566bbfef9124a",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_2ak8h9a6j68jp8p2s4pwwbxmcn",
+      "milli_credits": 6,
+      "duration": 6.88,
+      "sha256": "d10ec760494fb5437c3136a7024c240eee12498cb8162ffe4ed2cfe8e63f2458"
+    },
+    {
+      "id": "answer-7a193004",
+      "fingerprint": "bb6700ac9e955376e17b7a62e82db64153685c171757815e51f669199f5768d2",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_75v4r3vcnd985v29gk7zg47c8e",
+      "milli_credits": 9,
+      "duration": 10.2,
+      "sha256": "e7059f1308e62fc239e718fcbc3d26175df572e0e5ad6383c8632e00a121ca6c"
+    },
+    {
+      "id": "answer-4a83e28d",
+      "fingerprint": "73f0097b9423d1624e6eb1a4c429143eb6638922d8dbb16aa12ad510cca13890",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_5kvwkj67ef9dyr35n0n0xyf7j7",
+      "milli_credits": 7,
+      "duration": 7.6,
+      "sha256": "b61c8e1e295d00f6676900136d66d7062f575155fe5b7ecf6d44110ef73cd3a5"
+    },
+    {
+      "id": "answer-a0812a63",
+      "fingerprint": "f23c184afdb563f1ddb2ccbb2b58f74c695cb0f9b29c9e6142bfd2bbce7e55bd",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_4dmd57xdbc87q91b05sxv3es7g",
+      "milli_credits": 7,
+      "duration": 7.16,
+      "sha256": "e326a70c052ce6df3173250cdb430bc6964961dabe96ea01cecddbec82927ee8"
+    },
+    {
+      "id": "gentle-96357209",
+      "fingerprint": "6e9b386a5c7a09bd00b0d91e9d5082084368d34068e515a272a0f7be9c5b20d7",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_13hqsaswvr9fd8d48m0f81tmbx",
+      "milli_credits": 7,
+      "duration": 7.8,
+      "sha256": "572b34dcd4cd0d57bcb702a9eb0f4f577bcd7f039301a065813199ffa52ce5f1"
+    },
+    {
+      "id": "answer-54221284",
+      "fingerprint": "c5804160aed52361122b287733204356783aef47925f948f7b12ab804e9152c3",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_7gaw7her799jjrxvpkzxedw28r",
+      "milli_credits": 6,
+      "duration": 6.12,
+      "sha256": "be5157ef729161138b90dd0abf6b7cf01b6d5bbd60c9b899ef5cda0a882d65fb"
+    },
+    {
+      "id": "gentle-14409482",
+      "fingerprint": "440b891f019b416c30d295fed5e2de79ec83591d88b09519dd87a5afa97a6455",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_27p2bk6ypj81d9z96jv7c18njk",
+      "milli_credits": 6,
+      "duration": 6.6,
+      "sha256": "cbfeb348ce7f65ea436abc5341a3557849a35e2fdef2d5fa34160808cdbb4cbd"
+    },
+    {
+      "id": "answer-bb1e39ba",
+      "fingerprint": "b09417a5fe50f993c0edfc4ace1ccc552774a0618decaeac23aa2e87955f2058",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_32gscxr3nv8wh8a6jahs2k629s",
+      "milli_credits": 7,
+      "duration": 7.84,
+      "sha256": "1c35701e7bcdcd2807396593eaf31db0f4a680411d102a6517d91ad87c6a7ba2"
+    },
+    {
+      "id": "gentle-4215d348",
+      "fingerprint": "9e67cceaf3aaad6471da00fe9feeb81de997ac80ecd981b298cd6592e80cf974",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_7x72gnfn5897qsm1z63c8t56yn",
+      "milli_credits": 7,
+      "duration": 7.32,
+      "sha256": "beae162613659eaf3ce6f9c3c4c1b3d781ebe91fd59e6e0101da21e832745a08"
+    },
+    {
+      "id": "bangla-consonants-1-start",
+      "fingerprint": "7ede395809b33e67a0982144e73beb6a8407d36e4d4880cbef02d9b1782a780f",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_438fpfcaev8cpt43ce9hzcxqee",
+      "milli_credits": 10,
+      "duration": 10.96,
+      "sha256": "fc9bbe97181c134c26f6b03bef26eda5b815c49dc3dee5a840d226ab755831e0"
+    },
+    {
+      "id": "bangla-consonants-1-s-ka",
+      "fingerprint": "2556925250ab358aa78c80f0af7df9c83cee1bbf4788b6f1a18aaf00f5639ced",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_2yjvxq124v8ystv4s0d6hbb81h",
+      "milli_credits": 7,
+      "duration": 7.28,
+      "sha256": "79889a5a5a58aa93f2cec5d2445b521c9a130153b422d8c0f087fe3237d8f60a"
+    },
+    {
+      "id": "bangla-consonants-1-s-kha",
+      "fingerprint": "7cccfc37e8b29f68f45055534c003c74e2aefeb6b6fcedf984a7b27016d4de45",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_6gdnjdvv3d9nabfwcmpw0n5gb8",
+      "milli_credits": 6,
+      "duration": 6.96,
+      "sha256": "5e978c7d22689aeac9f393cbb2064543e575b4640576896cc8c39613878a0357"
+    },
+    {
+      "id": "bangla-consonants-1-s-ga",
+      "fingerprint": "bc6777faadb2a40d2fe723363481e68b5af43ddacddb37b1681bc1c542007821",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_4ybv92dqvc844ay6axpe0mdz2h",
+      "milli_credits": 7,
+      "duration": 7.08,
+      "sha256": "0bff2fce636c944bbe2fe053eb03eadba2ded1220ed3112850afb5dbc58ff807"
+    },
+    {
+      "id": "bangla-consonants-1-s-gha",
+      "fingerprint": "568ea911d69cbc7d0a1a862b64ef2f79458c527e3e8740134bd0de4e7cf9564d",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_1akf7fxtwc99pten6draj9wps4",
+      "milli_credits": 7,
+      "duration": 7.84,
+      "sha256": "870de19f6ce50c2a4daa1d8036025eb291d2389de87c03d584ce18ca0fcfe973"
+    },
+    {
+      "id": "bangla-consonants-1-s-ca",
+      "fingerprint": "1f5f5bba92b0e4eb21ce26c08ce7d8ed8779c920c7f2d8e148482206018b20ba",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_5a3hszmnw38gdrmjqhax1w5ynz",
+      "milli_credits": 8,
+      "duration": 8.48,
+      "sha256": "c32d8d3f2e5d2111897f82cc6cbdb5ac1c6e7c086f4aa19cce4b0094ea63590d"
+    },
+    {
+      "id": "bangla-consonants-1-s-nga",
+      "fingerprint": "26b9d2f1f4c59a9b1544b5944438511faa39f0de8f3be5c9220a531af38a0bc5",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_7rdpgz82pd8k4rpsw0n1660v1y",
+      "milli_credits": 9,
+      "duration": 9.96,
+      "sha256": "10efa395dca5b95146c37f92c967600911b87ed2c3e7c4ab6fe858f3f471f138"
+    },
+    {
+      "id": "bangla-consonants-1-s-cha",
+      "fingerprint": "7135714485bc54ad3651e2f35d719360a117f42235750f12a5cc1c90660c2fb7",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_6djfsgedad99srcbyyqc8n5zfs",
+      "milli_credits": 7,
+      "duration": 7.6,
+      "sha256": "bb815a465e25bd83bd3f92933bc493e70561f472675aedb9fa0e286730224d9e"
+    },
+    {
+      "id": "bangla-consonants-1-s-ja",
+      "fingerprint": "56711ef9aff5588f9e4a34ad3178c5e3fb4c69fe2810bdf99828ed8e1b9397af",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_5xef71za0q8ffbxk2pe5ayb53z",
+      "milli_credits": 6,
+      "duration": 6.76,
+      "sha256": "5780b1d614f11eec5032a8f6fde0fe574f0163d4e7138d0f88213b8fcd6a5fa7"
+    },
+    {
+      "id": "bangla-consonants-1-play",
+      "fingerprint": "67cecf7b5af81f304f074d64dd91d35d3bb7ac86bbcbe966a1cb7b60626422bf",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_5et5kh644m9dxsxqa5n8vsvtvr",
+      "milli_credits": 3,
+      "duration": 3.56,
+      "sha256": "640e4fcf4a938ac2e11eabdeb2e15a86e7946e6eb7cee92543b485ca7548af45"
+    },
+    {
+      "id": "bangla-consonants-1-s-nya",
+      "fingerprint": "e5f8a7ba2dcc48b9eab6f158068a4ee6bfb6056729f99041e887d169349dc2d1",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_1edsex070p8pq832tzj4dhep6g",
+      "milli_credits": 9,
+      "duration": 9.8,
+      "sha256": "d1181862b4a70614332e1867ca6cd392cd8ec48320f8c73b96b6267740ea76b1"
+    },
+    {
+      "id": "bangla-consonants-1-s-jha",
+      "fingerprint": "c36033d439b00d06dd85b52377b33399a30e87bd8423c14ae137627447a56f22",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_7jrxchm6at82hrp3d4pxnynbbz",
+      "milli_credits": 7,
+      "duration": 7.32,
+      "sha256": "805137a3f5e61474fd7738275422e22645a495a58f3c2c3427ca96f28856f766"
+    },
+    {
+      "id": "bangla-consonants-1-p-find-kha",
+      "fingerprint": "48b8ce0c18a5add6621a513d6b11cef7a3c8d9d55d47602b2255ad3e6ad1ef8b",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_763d893hsz9p987wyc655mnj2h",
+      "milli_credits": 2,
+      "duration": 2.2,
+      "sha256": "e5993127e54390aa9e0e756952a52092f35177ac6d312290620e81e9138a9321"
+    },
+    {
+      "id": "bangla-consonants-1-p-tree",
+      "fingerprint": "8af9d8b8b98f589e9f41c67e83ca4796a64f3f6ac05527eced06a8553da1609c",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_60kj94v1h193fbaw9e9tpzgtqw",
+      "milli_credits": 4,
+      "duration": 4.08,
+      "sha256": "dd5ea99a0d40c69047561e58c0e2ff92cccdcdcf4fcd71dcbaa8221308e4c1ea"
+    },
+    {
+      "id": "bangla-consonants-1-q1",
+      "fingerprint": "597e52cf21a1c025f90be291373a813d231b1a7859b784558d573b3bb361ed33",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_4012eke9nh8v58zj7xpsxgh99e",
+      "milli_credits": 7,
+      "duration": 7.88,
+      "sha256": "2b8553be6cbf01962b4ff4354cc373dcb8ea9ee17f97ededfb7f831468b52094"
+    },
+    {
+      "id": "bangla-consonants-1-q2",
+      "fingerprint": "6a52f36918a8787f3fcc9ce13349ecaee52ad031c93bc7fe260fead26f80ba33",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_3kyd642bve867tv6kq0xsgm3zk",
+      "milli_credits": 7,
+      "duration": 8.04,
+      "sha256": "b3ee2e002dfe0a171a97bd782aaafd7daa3357ceac44074bf7542959de7267a1"
+    },
+    {
+      "id": "bangla-consonants-1-q3",
+      "fingerprint": "bde1d08a714ca4d0c4e984a06fda956375c0168c9fe85eb3779f01aa5059b7ee",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_3194hare5m9k8smpjdd7xtcxr7",
+      "milli_credits": 8,
+      "duration": 8.92,
+      "sha256": "18c6a9c66faa0ff4c937e2da2a8cbb625f1738e4b5016ef85b2f96ae7da5f373"
+    },
+    {
+      "id": "bangla-consonants-2-s-tta",
+      "fingerprint": "ed21b3edb45ed8f47a41078d0e83e7dc9fd3df8ff57cce59b50e88055d9a1eec",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_7awxywhcjm8hmar92anf3xet6j",
+      "milli_credits": 6,
+      "duration": 6.08,
+      "sha256": "78da01c0dc1bf878acbaabb4c42429915b39ba00b3e00c1ddfe47dc116f56cb8"
+    },
+    {
+      "id": "bangla-consonants-1-real",
+      "fingerprint": "c5f37c8a46e539a80af568e1194666c5b54deffa667a7a6d4b8cb0bf80f0855e",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_3hhjz9gd1f9h8rt6wfn9nsfrkp",
+      "milli_credits": 6,
+      "duration": 6.52,
+      "sha256": "eeb5a12382226eb11b8dcf7d2739be1c1ce1ce49354b11eef4ae0f6e91c2032b"
+    },
+    {
+      "id": "bangla-consonants-2-start",
+      "fingerprint": "7ede395809b33e67a0982144e73beb6a8407d36e4d4880cbef02d9b1782a780f",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_5jekb0gnk49yavez5zrvvwesjv",
+      "milli_credits": 10,
+      "duration": 11.08,
+      "sha256": "f6bfd2d33cc6c528cb5643ff7b4b980e66aa5e2cecdc33e26db3ccd7fbe8be67"
+    },
+    {
+      "id": "bangla-consonants-2-s-ttha",
+      "fingerprint": "81a064f8d43450dd79674f943f854d64bd1a85dc73ddc68918139cbab92bccb2",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_44j24gkx0e9t0ae714bx97cqna",
+      "milli_credits": 6,
+      "duration": 6.16,
+      "sha256": "9a207aedf40f25b4796171cda5aba249db16f9c767e5ffe8f7e0d80a9ace8361"
+    },
+    {
+      "id": "bangla-consonants-2-s-dda",
+      "fingerprint": "9d853878919609744a85fd513655d00fc8c5f16ca6466e7f35d515aebf8453aa",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_34mjgrg00789fsf1yhnapb7tbn",
+      "milli_credits": 7,
+      "duration": 7.56,
+      "sha256": "e623b0a6c266571465aeffb9b5cfe0817ea169ff2587e48255d239820481b047"
+    },
+    {
+      "id": "bangla-consonants-2-s-nna",
+      "fingerprint": "2fdd120e33ffcf765e9490907cf5e7e2f71b87caa526d84a7bbe84ae428261c0",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_7tjt8v8qj28yprsrht1bcnj46y",
+      "milli_credits": 11,
+      "duration": 11.96,
+      "sha256": "8808d2368183c23726583dc00cd0879e1da286bb6c19259c9e44cd4c15aee879"
+    },
+    {
+      "id": "bangla-consonants-2-s-ddha",
+      "fingerprint": "d87f421d8f1b7a1cf8a4d90afd709adaff5805956f0444582bcf2cd2ba042b2a",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_6cpwkzf3g58awb95fezw53mzxx",
+      "milli_credits": 7,
+      "duration": 7.88,
+      "sha256": "be6cc08eef897e7ce40ce9fff479cd498592e755eb9316c76f0fb5d1adc524e6"
+    },
+    {
+      "id": "bangla-consonants-2-s-ta",
+      "fingerprint": "ccbb373fc4b823d2cb12b7ba3bc9c39aed7f56b52ec93713372d4eb59667d1c4",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_51nyvt0n3e85wt328prb0s2w2c",
+      "milli_credits": 7,
+      "duration": 7.24,
+      "sha256": "c2e57c7824b2e79b4a7dd050227eac87fbadc55911b31b1fec718a90bfab203c"
+    },
+    {
+      "id": "bangla-consonants-2-s-tha",
+      "fingerprint": "f51e3906d49677bd7615d5eb425c454c6a39d3445974b0606e1b7b1234fc4de9",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_0cdcxf1a3a8gwbq3ghpadz9f1r",
+      "milli_credits": 6,
+      "duration": 6.84,
+      "sha256": "c3371c5208efa65440018c9fc61d10d261aa3162e3674ee0a8ed61eafb31fbc6"
+    },
+    {
+      "id": "bangla-consonants-2-s-dha",
+      "fingerprint": "f0a5644e517f2c12fbe96065c2752c64bf0dca429048f1f2649055c991c7572d",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_3xcwbn2pep84dbs5r65enzxe6z",
+      "milli_credits": 7,
+      "duration": 7.36,
+      "sha256": "72aa8eadadd974645d1dfe840b8ab0d5a141588a220272358b96e1d253a51c47"
+    },
+    {
+      "id": "bangla-consonants-2-s-da",
+      "fingerprint": "bf78170055649cbd005451b7a3f821bd8f3de2b7f808041cca0dc7cf81e22a9d",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_2v7wv6yyfh9dfv5y34zka0wceb",
+      "milli_credits": 7,
+      "duration": 7.88,
+      "sha256": "c4770a6468fab3a8a136f0b431743875f8c3890bd4f87569ebed77445ed76b40"
+    },
+    {
+      "id": "bangla-consonants-2-s-na",
+      "fingerprint": "d3800fe7202d2ce995720fec270bc4cdfa8f9863103a6c0eadc393eb55fa438b",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_7wmzehrbmh8atb3re3tm1re68w",
+      "milli_credits": 7,
+      "duration": 7.84,
+      "sha256": "ad269dcc371887afbb2d6e88da8acbe4ecc476de618063bd370cac66f354ae9d"
+    },
+    {
+      "id": "bangla-consonants-2-play",
+      "fingerprint": "67cecf7b5af81f304f074d64dd91d35d3bb7ac86bbcbe966a1cb7b60626422bf",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_5rmx24mntc9rmbg3yw73s1aq1n",
+      "milli_credits": 3,
+      "duration": 3.52,
+      "sha256": "f65b211fb3114219c521014901116f5f6638fd2f57c2644dfea1181c318bac90"
+    },
+    {
+      "id": "bangla-consonants-2-p-find-dda",
+      "fingerprint": "44d362c6b2ba0d121be2f4a8add4cf7227c3c0902a06711572150404d0e1307a",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_3mta5rzt0m8h9s4m2thh39p23j",
+      "milli_credits": 2,
+      "duration": 2.6,
+      "sha256": "d4d63752223be439530c60b0fc9d75dd72bfb74f1f700f134022e3d081c6c7a2"
+    },
+    {
+      "id": "bangla-consonants-2-p-boat",
+      "fingerprint": "bd65b6355d3ca0d8728ebcc68b7da2b5d2310a252183428a7fcbfa0b165a4120",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_5y3hp2n1xj9jzbppdtkbbd00zh",
+      "milli_credits": 4,
+      "duration": 3.8,
+      "sha256": "3e1ceb4e1726fd3312d8caa2061cb1767676862110b999204be91816893a17c8"
+    },
+    {
+      "id": "bangla-consonants-2-q1",
+      "fingerprint": "f03cb803a574625d7ec1c75f482a0efa29a6a5e91b1319d422dcbe31f044c2d5",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_7da3tm7q0697qvg81hd3a99106",
+      "milli_credits": 8,
+      "duration": 8.4,
+      "sha256": "9c94b4fb311de558658c1a7e602449c84166e068fcbf362bd12f6b989ede23e7"
+    },
+    {
+      "id": "bangla-consonants-2-q2",
+      "fingerprint": "7085c8064cc3a30708c2df34b7a288a809ff8503747fa31b72a69ae5b2ee85de",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_3esgqcqd6m9zjtbmadjt88y735",
+      "milli_credits": 8,
+      "duration": 8.4,
+      "sha256": "cf0e9497747d16a733a92b628c579e247b03be269277e22dc207c6a3a7221b75"
+    },
+    {
+      "id": "bangla-consonants-2-q3",
+      "fingerprint": "0990eb2a5813b1feff3033e1b93caddec2060cde5402d7d0edda17b5b25606f0",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_1mvn2aqfk89f0996ckhksnrat7",
+      "milli_credits": 8,
+      "duration": 8.76,
+      "sha256": "0d483547239ce34e956f35dd769684ff5ff6da412809212ed2df3204c0f55ed2"
+    },
+    {
+      "id": "bangla-consonants-2-real",
+      "fingerprint": "b7b80dbe1dcd5ffec92e3b2a5eb637523c7ef5d8f399e795c9ae47c259c05c37",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_6p2f1k1znm8em8fr0tg055nh12",
+      "milli_credits": 4,
+      "duration": 4.64,
+      "sha256": "111fdc2b4b6115ec895869bff6a850b678e7154f6f7528d38877563c93eb6566"
+    },
+    {
+      "id": "bangla-consonants-3-start",
+      "fingerprint": "7ede395809b33e67a0982144e73beb6a8407d36e4d4880cbef02d9b1782a780f",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_5m4yef95c98fj8aw5yqwvbmk35",
+      "milli_credits": 10,
+      "duration": 10.88,
+      "sha256": "8752e23b63fa7bcbafd868fb9ec039379ed2b73a986b02e56bfec07986258e9f"
+    },
+    {
+      "id": "bangla-consonants-3-s-pha",
+      "fingerprint": "0902d2257a04bfda6b456ee53e8fa9aa8a4db72f3e3f46c43a643e37840e3df1",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_5h946cr2ed8wnv3p05nd2ggs3n",
+      "milli_credits": 7,
+      "duration": 7.16,
+      "sha256": "4230a56d2a1b1c7deec8b99b24ba52b5a30c42b7b87b4dfb22d69693a688cb57"
+    },
+    {
+      "id": "bangla-consonants-3-s-pa",
+      "fingerprint": "29cb7f80b675b8bf5b43b868ba3f92731b1b2d930cea63ad7d8bfaf84da63207",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_2xntvy4tvc8esvxt6zphaa7ez3",
+      "milli_credits": 8,
+      "duration": 8.84,
+      "sha256": "de6b7380cfffbfd746b86bbbdebe636c903a22c97415094914769452db813728"
+    },
+    {
+      "id": "bangla-consonants-3-s-ba",
+      "fingerprint": "c6ad6cd1d067682c9d408fea2faa8638d442b28d972126d989f367793dfe4ec5",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_2z9zejbeeq91wa6s2bg9xbj49z",
+      "milli_credits": 8,
+      "duration": 8.36,
+      "sha256": "c44e4dd6798f57154560fa8a869495cfec3b13295a3b17b7314856c1e58fbe39"
+    },
+    {
+      "id": "bangla-consonants-3-s-bha",
+      "fingerprint": "6a755d104f2e51be013e790ffbda1fbaee629c0ba8da5e8b7f7b507a5b896c87",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_16n1vsm29k9xcvvhvpnc2xb23g",
+      "milli_credits": 8,
+      "duration": 8.28,
+      "sha256": "5af3d7b0201533af511cfd06795c707536e19a572edf51c614f4bd88ed680122"
+    },
+    {
+      "id": "bangla-consonants-3-s-ya",
+      "fingerprint": "a87b522d586f4c8dbcec07d79a06fd32fd8d662ed751746c10366e9ad51df361",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_7s4f3jzdk58vka4hzp56hqacxv",
+      "milli_credits": 8,
+      "duration": 8.32,
+      "sha256": "ba5814afeb6bfdb56ee8bdc0cf4fb6835cbcffcfc49c3dd00f81d45cf073aca9"
+    },
+    {
+      "id": "bangla-consonants-3-s-ma",
+      "fingerprint": "f34ab5e14c30c736609e9f87756197df46248cfec3f869c56684f73f626cdda7",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_20ka4p2c3q8nxsttxy1zepjn95",
+      "milli_credits": 8,
+      "duration": 8.32,
+      "sha256": "745aba5a0ffd58116c697c51c416a7e191686499a0ac50fb0111cc16b624a9c4"
+    },
+    {
+      "id": "bangla-consonants-3-s-ra",
+      "fingerprint": "937b62e8256c7c142afff05cd7d1394c2cf673ee78866778b6605b74b89cec6f",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_7k8e0evayk8cmbtqek9560ren8",
+      "milli_credits": 7,
+      "duration": 7.36,
+      "sha256": "564462b344f9131c58cbea5f07226d6bae41ecbf036420883f59206b75f3ae58"
+    },
+    {
+      "id": "bangla-consonants-3-p-find-bha",
+      "fingerprint": "93bdfef0bc7f6d7bd2596b20292bf90c108d3cc970f0968d1838ab200e4630f1",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_6s3d762fbx86qv01p681smwzh4",
+      "milli_credits": 2,
+      "duration": 2.48,
+      "sha256": "0e81d7582b2338ecb3ce2bb0082196d1d6c2835d7464b8ebb48639f8c8400791"
+    },
+    {
+      "id": "bangla-consonants-3-s-la",
+      "fingerprint": "aa424ed08c65e64d14c8d9b043aa0221efbf1be657bc120281fd8b5410f93c1e",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_511ywf9h2683zs42j4mgbbs4nw",
+      "milli_credits": 7,
+      "duration": 7.6,
+      "sha256": "50a48f14ab0cf47f696c607a6b9f77e3984eb7c824c15376109e4373c3b864df"
+    },
+    {
+      "id": "bangla-consonants-3-play",
+      "fingerprint": "67cecf7b5af81f304f074d64dd91d35d3bb7ac86bbcbe966a1cb7b60626422bf",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_1nq94241c89rytabc5n959vfbr",
+      "milli_credits": 4,
+      "duration": 4.2,
+      "sha256": "937c010c09e3f8c4b17229263b1bde3d165d86cd676078d4128aa0ea9ef8c5a6"
+    },
+    {
+      "id": "bangla-consonants-3-p-book",
+      "fingerprint": "10186fd9e77da8252aa7f067ae18b68d66564755cf76c3b6c0bc6a8de977b06a",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_7fe1jrdsas9fr90se6hrb4cydp",
+      "milli_credits": 4,
+      "duration": 3.84,
+      "sha256": "4b1f4e80ad2b7587e8a6571ab40c5d78f643b9e6a67b56f42599ef3753bcba7a"
+    },
+    {
+      "id": "bangla-consonants-3-q1",
+      "fingerprint": "ed7f20dbb5b0918bd1b1c316c612b84cf7912885431f97940f75fca19ef704ab",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_0x2twjyvm68e9s80pe4kktk2zt",
+      "milli_credits": 8,
+      "duration": 9.04,
+      "sha256": "dbc2dec850820803c2293e8205a90b3cf028b0b0efb6e4f4b0a51f7fc1bcef42"
+    },
+    {
+      "id": "bangla-consonants-3-q2",
+      "fingerprint": "a355065dd3daafdd547a56797787879564403f51eede025da517890fd1ec4bde",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_632y1h75h68xtamxvb3gmt418t",
+      "milli_credits": 7,
+      "duration": 7.84,
+      "sha256": "3c6e26682d85d784be699387d12c9650bf5b4bd546731f8ebb199b36db12aa86"
+    },
+    {
+      "id": "bangla-consonants-3-q3",
+      "fingerprint": "3b1e31b9ea62488e114eba0dc657a8558f95a53c17ad04d22a2d22a1f37ecd38",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_7hqwtv5j078szsyft5p9r1q5m5",
+      "milli_credits": 7,
+      "duration": 8.16,
+      "sha256": "49d58b78524db885d0267fc3e15c1ff3a788667a275e3359919559ea5b9f2d5a"
+    },
+    {
+      "id": "bangla-consonants-3-real",
+      "fingerprint": "c0e3c2f373d7f9c284245ba4b9668c884605417cf7851db3c4da74f4e2eef1b1",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_6wcwwbprff97yaxdj058ww5mv5",
+      "milli_credits": 6,
+      "duration": 6.08,
+      "sha256": "82c33ebea23fdd828cec777a0c881eacbff2a37a97848e76242768f6a8356256"
+    },
+    {
+      "id": "bangla-consonants-4-start",
+      "fingerprint": "7ede395809b33e67a0982144e73beb6a8407d36e4d4880cbef02d9b1782a780f",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_71bxe8d23286n8jeghmycrp7n4",
+      "milli_credits": 10,
+      "duration": 10.52,
+      "sha256": "01eb9e7ee845a74dd36cb2cf16d7e6bc1406d20cb06cec84d7b75e569c927bfd"
+    },
+    {
+      "id": "bangla-consonants-4-s-sha",
+      "fingerprint": "7fc761fbdf5259d7b80dbd61cfa21e90d0ae70cb793e5b25003d8b19373a549b",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_20ag7s7f0e91r9hgar0g28623m",
+      "milli_credits": 8,
+      "duration": 8.2,
+      "sha256": "908231a44cabc2eeba13119763b8fe52d99d41a3f8c7fcece2c61bf7f24c5df9"
+    },
+    {
+      "id": "bangla-consonants-4-s-ssa",
+      "fingerprint": "569d9ec0a223d2e2692f9fe4f270a8a93e044ef9a4deaddb8cea0fee9a1a68a0",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_28s9qwskex9bvb3f2596me2bwq",
+      "milli_credits": 9,
+      "duration": 9.8,
+      "sha256": "ba666b50d219637263013da6748370efa3765f629e540626c55b5bdf7d6db740"
+    },
+    {
+      "id": "bangla-consonants-4-s-sa",
+      "fingerprint": "6e97fcfe0ea2d91fe0988afb62a38b52714a7eae8e2d49eb76097cc676f755c7",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_3g0q922fcx8e0vbfy7fp060m8n",
+      "milli_credits": 7,
+      "duration": 7.6,
+      "sha256": "93770bc859c9e79c838ce80d881b79d97242db93a4fae917a07ce9d69855d50c"
+    },
+    {
+      "id": "bangla-consonants-4-s-ha",
+      "fingerprint": "ffb40cbdb346d4bda88a89f65ca19b5535c9fc8db98ac1ad5a1a49b6b35c6569",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_1kw36f1k7j9snvaw6fzymwpskr",
+      "milli_credits": 6,
+      "duration": 6.92,
+      "sha256": "66a0c7442f96613b4dabbf7f17e457bf39f985627ce51b3f2b9083636bced668"
+    },
+    {
+      "id": "bangla-consonants-4-s-yya",
+      "fingerprint": "de5fb9aeccf0451ae514b2e5f005298507d3677d2e0daf6d60a29bf6ee4560dc",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_4k5261p0gd9zgskt79qpwhc2m5",
+      "milli_credits": 10,
+      "duration": 11.44,
+      "sha256": "cb9a44b019e1605211578334769627cebc297d822b914151786e92e3a0dd391f"
+    },
+    {
+      "id": "bangla-consonants-4-s-rha",
+      "fingerprint": "8da48eaf6508d027a80936a2f5d27fe5375cea228c931dd0cc0faa349e102a54",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_6gcark6tcy8pht7ytwjydccdrp",
+      "milli_credits": 11,
+      "duration": 12.2,
+      "sha256": "4dbcf8e54cfe408e071678a2d24cff6e9a5a40d75855c07644f4d5648a2abd6b"
+    },
+    {
+      "id": "bangla-consonants-4-s-rra",
+      "fingerprint": "73c10a29da7e5f155dfe680b7c2f9535d8477f88a47fcee44bd9122f0e2707ef",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_5e0ytsyawy9ah90463th8q84w2",
+      "milli_credits": 11,
+      "duration": 12.16,
+      "sha256": "e158471d7f3032eaac11758fced7fcf5a9c580c513a2f3809dc96fe73225a602"
+    },
+    {
+      "id": "bangla-consonants-4-s-tt",
+      "fingerprint": "d242160d45e1e6765cbb636d9ddac0908d62f3825a170d22b37b1be174606d58",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_46awjd62j78ev9xtgtv0ca02d3",
+      "milli_credits": 9,
+      "duration": 9.4,
+      "sha256": "231eb75cb66cdcd1e6d639d102b478c699a3170e0dfb07813732b4e394b961fd"
+    },
+    {
+      "id": "bangla-consonants-4-s-ng",
+      "fingerprint": "b96392eb77c62b7d40ff73fb08acc70741a76f778b1dc3b409f423ab45f70b9e",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_36wqaj321j8n1sgvg8nz6a1r6g",
+      "milli_credits": 8,
+      "duration": 9.16,
+      "sha256": "6a911d134f3bf18e0e0fd92b19218ad43256a94337d8d175f6e3a6ac1ae3bf48"
+    },
+    {
+      "id": "bangla-consonants-4-s-h",
+      "fingerprint": "2cce9e8e3c7c0522982b028a88b7bd2164585a711dd851bd2b374ad700e011d4",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_2pqg93kzdy8pzv79btmm6rtajy",
+      "milli_credits": 9,
+      "duration": 9.72,
+      "sha256": "09d3165f5e8d1f5df2a62eac1eb6d9b6ea86b13c2182055f11644241a2ea79c0"
+    },
+    {
+      "id": "bangla-consonants-4-s-cb",
+      "fingerprint": "cc0667dac8dc9b2dd10b535aa937666343ea5568ab3717e2154a381eb236d9ce",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_24x91vwkab8sdth49dp90jg17y",
+      "milli_credits": 10,
+      "duration": 10.72,
+      "sha256": "67f99db9891ee1afcc7b60919c7226082849e3767eba61a9b6507f5b2505841a"
+    },
+    {
+      "id": "bangla-consonants-4-play",
+      "fingerprint": "67cecf7b5af81f304f074d64dd91d35d3bb7ac86bbcbe966a1cb7b60626422bf",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_2fsf7nscrg9pearmghrwcrt6gt",
+      "milli_credits": 4,
+      "duration": 4.04,
+      "sha256": "94441b1b78a70df29dc2a6ed380d4833bb669c891a32f08794b0eead15e81e53"
+    },
+    {
+      "id": "bangla-consonants-4-p-find-sha",
+      "fingerprint": "e3d83f2fde4f58e459970b568b0db08d67ce70faf35b1aa7e353619c38e79838",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_0qxy699apc9th9b7jnmjc0p6yg",
+      "milli_credits": 3,
+      "duration": 3.04,
+      "sha256": "e0786598adfc50e2559e63011d8885cb97f80aca47dd0abd2d70703e79089743"
+    },
+    {
+      "id": "bangla-consonants-4-p-moon",
+      "fingerprint": "990fcab287be35f0cdd002b128217a97fc60da982dcff48727619c8b35f30950",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_62yr760h7x8hpsh2bq91wct7b7",
+      "milli_credits": 4,
+      "duration": 4.0,
+      "sha256": "5850bee775df0c2b8ae15a2676d9076c30485fc8080f0cd8198882aebdda679c"
+    },
+    {
+      "id": "bangla-consonants-4-q2",
+      "fingerprint": "5835ac37f05e619663633aba97f97bd29658976ec888bad7c08cffe3749b6d33",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_0sm4b27j5n9xbrbmp45pc0gfd5",
+      "milli_credits": 8,
+      "duration": 8.8,
+      "sha256": "e3f9c302c03a4d2c041aee6eac488c33102e6229f40c8127e4e59231d1aae17c"
+    },
+    {
+      "id": "bangla-consonants-4-q1",
+      "fingerprint": "f6156ab892cce4957ec4b1be91b1eb1b99da119bbbe1bc66a37bd0bce5ff3993",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_0jvt6r3f9c9qcagy762azxjkm2",
+      "milli_credits": 9,
+      "duration": 10.24,
+      "sha256": "c964c7277b49be22f9cf999ef1ae0b2ea8614aba15db6ce501eef9de5f12edf6"
+    },
+    {
+      "id": "bangla-consonants-4-q3",
+      "fingerprint": "a6455fb0ad6b04b657348b986c037b86934f031ee1c58b1b906055060dca0612",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_28rf581njz8bhr36rv5wt7yx1b",
+      "milli_credits": 8,
+      "duration": 8.2,
+      "sha256": "5f2a214532cc6cb72ba8cb0f74f07bb94cb0e17414cd3c49935aa604326c40fc"
+    },
+    {
+      "id": "bangla-consonants-4-real",
+      "fingerprint": "1b2b05633da2e7869c4c13b9c3dc87da2ccf771fba12d8d0f5be25ee4c54b91c",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_0s4jwhjsgd8ztahm92pymac08s",
+      "milli_credits": 8,
+      "duration": 8.68,
+      "sha256": "6eb866dd1c0b6ee800efd127ade7453b278b80844dff388d4d2ecc52960aa5e4"
+    },
+    {
+      "id": "answer-e17b2e5f",
+      "fingerprint": "795122ff89fb4c36f0e9965a2ffed10d9fe257baa6ed376c88bc2ca1a9db909c",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_4yxh1wejte8spbkmnv7xnnbwmx",
+      "milli_credits": 8,
+      "duration": 8.2,
+      "sha256": "e45aa7685cb9d44a1b510f47c6e4cb284c1e7bbfc9208ed27c9c0b84fa3f8a76"
+    },
+    {
+      "id": "answer-45a486ad",
+      "fingerprint": "a70b5e2bff1e1315868d60839dbc5b89a041535d4a3fd982f83a96793eca225a",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_2vre2c4wrr8e89b1nm15j1z0xc",
+      "milli_credits": 9,
+      "duration": 9.48,
+      "sha256": "5a77f6e5998ce7a3cd42ef199311e2119a0008643a813a5e1ff3c51ed6c998cd"
+    },
+    {
+      "id": "answer-2ea5763a",
+      "fingerprint": "59b447385088dc3df82a8aebab1b639c1976734dda14432b6eb3d74462b3baef",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_6khke9xgws9a0brzn0124jw74r",
+      "milli_credits": 7,
+      "duration": 7.88,
+      "sha256": "8bb1f01521a563d70fce0fd459688f0b9cd909cd5786bcad79e068596aa6e421"
+    },
+    {
+      "id": "answer-894444f4",
+      "fingerprint": "f1592ef0a9a979173fa869d59a99cb8d524da5043e47782a585b77fd66ae76d8",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_6w0q96x9h892db8jatv5k0a887",
+      "milli_credits": 5,
+      "duration": 5.88,
+      "sha256": "21b272d77555dff81efbec76d4cbb8f52fd1d9653798dbcb1e3c16557291ca5f"
+    },
+    {
+      "id": "gentle-f98c0f46",
+      "fingerprint": "338a04ae11aea1295186963cba6212e687a8c31140b04879082bbec41366be34",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_0hgdr0yskk9v6ajhvbgzkyh4c0",
+      "milli_credits": 6,
+      "duration": 6.36,
+      "sha256": "8603cabc64746efa6d36d1b80b76f2e5d2e74f9aeb7a85a606d7680e56ff2010"
+    },
+    {
+      "id": "answer-d45f34ce",
+      "fingerprint": "1f020df7da72860443a7dc7c2c54776ea888ebe93e31a40822222b1a4b668e28",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_4dzcv635fm9rrb61txs9n0xgsc",
+      "milli_credits": 7,
+      "duration": 7.2,
+      "sha256": "0806be118bc9863d8f79b6bfc9e39e4decc09f2ae12928914618c27422ee1f2c"
+    },
+    {
+      "id": "gentle-cb03dc5c",
+      "fingerprint": "ab309c0830d9d2c280bd1016476f8dfb224fc72916e14d74f238a3b913fc3bb8",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_35aeveje8e92pvk6fvr11w91rj",
+      "milli_credits": 7,
+      "duration": 7.2,
+      "sha256": "0f828b8f10ca73a51aee1c6173207e125729caae3d1ff5b459f10ae868f92e79"
+    },
+    {
+      "id": "answer-74a55e67",
+      "fingerprint": "3a02db6cd3cfced42e98b9af0c545345819dfcc4696a8258d3a4192800895111",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_20sc8yksd382attgydqvzv764m",
+      "milli_credits": 7,
+      "duration": 7.08,
+      "sha256": "b4aa4aba88abc3ac9fca6bfd2732311174c55911706f9adc03ab47c2a2b9781f"
+    },
+    {
+      "id": "gentle-657c77f5",
+      "fingerprint": "2783e702c92132a3d2d6dbc2bbe7d6635a3153b4e9b5fb9ad483c762d079724b",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_3bw78sc2b59pavvc8wnzbtn4dk",
+      "milli_credits": 6,
+      "duration": 6.64,
+      "sha256": "92c8dba31a18138cbcf0add880c16db73348aa52b90af7a4a6939e53b607c823"
+    },
+    {
+      "id": "answer-7486c6e5",
+      "fingerprint": "cf9c5047359e81772e68b2b2c38796eb944178bd5e4713d44e32133b2fb1fb34",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_1tww0hg0ws8vkb69rh14zfy45g",
+      "milli_credits": 6,
+      "duration": 6.8,
+      "sha256": "80a1bac93ce61db89c4e68d19e566b6133114c0871a2367c1d2a95ece61e5aa7"
+    },
+    {
+      "id": "answer-34bf7e7b",
+      "fingerprint": "fdd66895911f7a00b2d6051514af12e5f230a22c95308f9e398a9dd174d016ff",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_0phsr9vrve81ysng4ke0a0adwd",
+      "milli_credits": 8,
+      "duration": 8.68,
+      "sha256": "4af19b1d766256b4109b83ba35ee167c0af3c52e0aff4762158e9d64bc106af8"
+    },
+    {
+      "id": "answer-8f0d791d",
+      "fingerprint": "a3e1c7bc49b676eaf65e363c72abf40c8f69954d7fb9b45323e751daad075ac4",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_0z2phqyycv9g39mqj7mx9q865j",
+      "milli_credits": 8,
+      "duration": 8.96,
+      "sha256": "394ec906ea759efd373971a6aa2b41806f20e7d801dda200e88e3363cffe142c"
+    },
+    {
+      "id": "answer-6da6219a",
+      "fingerprint": "48552bc393d0065617cfd9c5151cf1b01d76fc8493d049e197434f85951594e4",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_6va1s61fja9nrrfje387pcf383",
+      "milli_credits": 6,
+      "duration": 7.0,
+      "sha256": "0b99627997b9f9415939e90b5ff0c291c9aeafe19d869113bead32f9fa743db8"
+    },
+    {
+      "id": "gentle-855487cc",
+      "fingerprint": "892719a9b10c8163420f55c2cbc2b1c5efacf8cc7775bab220e2dd3203c8c815",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_2wpp647wnz8h7td8yfbj0n5pwb",
+      "milli_credits": 7,
+      "duration": 7.32,
+      "sha256": "efb9a2b05c9982b9d34eba3eff4982405d8b8a1cf3568cffd539b064ab4f5ee9"
+    },
+    {
+      "id": "answer-27e88cf2",
+      "fingerprint": "67c887135d43896b4733dfe4b9c5c9e39e94d78cf0fc7d1f5019da3aaf44badd",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_3b98s9hd3z9vasmj2n8vbyzemh",
+      "milli_credits": 6,
+      "duration": 6.48,
+      "sha256": "34176392949b288a0cf2de0b1f22573e225d11acc5b98630b9d6477f79565e99"
+    },
+    {
+      "id": "gentle-a4687804",
+      "fingerprint": "f7d598950e2f1a8c345050136bbf0a2d351b0a548ca94a151be8c13c5f807541",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_0gtnb1h9xe9yf91vyqdcevrphc",
+      "milli_credits": 6,
+      "duration": 6.12,
+      "sha256": "601959a1d74c06e152c70bed308b3449fa5948c3755a4f47c9c45547330caeea"
+    },
+    {
+      "id": "answer-27a43dfa",
+      "fingerprint": "276fc5e43702493e34a5f7a1157ed748a0ad4a31316b1c0fb34cdefc6738fa61",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_2mtw7h1h0g8xbawt86hhk2avxa",
+      "milli_credits": 6,
+      "duration": 6.84,
+      "sha256": "8ee1856c4f3939122f9578023f621c529361c24745b1273ad76fc905340fb10b"
+    },
+    {
+      "id": "gentle-b5a96450",
+      "fingerprint": "a34606723c32828ff51307c874e7e4eaf1d9f528966edcf96d31fcce9e30cafb",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_1ad350as9d99j9evgaj0yvc6cx",
+      "milli_credits": 7,
+      "duration": 7.36,
+      "sha256": "f05ac2e85f7857ffac5268ddb4e8b3aedfdf574a68358e45fa2b32c2f4069c32"
+    },
+    {
+      "id": "answer-7cd49709",
+      "fingerprint": "f9cdc5249a5ea7d39718a8660966051683c4ea673d03a8725854a7b60c987628",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_16qs1etpw68cybjq74yzctm92q",
+      "milli_credits": 7,
+      "duration": 7.72,
+      "sha256": "014fecc779dd3f8d8748cdc853743dc068f1e92a83cdcee779ab6263fbfdd44f"
+    },
+    {
+      "id": "answer-5f02c523",
+      "fingerprint": "23d9a516eed03547166a5e2e4e90bb43d5a842ec57d993e967ba0b0e8761843d",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_4ks4scjb9c88qrsysa5hcr7ffc",
+      "milli_credits": 7,
+      "duration": 7.8,
+      "sha256": "b32ad2b59e017cad8d144602d9d96cb4deefe7909fa812f7a50e2e408f3e33f6"
+    },
+    {
+      "id": "answer-686d771b",
+      "fingerprint": "2952e4cd5b54c579356b6b5d72f4d30981d67f9ccf3f6dd7a12fb4aa4c4dcd63",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_3zh9ga3v6999nv2aaesq8ybha1",
+      "milli_credits": 8,
+      "duration": 8.64,
+      "sha256": "fbf916486e285dae7299f07cc9cd057a8d8d04226e93f4a3c01b98cbdd5a48e6"
+    },
+    {
+      "id": "answer-83612549",
+      "fingerprint": "d109cb8b1f3f7beb2abbebb1e88f920fe09792c4833d6714adfcbb282a882c95",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_0w4rsg6j1v9ffvwe2436r663hz",
+      "milli_credits": 7,
+      "duration": 7.68,
+      "sha256": "5dc2c1e02f6e3f64df54fc3555f0878098c226000a4a5ef46cb2898d09afafaa"
+    },
+    {
+      "id": "gentle-ec089747",
+      "fingerprint": "e478ed5c5a9e8edad9ab2ba47a956c336b5978b19674e9772f4a6c5cbb3a372e",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_5fqkdk6qa584xvn53ryzwgw6fe",
+      "milli_credits": 8,
+      "duration": 8.96,
+      "sha256": "9c1cd7801a4f27378b02a0d65e681d4864d88471dd47eb3fc524aad1f869d740"
+    },
+    {
+      "id": "answer-db8cf790",
+      "fingerprint": "16a8636ef24bbaa5bcc732cf26b9aaccfd08b37a455529ed3b922726a28751f9",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_4s7c0jmn5v97393t7eqd15dzfp",
+      "milli_credits": 7,
+      "duration": 8.04,
+      "sha256": "64a3129bddbc67c51502a9c18939d0f4376850bfeaf8716fc418181fd047db18"
+    },
+    {
+      "id": "answer-3c79e7ef",
+      "fingerprint": "2a1471f6120c382b6bf696dca28151ba7d5f81226eb4ec8ee9d3c8ae9ec69efc",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_1v7jehy32m8twvhn60zgyet1hv",
+      "milli_credits": 7,
+      "duration": 7.84,
+      "sha256": "e39ba310da2de4821f1aca3a69156e870623d500dfd6a955773e7ba118180792"
+    },
+    {
+      "id": "gentle-994696c2",
+      "fingerprint": "cffa95d497fbd04f54bf548a8758e4adaacf9facc4b567bf3b73f07cfb8a7b2c",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_7pnxj6sff680nv74dsmehw4thz",
+      "milli_credits": 8,
+      "duration": 8.64,
+      "sha256": "d42c370ec7a0c1c09fb398b6908fb225567093880e1f354165cfb1d2b7d3eb1e"
+    },
+    {
+      "id": "gentle-3f516a35",
+      "fingerprint": "a338463eef8fdb3e20314e72963a1f3678823e84c2763ab024238e8cac3f1731",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_58kyqk0hrh8q78gs3d7j6979wq",
+      "milli_credits": 8,
+      "duration": 8.4,
+      "sha256": "75f789271ca4d9ef88de40857fc1d2573e00b861b1e3f2b878379c58a9200654"
+    },
+    {
+      "id": "answer-cf03e722",
+      "fingerprint": "254049ab5771663b1086cbb6faa4704e0fe8367bbfe07eb537fdfeadc89733a5",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_23rraada859ykayayjbfk5pes3",
+      "milli_credits": 7,
+      "duration": 7.76,
+      "sha256": "96309299f2a50afeb87494f4d8761d448cdf1c8a7d9f4eae77af0863ebe0abb9"
+    },
+    {
+      "id": "answer-f0ce53c5",
+      "fingerprint": "9d420a951cfbcb657544ea0140c063659f65ea926b749ec9f4ac276250b37aa8",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_73tfwe10ks881vchbjnq15sr8s",
+      "milli_credits": 7,
+      "duration": 7.64,
+      "sha256": "2517d37747ca1cb21140496440de2e030844c9d3a5a0e2cf51dddb7e33491d6e"
+    },
+    {
+      "id": "answer-4d8512cb",
+      "fingerprint": "e85ede671b6fc7b1f4f8fa6bfe2def3478246d9b85704dcf55337132c401aa9e",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_2h0pt4j8fz8ywtyhbv04kfjjrm",
+      "milli_credits": 8,
+      "duration": 8.28,
+      "sha256": "170d07a4eb4fe10709943385cca335276f8edc4384a32ab35bf6296a5d3e4e88"
+    },
+    {
+      "id": "gentle-54f73049",
+      "fingerprint": "2d6d345c8a1884b688414e48eb326d3891bac54c11106c4bf595581b3b3a4576",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_1515qvprgt887vz654yan5d0xp",
+      "milli_credits": 8,
+      "duration": 8.24,
+      "sha256": "e5af41910844d63e173d7dd576863ee636bab2d6955ccd56a8c8b1df9e751a9a"
+    },
+    {
+      "id": "answer-79a0d476",
+      "fingerprint": "4dfcab6e1119b2f70786308158748d49274722cdd74a6c6ea97c3d61336ee10e",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_5zv0f5tp138mxv8w0h7zp3mpt7",
+      "milli_credits": 8,
+      "duration": 8.4,
+      "sha256": "24e05f3e0ed7087d6fff2c6cbdd1eff83d6e1422b41e956b81e4fbb8bf1a73c6"
+    },
+    {
+      "id": "gentle-70342938",
+      "fingerprint": "3d28e92ec046335e899be912111f0d3749d307dde0d0cff4eafb4dcd73f0081f",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_4hcgv4nzw79azr6rzkk2sca132",
+      "milli_credits": 8,
+      "duration": 8.48,
+      "sha256": "39c060fd0f8746122d7b95b481b6f1101069d0544d3be254b72a62472a3e42e9"
+    },
+    {
+      "id": "answer-76ad6c86",
+      "fingerprint": "58dd080425a9bbcf5589a51d37d714eb00b7104016dcd8339f22f8928b182420",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_3r0hm6zzgr969vqxd6fp71j433",
+      "milli_credits": 9,
+      "duration": 9.72,
+      "sha256": "ac1de858026f606b476b5a8043238c0ccfe393aa2241c345cb794c07c2c28d62"
+    },
+    {
+      "id": "gentle-50a19224",
+      "fingerprint": "0739d6efdd611327d14dff7e99b92be5115170f09dca2ab8345ac8a3eb5daa25",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_7ejkfv10db9cna5s8fzhj6m84t",
+      "milli_credits": 7,
+      "duration": 7.16,
+      "sha256": "5b826768722557dacaa9deab9ff29eb41b7b6a762c8ff777f3f2bc3481e97fa9"
+    },
+    {
+      "id": "dharapat-1-start",
+      "fingerprint": "24c1e459062c531e013cb7718acbfbd556abf6db1c6720863e71e380cd28d204",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_6hzbng6dgz9mxbd84129p42cgs",
+      "milli_credits": 8,
+      "duration": 9.0,
+      "sha256": "b12261537107be40fd2880e70a09c5b2947ba7bf48e3ce86b7e6a058384019bc"
+    },
+    {
+      "id": "dharapat-1-s-one",
+      "fingerprint": "06ae8e1070d32306468e43c44d149b2b344cb83cab4a9b8f291fc0a7fb781004",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_2z7fk8vrnw88e85g8tc3yww7yh",
+      "milli_credits": 5,
+      "duration": 5.84,
+      "sha256": "9b569115be53be8dcf06da3cff39a3c49b234a295c3fc992d339355b9d73be93"
+    },
+    {
+      "id": "dharapat-1-s-three",
+      "fingerprint": "cf19341829f9eea882e536e20ec9ba36c1c37a462af97fb40e41448c01eb61cf",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_2zfjhmfd6d9njsq0nbde5f763y",
+      "milli_credits": 4,
+      "duration": 4.32,
+      "sha256": "badc9357ce15c41836cd0b6a81331d29af7311e89c6acc108f53b99bcf5f0e97"
+    },
+    {
+      "id": "dharapat-1-s-two",
+      "fingerprint": "f06232a54570daaf79733a82965b3bd6baf41e7904e85c41d812f14139c7ee4d",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_0pr5afjrwp9qyam2n34sr4zrkq",
+      "milli_credits": 6,
+      "duration": 6.0,
+      "sha256": "5b6106bcf6fabfc7cacb03976184008e07dc734975772a39ab20922fe89f8f2d"
+    },
+    {
+      "id": "dharapat-1-s-four",
+      "fingerprint": "3e41cac1b779cf63c9c33629ff403fa6009c40c6d16a2f7279e32806be6776fb",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_2csdz4wedp8zcvwe6bcxyeygxc",
+      "milli_credits": 4,
+      "duration": 4.72,
+      "sha256": "e637e36107a491920831f99a254260f6ad31a657637781f2421c72ccf149773e"
+    },
+    {
+      "id": "dharapat-1-s-five",
+      "fingerprint": "bf5fda98debc400c496981387897f59b1afcbe974d12010976b8ebc64ba68528",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_1g0rtmjf9p8anv2vpz0987qmpy",
+      "milli_credits": 7,
+      "duration": 8.08,
+      "sha256": "feb90db6cccbbf364c50a3d3f17512ac97273c4fcf2e42cb971131b1bb5f626a"
+    },
+    {
+      "id": "dharapat-1-s-six",
+      "fingerprint": "f7eb38c493634b2ea8e5349d337b01637334dc54847f22ce3f3a6e447b0ba877",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_1svperqzw89ae8xcv9fcqrxczq",
+      "milli_credits": 5,
+      "duration": 5.04,
+      "sha256": "045cddbe156ba8fb59db68b3ba1950a0616c16f72b884b81dead645d2c5774ff"
+    },
+    {
+      "id": "dharapat-1-s-seven",
+      "fingerprint": "6e7a9ac4f971ce31e856f8d9a9880a93dd75fecef8694c2765eed47409688092",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_2yw5ad01ms8269vtqq1gw21j6j",
+      "milli_credits": 4,
+      "duration": 4.76,
+      "sha256": "b26af52a59e7075b37781f1da727f58d90edb918dfcb01d101230ec9780483f9"
+    },
+    {
+      "id": "dharapat-1-s-eight",
+      "fingerprint": "55afe1e34eae680641a6673b2512891a28b2ae9b5221e13db97d531104b38442",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_37cwtjhffk9sstx3qzrf0xxswe",
+      "milli_credits": 6,
+      "duration": 6.2,
+      "sha256": "03eca5a61676b76fed65e492ff9140d5e290be91863a853b6ee2c9758c11a476"
+    },
+    {
+      "id": "dharapat-1-s-ten",
+      "fingerprint": "99c612280386d7c5984e4752c48879f764d974f9e20f4f4b7023c4c4ef45d2ca",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_0svasncfbc91zr62f7d6qqnt59",
+      "milli_credits": 5,
+      "duration": 5.52,
+      "sha256": "43f3f93de7868000832cc5b4cab2c3569e6567ee5b8b9a81f3c00fba630aebef"
+    },
+    {
+      "id": "dharapat-1-s-nine",
+      "fingerprint": "cd983e6437af514a023f3e9f9427b01b379ba8f853c072db8603a38d31f75c4c",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_6zeh1d0mse83wvr9ye8c0k4z4s",
+      "milli_credits": 5,
+      "duration": 5.68,
+      "sha256": "a50a15b6499529cf979c47d308be5110698b75dae141c424ff3968b987e2bdcf"
+    },
+    {
+      "id": "dharapat-1-p-mangoes",
+      "fingerprint": "e045c6dcf9165cf63381c388bc3b35ba0461552f27ec8d9c64bed4141c8ef827",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_1t5r8vtm5586ys1pj4jjbvg8x9",
+      "milli_credits": 3,
+      "duration": 3.52,
+      "sha256": "8edc2e8f51999e51e04d490f4f6326852028a82bf1a43d302e7a2421ab5c55d0"
+    },
+    {
+      "id": "dharapat-1-play",
+      "fingerprint": "bcde3dd602fc6271967ceb2e022ab8df7d2b4e4fb5f1859416bb1bfad069ad33",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_7ptr6927nn8tts6npgf07b0qfz",
+      "milli_credits": 3,
+      "duration": 3.6,
+      "sha256": "22aed4356f181677691fa2da886e2acd447980225339ad995e5c9e894bd4508a"
+    },
+    {
+      "id": "dharapat-1-p-flowers",
+      "fingerprint": "34f953bb5b1b7935ce3264ee99a11b0872506ebc9f114bcec56cca5cf3992c3a",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_2ma5kqrfnn96brevcj57qw2159",
+      "milli_credits": 3,
+      "duration": 2.96,
+      "sha256": "c50ed6bd22460922d658dc0ab7f70c2e556317475c4c9cf424f0c6af444d22e4"
+    },
+    {
+      "id": "dharapat-1-p-stars",
+      "fingerprint": "2583d80c889119540c794a482c01449516a97614164298dbd22fdaacc1a7e127",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_0k65bz76bd8m59abks85ww6ba9",
+      "milli_credits": 3,
+      "duration": 3.04,
+      "sha256": "b708aefaade7139c36b63b0df45f941a77e45a5eb1e6530ac2c9e2f7a8e5e4a3"
+    },
+    {
+      "id": "dharapat-1-q2",
+      "fingerprint": "4d680652d05e914516ce40267a35bcdbc881ef8be7affbf83cf2e5750cf8737e",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_6kqhb5v8468qr8djccdxyec65g",
+      "milli_credits": 6,
+      "duration": 6.4,
+      "sha256": "2cb1ed08d4b11fd8ef6a40d57f07d60079345adf59c68e9ca82b701edb75c62a"
+    },
+    {
+      "id": "dharapat-1-q1",
+      "fingerprint": "4c604e02441bed9e22795b8e23472682000122f50551f1c8caad964babab9cc6",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_470je3k5hj9qhs9cbzcztxye66",
+      "milli_credits": 6,
+      "duration": 6.48,
+      "sha256": "074c243619dd136af54ef22fdcdf024ec4e1847b13c5a582b2797e6dffd02a86"
+    },
+    {
+      "id": "dharapat-1-q3",
+      "fingerprint": "f16d8309233f2b29efb5b6940c8eb42cf47749c250c6ff794ce5559f24af1e8a",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_77jt63qf2g9yy9jczy79gpdn8w",
+      "milli_credits": 7,
+      "duration": 7.12,
+      "sha256": "3404c5244267d5085f6448557972872636701928e471d6b89be18359e704b09d"
+    },
+    {
+      "id": "dharapat-1-real",
+      "fingerprint": "e3d08d3046bc5715e33aa43c82d55bc8c4a1ce17d364e76a5a8c853747e7f830",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_5f7xkrmnzg971vv9zrnt5tsgha",
+      "milli_credits": 8,
+      "duration": 8.76,
+      "sha256": "215427f3a19ce084a124ad94163748140a9da843c1d0ab294858305a251bac79"
+    },
+    {
+      "id": "dharapat-2-start",
+      "fingerprint": "0f2ba00a5cdcf13f93e488e2773a7aa26497615f5e1f5b99336c28cbfe87a827",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_3tt6xx1h2t9geatq8h33ax7w4n",
+      "milli_credits": 6,
+      "duration": 6.88,
+      "sha256": "35bbee499c77dc827ff70d1a615ed6cc5b3802535bbffd9a01ddcd513d8ac71d"
+    },
+    {
+      "id": "dharapat-2-s-ten10",
+      "fingerprint": "a0f27b3646f67f8e665abda0af97c02d71174681d11b6cb2805158a5c3e00c50",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_7xxy4hvfhm83d83hm4zqsbsyjh",
+      "milli_credits": 4,
+      "duration": 4.84,
+      "sha256": "77323805ebb20728010910763cbda7b823f4deaa9d1592fb4bf9584872e5f430"
+    },
+    {
+      "id": "dharapat-2-s-twenty",
+      "fingerprint": "35c8eb2a6170d36b231807f4ca6398c612f7008b22cb879c839facd43b83f285",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_2b5ngzx0408cer4pcq8g9pb5y4",
+      "milli_credits": 5,
+      "duration": 4.88,
+      "sha256": "2442607318ca03f354d1fda62a62008e63b42a12505efec31c48bc60996f6026"
+    },
+    {
+      "id": "dharapat-2-s-thirty",
+      "fingerprint": "8926827fbf7ac1a3c32b3592a2d4fc809417fe888ebc799df2f523d092d63311",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_5ndksnazb58bnsyv8tvkxvhmt2",
+      "milli_credits": 5,
+      "duration": 5.0,
+      "sha256": "9e32a4b727cc5ad08478141419c72714dec1f74a55faebb6929daba2e02829ba"
+    },
+    {
+      "id": "dharapat-2-s-forty",
+      "fingerprint": "3e724c76f0fbc4c24da266c8d4393c18d699f1392823b961ff1ed3f43c6d4124",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_697eprdxb79htrc2wcgzgdmhfk",
+      "milli_credits": 4,
+      "duration": 4.84,
+      "sha256": "fdcf48ba747277211a87c433200983f5214f75f1c2708f708e540ce0ed52cdfa"
+    },
+    {
+      "id": "dharapat-2-s-fifty",
+      "fingerprint": "b7b29330b4038d5f0e63f5cdc748457a54629167293aa473c8023a49315bfd11",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_2vfqmkdzd28g1s85taayygqc27",
+      "milli_credits": 5,
+      "duration": 5.16,
+      "sha256": "dae336649a8bebfc0cb5e55159b8d7809308f9a5fb4a8d56d7f1570dae928d88"
+    },
+    {
+      "id": "dharapat-2-s-sixty",
+      "fingerprint": "e478d0158112ce320d5ce45f5165941116e79d718db57d2ed971babbf3faa83c",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_016zyvcf409c8r6n399acmwh26",
+      "milli_credits": 5,
+      "duration": 5.08,
+      "sha256": "cfb4f96ad37b2802858b1d6a74b6a3859e7bb13c5fc20a53723d0aab480c6264"
+    },
+    {
+      "id": "dharapat-2-s-seventy",
+      "fingerprint": "2d2aa0d066e8392fd9d037be540e4b3ac9b36235f448a2ec3c0813233ca5c8a6",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_1d3mpan1aq9x2senkwkdgkqkx1",
+      "milli_credits": 5,
+      "duration": 5.2,
+      "sha256": "8c7c32887d303995d11f7ce21b9edaf57d39bb908c5373feecc4bcf70659515b"
+    },
+    {
+      "id": "dharapat-2-s-hundred",
+      "fingerprint": "68aa9c74a2b238569420d1b882c828a74722d5c1fbde8fcdc3ebe9667c47b629",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_7bywb11kt681sszhk6y9jjyp4c",
+      "milli_credits": 5,
+      "duration": 4.96,
+      "sha256": "15c7ed1470113d68836fb53a1f2a8d427a9693096e2002627d8c005c22f5ef68"
+    },
+    {
+      "id": "dharapat-2-s-ninety",
+      "fingerprint": "66e4576d9e9bbb7cc3f294224e731043670ae81cddd581c17b41da482c7031ec",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_0es7mxqvms90aac7dg554a8xcx",
+      "milli_credits": 5,
+      "duration": 5.04,
+      "sha256": "2997b6f88c79f8f985a3838a6c71a6e52d74e4c73e740764bc77efbb0e86a7e9"
+    },
+    {
+      "id": "dharapat-2-s-eighty",
+      "fingerprint": "8437131d6175f825a86b1475617b09104285dab5bd8b00adf0768320447e56b8",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_4dzmhke5jw926t1a0wtj63sm5b",
+      "milli_credits": 5,
+      "duration": 4.92,
+      "sha256": "c37dc745b25b359a2fbcc935249ae443bad9906830ad24a03aad0fca68c26044"
+    },
+    {
+      "id": "dharapat-2-play",
+      "fingerprint": "a824dca447e0e5a6ffafcbfd2527663150484fff622e5e5bb2ffe8587b5c28c0",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_6666f7b35c9y2s11dhzmhzc1qk",
+      "milli_credits": 4,
+      "duration": 4.56,
+      "sha256": "3b3c5f769e3f5c510673b8c29a4e3607e96cd6d9afb5840b77e013ab348ad321"
+    },
+    {
+      "id": "dharapat-2-p-hundred",
+      "fingerprint": "d097f221f85e5ea8601573cbacee7356dc5b5693e63f1c0855728f791aad0a2a",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_1jw9h6q6bq8r9vc2d1p0fd0b7m",
+      "milli_credits": 3,
+      "duration": 3.04,
+      "sha256": "ebd60fd4c9a227bfdfe46b9b14bd4f6f1116a622310fcafe4b62771384e7ee5d"
+    },
+    {
+      "id": "dharapat-2-p-after-30",
+      "fingerprint": "3f7eedf5529330795a3d814760bf8248cc3741131671a35e538fd6862fa71dfc",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_1nvpew2z5f8v7b617qtys8xg16",
+      "milli_credits": 4,
+      "duration": 4.36,
+      "sha256": "ed3c3311b0f9e7b80b68d7eab1d309be4ef0dfe0a8da3fa89a910ff7b01162da"
+    },
+    {
+      "id": "dharapat-2-p-fifty",
+      "fingerprint": "504f1cc61be92e4ddc92ead5e2d868bd54cb56cb9c8cf18295343e4edae88c29",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_4gv57ajs1c8avr0cz80qr56dwr",
+      "milli_credits": 2,
+      "duration": 2.16,
+      "sha256": "d39cd22f0f5bfdf8cd0f9ad3c522b4e156de8e7630d788464792e4bda44e8720"
+    },
+    {
+      "id": "dharapat-2-q1",
+      "fingerprint": "0dabee09dbd0f074ce25dfad08adb9f57de7963abd55f9d14279194ea05b0874",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_4n1py6t5xh8jkaqk1xkcy5zp8h",
+      "milli_credits": 7,
+      "duration": 7.56,
+      "sha256": "2f8b0804793533af59bc154293b5f0817e1e529e212096ef1117d79f470634a0"
+    },
+    {
+      "id": "dharapat-2-q2",
+      "fingerprint": "1f25b29db4fab490806883ee9cf70a71030e3c71426fc89ee5a6e10322a14319",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_5g3w2w1kpa9a1r6q6tbzm257t5",
+      "milli_credits": 8,
+      "duration": 8.48,
+      "sha256": "e663306f552697c463db2c9064848bf536cb9fbb92540c90fb98c68f3f61a4d5"
+    },
+    {
+      "id": "dharapat-2-real",
+      "fingerprint": "f533d6b56ad801dd89ccf644c18a7d0b714808227f1ec7b71652b1037b2e16f4",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_0w5cw9n45k9t49ys0jymy73npq",
+      "milli_credits": 7,
+      "duration": 7.52,
+      "sha256": "32ff6193eee421e575e0131817e4d789737365d1e024e769c4c9cc2ec54d0549"
+    },
+    {
+      "id": "dharapat-2-q3",
+      "fingerprint": "485ea2e28c6c35fe9d907ef1610d095ab2cb027380e141de59fb1f7454524eac",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_2f2v4c3fw099ga27yctzdqy4ev",
+      "milli_credits": 7,
+      "duration": 7.28,
+      "sha256": "fbd29e07a4a94adf4d4315a86a14ae98eb379cdce696052b8422fc75c567ed26"
+    },
+    {
+      "id": "dharapat-3-start",
+      "fingerprint": "3b3f77587b205f08c5dcdceab99756fab06a77f8319e4c3d0a5186339462362e",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_6qd2b1bgey9449vjn14pvn7fcy",
+      "milli_credits": 8,
+      "duration": 8.44,
+      "sha256": "26d5a5f6096c62afb7be3b3e385ca4ab8fe078d62bb648489e104e24d52c1a85"
+    },
+    {
+      "id": "dharapat-3-s-x2-1",
+      "fingerprint": "64032bbec6ab58ad7c2c4a3c1147b9ff14109ec62b58b541719e1936965e7f20",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_4vsr0ketve9ssvtgh3y0gbhd58",
+      "milli_credits": 6,
+      "duration": 6.96,
+      "sha256": "ccf6bc2c208752b48494e6534314a5bcfff065e37197ee849f98f520f602c17b"
+    },
+    {
+      "id": "dharapat-3-s-x2-2",
+      "fingerprint": "a2b40c301ab65898c78a59695eb071251c44849efc3818cf2f562243fbb8b0db",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_46ybvvc5qz80rrsy4wnt17jpcc",
+      "milli_credits": 9,
+      "duration": 9.68,
+      "sha256": "095812bda3f371783d639ee12597d62f5bc6880b2e2d31f3a0df0643f6e31375"
+    },
+    {
+      "id": "dharapat-3-s-x2-4",
+      "fingerprint": "741001b3476d0285bafa50c454d47636d6aaeff8a311c3caeeb790eeb0db6974",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_076jge6swf98n86mkzdx4td9b6",
+      "milli_credits": 9,
+      "duration": 9.4,
+      "sha256": "928f349b3ca499f608cca9a76b4094b8b704891495a76f7218087bb1e6ae33ca"
+    },
+    {
+      "id": "dharapat-3-s-x2-3",
+      "fingerprint": "cfb7b67126101e3501a2fab8e15a16397fa00638f65e430be2a82f2fe9075fb7",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_1zgh60xgct9y095ahpxam6y7dn",
+      "milli_credits": 10,
+      "duration": 10.44,
+      "sha256": "2edebc133b3cfb23278ccc81e7229948ff4761c3a24c3a4d935a1d77a30ad65d"
+    },
+    {
+      "id": "dharapat-3-s-x2-5",
+      "fingerprint": "8062067aaa032a0c21dd7d0648c51b97973eed79bf113adb892e628f21aa178d",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_44tk4v8dt58v8b56msfv0xaj0n",
+      "milli_credits": 10,
+      "duration": 11.48,
+      "sha256": "ec204848561668a5d835018bb417248730e15b4b44429c9acd0f177c3b1e1b09"
+    },
+    {
+      "id": "dharapat-3-s-x2-6",
+      "fingerprint": "22fb35cd09b962670885d1c2f9275163ff20a614902edc912cc51b7b53e7fdee",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_5f2k41n58y8c8r6tcdh0y05zsk",
+      "milli_credits": 8,
+      "duration": 9.2,
+      "sha256": "29d4d2e60555bd7777e9e6daa2c291ff9d8608727c6a915bbb196871b12c3de9"
+    },
+    {
+      "id": "dharapat-3-s-x2-7",
+      "fingerprint": "649cf795e16ed4c96f401bd2b9eeba2f1e324b8ed24112902a422d273067537b",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_5e4dztwspk9gxrf3sa89twnrnr",
+      "milli_credits": 10,
+      "duration": 11.36,
+      "sha256": "83b3b0accda1e2759fd80b6fc12e08f5b74496d25ab82883f6225efd62018535"
+    },
+    {
+      "id": "dharapat-3-s-x2-9",
+      "fingerprint": "8c1b622e5b320b8eb7392af78d5d7d3f2366ec010e18393f3996889a65afea56",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_5q2vj5vmmc9tztt6y0esjhdja5",
+      "milli_credits": 10,
+      "duration": 11.08,
+      "sha256": "886e2a7b5381909f416ccd19c15095289e2eee815e9dd6823cedf43c8a53dd85"
+    },
+    {
+      "id": "dharapat-3-s-x2-8",
+      "fingerprint": "dc7bf692b5f2e3073d70337cafc6364abb4089d66a7676509b99b58ce0069d78",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_2s70smgyp18stbx870wref25cx",
+      "milli_credits": 11,
+      "duration": 12.12,
+      "sha256": "687f15669b481110d680592d0a2d37cf07c27194233aab4852681869b77ba7da"
+    },
+    {
+      "id": "dharapat-3-s-x2-10",
+      "fingerprint": "77e9028d1afe962e41e739b9ec2b6509cb474337404310ea88c8754e0fec3d10",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_7p09yxsvk197nt92y5hky1dpv7",
+      "milli_credits": 9,
+      "duration": 9.88,
+      "sha256": "53d88463ef7e055b3d1addeef21fe7cf6b40f16573a69678c702b69e104f929b"
+    },
+    {
+      "id": "dharapat-3-play",
+      "fingerprint": "e633619901b30b88f7645fcaac6d43109335624cb79c42ac92632638263cc7ae",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_2hfzbejev59dbb74qg23480ytp",
+      "milli_credits": 3,
+      "duration": 2.96,
+      "sha256": "5bb95b1103ba20d934a4651837a0b0d2999d4acefbe3be0f8c5ff687998ca537"
+    },
+    {
+      "id": "dharapat-3-x-pairs",
+      "fingerprint": "4bb62c0c203fb621c508f6d9c2e77756c7a83f25b98f2a616c992d745f9afee2",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_0ynssemp8x801scghng1rbhw13",
+      "milli_credits": 8,
+      "duration": 8.32,
+      "sha256": "100faf5f3ff5f5777beb7a94c2f21bfac0f927be5d78ca9dc0b784c5ff2e60fe"
+    },
+    {
+      "id": "dharapat-3-p-two-four",
+      "fingerprint": "9347a90d2e423cdb4aa23168949997d8a0f82902b9df6c159c0df588e3827cf4",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_1gx6js0aha9yyv8q05wjv511bs",
+      "milli_credits": 5,
+      "duration": 5.96,
+      "sha256": "fbd27694d4fb643b006fb21d94fabfab72848bcbbfa8aedcaee85d4445819020"
+    },
+    {
+      "id": "dharapat-3-p-two-seven",
+      "fingerprint": "4f5a37d2cbad2854ead485d5357edc46fc1d89eb755ba7eb787c5f3ce28c36c3",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_31bbm782589mntm8wzw0t6y30b",
+      "milli_credits": 5,
+      "duration": 5.28,
+      "sha256": "11810041609fc32e09468e4f9e44740dd8ea368581c3b1f5296a6b2ebb60bd14"
+    },
+    {
+      "id": "dharapat-3-p-shoes",
+      "fingerprint": "1e3da8a2960b61a7c1e23fd3eb34813624d3296bf517a9ba87bd4b718b987677",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_6552xds5878xe8bkk04cqxdnv5",
+      "milli_credits": 3,
+      "duration": 3.56,
+      "sha256": "94b10dabfb146f44589e896cd2b1a80d6eab04068b3955e031515a9188966cb7"
+    },
+    {
+      "id": "dharapat-3-q1",
+      "fingerprint": "48091fd0bdbf713841a28b5e68031c4d7fb8cf6b4734d31babc4ad4a234c809f",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_6qcqv47pmf8djby11enw72yz53",
+      "milli_credits": 7,
+      "duration": 7.48,
+      "sha256": "de5b323937362eb7e926f9a10882706383cc989969bde283303b17212097d2d1"
+    },
+    {
+      "id": "dharapat-3-q2",
+      "fingerprint": "db48d71ebf3329a79f814d4c6d35be74501921294de5ef631110ae778b9ba376",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_47taxqtq679ewsyby5k1mkrm7a",
+      "milli_credits": 7,
+      "duration": 7.72,
+      "sha256": "2bd8f980feac41f52c922193ff030b826fa1dd8d7d96db7f242b92b6a8b0826d"
+    },
+    {
+      "id": "dharapat-3-q3",
+      "fingerprint": "6fbb4b1e292bcac649fe8a8619420382da8b97c850a606dc1a296a12353f5559",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_1xxnbg8ram86hv12j2ddvdhgd7",
+      "milli_credits": 8,
+      "duration": 8.52,
+      "sha256": "a4b06f432746c3372840ca526a95a2512da34ded8f9a555c5fd86e5ecea0d8d4"
+    },
+    {
+      "id": "dharapat-4-start",
+      "fingerprint": "725b072a25322c940b434f69251e300bbea79465f3b987485d60ee9a61dab9db",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_3jznkzbym28k7b82yksvrdhtsp",
+      "milli_credits": 6,
+      "duration": 6.28,
+      "sha256": "91873cad940656fc860b00e9129d2e73a455eaa37de84b6935eb240837efd4ad"
+    },
+    {
+      "id": "dharapat-3-real",
+      "fingerprint": "d228f80cd6f2e0ab25564c5a2f99ffdd1890332e7bda3e9b66781ee0b0db80ca",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_6jvaxw7sb58w8aakeseves19h3",
+      "milli_credits": 7,
+      "duration": 7.88,
+      "sha256": "9a83c8e318a72ecdc136aaee7b79823af0dd71f905130cef6da8031942bf108f"
+    },
+    {
+      "id": "dharapat-4-s-x5-1",
+      "fingerprint": "d58ac7c080c38083b0bca6d98c4e33654d73c50160c05c75aeb2cbd19756abe5",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_3169m7de909gx8kgpfk4nbat01",
+      "milli_credits": 8,
+      "duration": 9.0,
+      "sha256": "0cfd5a149175978e32768513cbefd0b1ae26b2ee166d06e4d72d2214c6415617"
+    },
+    {
+      "id": "dharapat-4-s-x5-2",
+      "fingerprint": "294baacf94bb9bc1fcf4c99025f849c5c1d333a0e5d6003692a27fb966c3b8ba",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_0z5vt9fm0589ybeq4qdsypqece",
+      "milli_credits": 8,
+      "duration": 8.68,
+      "sha256": "f10c61bff2bc9c898af5bf91691859caf86181da24715da7db509a2117d1a4cd"
+    },
+    {
+      "id": "dharapat-4-s-x5-4",
+      "fingerprint": "9434e979aba348e050181e4b8b4bcb8f5db1e7d910e2a5467ecd482aba4cd093",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_6gw2cmmez09jgvgbqvszpcf343",
+      "milli_credits": 8,
+      "duration": 8.92,
+      "sha256": "2649cec223c49588f766f0b5d9f378fc99de2a9dfb904e29aea6cbbf63b2549c"
+    },
+    {
+      "id": "dharapat-4-s-x5-3",
+      "fingerprint": "374bb11cab3a543aeb0d4f1dfa4e3936dc3e9cdf06fc9bda1502b6c85d3503ae",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_0abrsffwa49ecs5qgsj096s42d",
+      "milli_credits": 10,
+      "duration": 11.0,
+      "sha256": "e9907fc3650f6a3017c9263cbe90ac3a135baf861b122fc60c8ff4c7869cfe9b"
+    },
+    {
+      "id": "dharapat-4-s-x5-6",
+      "fingerprint": "4533ab4e5acf1fcda8bd6e38404fb65abdfc57d70bf48347e3d23487d9fcf6b0",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_0z0rfkrknt89avg0pfpxdrem25",
+      "milli_credits": 9,
+      "duration": 9.44,
+      "sha256": "0d62abb6c40c1ab15d9a513e545a651e9ff8f28592b4bc8f185c2bfac4951a57"
+    },
+    {
+      "id": "dharapat-4-s-x5-5",
+      "fingerprint": "0131bf9f8b6344a15aa4b46de85d7194b905304b2132de68e71e8fa7c5670ddf",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_7tr23rc7329btax6m8n3nd8va5",
+      "milli_credits": 10,
+      "duration": 10.68,
+      "sha256": "15e8655e36d01606d4e32679b69f4ad7f8b3ab2c27d1a83496d54bb0b615f6f4"
+    },
+    {
+      "id": "dharapat-4-s-x5-8",
+      "fingerprint": "6faabde89083117f59e0cf128cc1cab8c555385eae08048abdf5903e90704f5d",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_5ktcvpq1yd98x9fb8xc31vvdcy",
+      "milli_credits": 8,
+      "duration": 9.04,
+      "sha256": "3fd5b9123551569de0fe8691c49eb6360802ce60914c9f4e948ba6866dd36afb"
+    },
+    {
+      "id": "dharapat-4-s-x5-7",
+      "fingerprint": "88fc616a6a17555410ef0011aa0003ba1bb76a472a66e7a2378728cc108148f2",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_7a799fyg5k8rsa92vphscfwwy9",
+      "milli_credits": 10,
+      "duration": 11.24,
+      "sha256": "91dbd4147c7991bf70b629b91564665160f85675389d151beae8a46b830c0ef5"
+    },
+    {
+      "id": "dharapat-4-s-x5-9",
+      "fingerprint": "f18f1a855f12808f806dc25e09779ef591bfb8db50fb304a91397a701670f24a",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_1wj37qs9a09wp9t9qs5exrd6fs",
+      "milli_credits": 10,
+      "duration": 11.32,
+      "sha256": "6d2f628871f8bd0abd907f7c1779357c9686fff0f672d2f14658ac069f541a79"
+    },
+    {
+      "id": "dharapat-4-s-x5-10",
+      "fingerprint": "dd8f5d94925e33e0fef048fa22c630ce8823b1b0b7463e66482c056612117ce1",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_42gpxpm7px8fnb5arv4bgbw48f",
+      "milli_credits": 11,
+      "duration": 11.76,
+      "sha256": "cbdf14d0c515aeaa31884283af8956560ae149265b46230968b404f11de3378e"
+    },
+    {
+      "id": "dharapat-4-play",
+      "fingerprint": "dce9bdca05221a47de16725af3d03c80317a2943186074520e0498c2b194b1e3",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_09n2a13ttp8vpvdj3743hk8vwe",
+      "milli_credits": 4,
+      "duration": 3.76,
+      "sha256": "38d23395191a7a21dab271af1c7f949553c8981384cdd8c3644660ba5f30edb4"
+    },
+    {
+      "id": "dharapat-4-p-five-three",
+      "fingerprint": "41e743aeca20f93b6b8e4aabffdf6a4785a273cb5d5d4c9755e3ccc5834c9e60",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_7v3tnbjheh8czveh3t35p4h723",
+      "milli_credits": 4,
+      "duration": 3.76,
+      "sha256": "1b93e07b83c525aec3657188fd2e0cb5ca8c8313278cea927e4ac5fececbdd2a"
+    },
+    {
+      "id": "dharapat-4-x-fingers",
+      "fingerprint": "6b15e07d93e8a3fcb49ff5e96f75d815be1254355cbed3680bf44e56ec4f050a",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_3dnw1ztm3x92bac2nre9nh43ga",
+      "milli_credits": 12,
+      "duration": 13.12,
+      "sha256": "efe65c31c0bcbff89d7f7f4b4d0aae04be19f4a721c475565264e3f2873ab96c"
+    },
+    {
+      "id": "dharapat-4-p-five-six",
+      "fingerprint": "71926e9081cae08d8d7b3b88c7d90f526942b64be192010a151411a90bc14638",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_60whxf18an883r25s4fqzm5c35",
+      "milli_credits": 6,
+      "duration": 6.0,
+      "sha256": "5ed73be04a6a319c934b6f6ab304cf33ceb231b0b7ba03b59fc61ccfa36d389c"
+    },
+    {
+      "id": "dharapat-4-p-hands",
+      "fingerprint": "c96cb3bfe766fa1e50eeb5402be07b06e4ebe55e6e82ac78e057c72650db6acf",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_5fs3ecrq3y9v3btky68apxf11y",
+      "milli_credits": 5,
+      "duration": 5.64,
+      "sha256": "c466168ac8998635271ee208637101bbfc80dba7d928708f5942561fa567ee39"
+    },
+    {
+      "id": "dharapat-4-q1",
+      "fingerprint": "9f0464458972e87ffb0e43d9827863471f8c4b785b08345340e69907cdc85391",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_3ggy6b12ck9k2984w8p7psasnv",
+      "milli_credits": 7,
+      "duration": 7.52,
+      "sha256": "64edde7b002e2dfca04568e5c7bd143ac9a5daf91866efb5aba14a0488209348"
+    },
+    {
+      "id": "dharapat-4-q2",
+      "fingerprint": "7c3c5dd2afb6f07c61afdf13e1c994f886f1256ba5babcc4d5d0b95a8a88a677",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_5esnzvc8xt8y8b511egpm8t0m6",
+      "milli_credits": 6,
+      "duration": 6.68,
+      "sha256": "a6b6a7fdb3c9d9d78c6b0ee3d52480d88f5cf0e773fb37e8fdcc85de2bc12419"
+    },
+    {
+      "id": "dharapat-4-q3",
+      "fingerprint": "e9baafc0d55e305ca4a59e052f01352f79c654b91c763df5534ab00ded49127d",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_0j9mhny3jc883t0rs234f56smm",
+      "milli_credits": 7,
+      "duration": 7.84,
+      "sha256": "93e717810bbd297843cee073766e45fcde6ffb07fc1e58ff3f8195768f13a406"
+    },
+    {
+      "id": "dharapat-4-real",
+      "fingerprint": "4d1f323be2841d4dbc5c875ca424de644d0a2f0c065f7479f039d4a715e1b1f8",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_1e5effzv1v8dta79j6d0zhwx8x",
+      "milli_credits": 8,
+      "duration": 8.52,
+      "sha256": "33f3d93060ac37de09127aa6b7ab0b961439767a0dec46f269c4272ba764ed27"
+    },
+    {
+      "id": "answer-9505e05e",
+      "fingerprint": "65be148110520301a8477bada0c352af714bbadcdf5f116c7098dfba5f2698d2",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_3vtzz83v4f98g85v45kfpnf3p2",
+      "milli_credits": 8,
+      "duration": 8.28,
+      "sha256": "b23175888d11973a1be8299fb2e05528bf7660be4f3e2a8ca3c99d3362a93fdc"
+    },
+    {
+      "id": "answer-d4c7f73d",
+      "fingerprint": "f5d4de213815da235f52e1f115bf0cf3d3a3ea5bae17e297d8f0f19a6a840fa7",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_0yd0npyqvs94hanwweh4zgbnsf",
+      "milli_credits": 7,
+      "duration": 7.96,
+      "sha256": "23e5e8aabefc7ee4bd943c7d2c5b26902627ecd5c4f4671b17e4c853aff301d6"
+    },
+    {
+      "id": "answer-37b2d644",
+      "fingerprint": "fa7b02316e70c64747140eb8f5befd4f170a3d52e2c1817466947bae9a07779a",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_6sezp1bkeb9vabrxff70d1akt1",
+      "milli_credits": 7,
+      "duration": 7.68,
+      "sha256": "8817ee137f539bee283c8b35e100b0a09316791275536cd9d1a11129ca4e3a31"
+    },
+    {
+      "id": "answer-b6468829",
+      "fingerprint": "7d24ee7df147005b97ff88c5e7788701f8beaa7096e467631f4f7f747ea01212",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_0ewkad3dyg9118s57ysngrvaxk",
+      "milli_credits": 8,
+      "duration": 8.56,
+      "sha256": "b888652ccb8f616b93718977a5a668f153d864650f6e3c07b7f5389bb1a8f1a0"
+    },
+    {
+      "id": "gentle-67905e06",
+      "fingerprint": "a2bd44ca6a25e93d82b84680893363935a3caa0a2e85239c9ce769e1d4f6a4c6",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_17mnd1ywvm8vhsyx39k46rk5b0",
+      "milli_credits": 8,
+      "duration": 8.28,
+      "sha256": "f2e7c68caf5d68467abc6c7bff0c36b459e94d1957a9766c628820d8d0fae7f3"
+    },
+    {
+      "id": "answer-47fa8a3b",
+      "fingerprint": "e685545eb029ccf8fa0af09a4d2805320b0d021381eb86bb2b133157240d8914",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_60e58pspk99brs86gyv1xeycjq",
+      "milli_credits": 7,
+      "duration": 7.56,
+      "sha256": "1e3f28ca11a2801ce885e013016cc7ae07ed6e48a40551ba5b917bfae5e15345"
+    },
+    {
+      "id": "answer-47a0f522",
+      "fingerprint": "eb4e581674938eaa141fb8317fc1bca6f58bdc2b87ac6d8875a4b4db864798c2",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_2ed2zmx63b9n8bdhakr21cybtr",
+      "milli_credits": 7,
+      "duration": 7.96,
+      "sha256": "ff62f5578822cb3fb965328c6940242427dd3733d61841f683971b5b1fd7c27d"
+    },
+    {
+      "id": "gentle-8530c5c9",
+      "fingerprint": "b71e9147e05794ac8db4678e9accdf030eb785cd19f122b19e2f50bfb0fe4b9b",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_6mecancg1w9njrpx4ka97gbt2c",
+      "milli_credits": 8,
+      "duration": 8.56,
+      "sha256": "400691e30aa641bf9103ef85a8c245915cb2f61d924bb63943153eb273d4e709"
+    },
+    {
+      "id": "gentle-23ad6b60",
+      "fingerprint": "b33dc1149f8e10a4fa86d154475bd00e3821b30f8057164fe83d43465daf9aeb",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_04admce52t8kg9xdt53ef4xx4q",
+      "milli_credits": 8,
+      "duration": 8.88,
+      "sha256": "afa6d20c9e62f929d27c8c379975750fac04a6c6436c951b21bdcfd4b5a65260"
+    },
+    {
+      "id": "answer-7f468d89",
+      "fingerprint": "bc0e48ebad71eca5cf610f50b5d17ba4cf8376f11946d5776b05a3f2d7e37826",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_07nd4442x0952a4cyhbkem8zr0",
+      "milli_credits": 8,
+      "duration": 8.84,
+      "sha256": "c05ec7affa7e1d98b8d05b59ac326e6041f3629a32928432bb4c8baa87b1e217"
+    },
+    {
+      "id": "answer-29a348f5",
+      "fingerprint": "ccb8a0da0ee0015636e4e566f4e467d0e359e73233218d3cbd823884e19c83f4",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_26cfxa2va48h5th326akj8x8zb",
+      "milli_credits": 8,
+      "duration": 8.32,
+      "sha256": "d1b988395eea05e1228e74153028823696b27ab06c73787d64449732c1794026"
+    },
+    {
+      "id": "answer-eae3ef21",
+      "fingerprint": "b78a9428da7a1709c68d0704dd6aa4f230f8c2aeb81a2897d5ea842b439821d9",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_6s9h4tveda8nbrwm2qvty1fsbg",
+      "milli_credits": 7,
+      "duration": 7.32,
+      "sha256": "8fe671a38127e360d0187c9dcd12760c58905879f587f3da71e2e9276e20f341"
+    },
+    {
+      "id": "answer-29045bd4",
+      "fingerprint": "de23e9e8778d2887164b13834e4ff6be5a94e4bfe95e7f21f9250ea4585a1ee2",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_5s4thw8pw18t7tc57pa6jc92pa",
+      "milli_credits": 7,
+      "duration": 8.04,
+      "sha256": "56ebae3c4c549ae9fe80224843c201871a60a1220f0d8fe358287243ac94eb0f"
+    },
+    {
+      "id": "answer-fa1cfdce",
+      "fingerprint": "6e4fc1c65e8e00d42d13872b8a6201385fab584900eb89432af6c1e5a49b1569",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_5hk3j9qy5d9ttbfpgdtc2vtr0s",
+      "milli_credits": 8,
+      "duration": 9.28,
+      "sha256": "e663536dd2a988eeab193fa3b1f1abcdb9c9500682c79727a252dc83024bc8c7"
+    },
+    {
+      "id": "gentle-68c6231a",
+      "fingerprint": "1b17affbc12e08b0ade121baf0339e2d8a3aab1e5ff0811e0382564c9eaf3a60",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_67saw83b7n8dvrg9029tg8ht15",
+      "milli_credits": 8,
+      "duration": 8.52,
+      "sha256": "3b86c113831778f7ac7a7501a02fe37374ce5fe6cbd4af1cd9c7a312c8414681"
+    },
+    {
+      "id": "gentle-b02a6a24",
+      "fingerprint": "89fba3e6ebb940137b25e0cd12b6a1a1c1ae4ac6b6de2b86f0faf4b020b51ae4",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_33td0z6fhs88vs6wy2z0vq0r2v",
+      "milli_credits": 8,
+      "duration": 8.8,
+      "sha256": "0cae37661defa305057eb15406db468033e5516c17d27d324878a374d191396f"
+    },
+    {
+      "id": "answer-9e337b5c",
+      "fingerprint": "fe88b9b86d6b724a2d1523a99c957c6d0bf62b606d9425ef503bff7fa77ec735",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_68ez80mx2h8em81wc6cmfxcpn2",
+      "milli_credits": 7,
+      "duration": 7.96,
+      "sha256": "763db15d13d9e69b213263797d3fa15498866272550200340db7636dc7e09eba"
+    },
+    {
+      "id": "date-maths-1-s-together",
+      "fingerprint": "6e18903eec54ae5093cac6a75a5e0ecb024e3ac4799ff6e7cfc0918d9e94a406",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_7pt1szr8yq94mrbqb3w4xtsjgq",
+      "milli_credits": 9,
+      "duration": 9.4,
+      "sha256": "880b9ca1d96f6a8c96398e8693a9f4a570a32dbb52f99b216caac93b022d28dc"
+    },
+    {
+      "id": "gentle-fafb302e",
+      "fingerprint": "3d9ee910839a36c776a399faeae243f5b2307675a46a192987bfd2802a2d700c",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_0xn0pegs9v8n48zp26znmc73mr",
+      "milli_credits": 8,
+      "duration": 8.76,
+      "sha256": "1fc3ceeb5f08ba8433fe260ea28cf00c9e494dd3fd2a88f90d63e86661e3e120"
+    },
+    {
+      "id": "date-maths-1-s-plus",
+      "fingerprint": "8300aef4bb243d78e27f5cbeb4ebdd8c6acb45333cc1aab1c3832f81e01d9e33",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_452ceyxyt698fvatdqcfsysn09",
+      "milli_credits": 9,
+      "duration": 9.32,
+      "sha256": "506470a7a669f3694acb172abea2d9e42417f60f0a91c0a8feaf348a4df6668a"
+    },
+    {
+      "id": "date-maths-1-start",
+      "fingerprint": "4c6f01904f84a75ce91c9ae1d4f0d527494a5d95861e654a9f727212ff3db034",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_7z65y937zh98j90ks8hf3zx6tn",
+      "milli_credits": 11,
+      "duration": 11.92,
+      "sha256": "b60a2dd392cd1e2606ef326973a7b296555d38086c1314b109c7756282f16590"
+    },
+    {
+      "id": "date-maths-1-s-equal",
+      "fingerprint": "f3fefc7534ceacee1a6f42cbbe865ee54e81f2c3c0fdd74ac15068864683f21e",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_61ehgj62ec8ztbp5pft667gpqd",
+      "milli_credits": 9,
+      "duration": 9.36,
+      "sha256": "aa2535cf4f8ad8cf1e47b3f79c106919fcc62f81a05ed1c39ba590c4fd88542e"
+    },
+    {
+      "id": "date-maths-1-s-add-2",
+      "fingerprint": "51fbfa451069c673b8b77e81fe2ad4a451246a9d67f5ef90700deb13996e7271",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_65neaaxj1a8v3txq1mtjqgqqvy",
+      "milli_credits": 9,
+      "duration": 9.84,
+      "sha256": "45628ab17a98afcda939ce47266bf8e55516265cbabd14634098d79227978e8f"
+    },
+    {
+      "id": "date-maths-1-s-add-1",
+      "fingerprint": "99a7ee458a216f5c09a84646b4bd2383d88c262801948c5b08a04cde11794a43",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_1t6gebm6f591eabse21nxe8kfz",
+      "milli_credits": 10,
+      "duration": 10.76,
+      "sha256": "b8e1f8b16a281594771ef0a55d5b3f112696976b983ff6231108b7787aa32334"
+    },
+    {
+      "id": "date-maths-1-s-iftar",
+      "fingerprint": "085546e6ddf08810597bcf7edc3321cfce528292101de791406fa305ce38a5a0",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_7segsy38af970r108s9jn9tnwy",
+      "milli_credits": 11,
+      "duration": 12.48,
+      "sha256": "3aae3c61962c69add2528fe366b5e9dcf0046f859425f3b413780b7b2a435019"
+    },
+    {
+      "id": "date-maths-1-play",
+      "fingerprint": "5ef9cd0f8f17755a2078b9b568038cf3b192f0f5c446ede868746b45c820ab78",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_15djpp9mb19mkawtb28572ahfh",
+      "milli_credits": 3,
+      "duration": 3.56,
+      "sha256": "3c8168b732600ecfe68b59edec7c6e383f89fb6697e803b9e6fd46b3ee0935ad"
+    },
+    {
+      "id": "date-maths-1-p-baskets",
+      "fingerprint": "541c2638a815d61fecdcc76d842fedf50ef6a2ca1604772e9ea8d9b567a4c8d3",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_423j68d6b39338deejb3yyjw1p",
+      "milli_credits": 5,
+      "duration": 5.8,
+      "sha256": "3b1469a48e545249c3e8586b554b4fa381512ee0f996dff3009ac2a551e8d270"
+    },
+    {
+      "id": "date-maths-1-p-four-three",
+      "fingerprint": "5f427be3b133755db5efea102b813646021df01c9f9f655657f2358864fcf737",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_31z8vmj8p8907vnxk5aschqd2k",
+      "milli_credits": 5,
+      "duration": 5.84,
+      "sha256": "cc6a19072f58685cbacbbb5cab03d57e66529db62c62b8b2912dcc14e2a6ec5a"
+    },
+    {
+      "id": "date-maths-1-p-abbu-ammu",
+      "fingerprint": "b546ea377323e14b856f575056b3a7b3e19c7d0355cdc1914ac1d2042a302464",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_19zt6ghmkw8f6s5tr6xa2s8d2m",
+      "milli_credits": 7,
+      "duration": 8.08,
+      "sha256": "b4f843b1594de042ab7e270ca6cb596c00a3319f15476125aa70b96785204390"
+    },
+    {
+      "id": "date-maths-1-q1",
+      "fingerprint": "b5a9a3b04a346db0fff01a3285a9b87cad0ca38103e97644a7b4bb0c26605d26",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_55q1jrt3hc99etw7z2cjxx6evr",
+      "milli_credits": 8,
+      "duration": 9.08,
+      "sha256": "85b1b04348bcb685fdbc06077d406b9a5f2b48c53f3d8404ee076c6d8b012fec"
+    },
+    {
+      "id": "date-maths-1-q2",
+      "fingerprint": "8ae0510fb27a7b7894cf4098d67ab6bb0675532f3f5215b7f3bad00acdd986eb",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_4bff08zbb29fysgm7kznfadq12",
+      "milli_credits": 7,
+      "duration": 8.04,
+      "sha256": "3b3c45f3974533d391e157a939c99738d22985f82100158a29bc23245fd21b84"
+    },
+    {
+      "id": "date-maths-1-q3",
+      "fingerprint": "ace5067b22f71e168fed3885fa95fe27347698ebec76cd3a8fe02ea6ae6676b5",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_3cexgvcmbz8rprtxt19mwfqnzj",
+      "milli_credits": 7,
+      "duration": 8.12,
+      "sha256": "801e72065c70eec512777ded9e602a30bd380be52325d062f0049e8a389827cd"
+    },
+    {
+      "id": "date-maths-1-real",
+      "fingerprint": "b22da8b398473ee861c4e57a707c795cdebfad244b41a58f7bbaf6a753fa5f8f",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_1t7twthkbq9myve9gr97gw9yrv",
+      "milli_credits": 9,
+      "duration": 9.6,
+      "sha256": "8e4e80078d74de57b11afcbc42a6053b18bf7ac79f2879f3a0a7bcfad68786ec"
+    },
+    {
+      "id": "date-maths-2-start",
+      "fingerprint": "53b659ffa28c19b77d6ecf5eabbcda427606835999e8d06f6e4e9c7bc3421302",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_113q6gmsc78yptgtbmqr6kjs31",
+      "milli_credits": 8,
+      "duration": 8.76,
+      "sha256": "60768bd40a9a5d467ace6410dfa69d122175891d2c456703cf6350b2ffc3a01c"
+    },
+    {
+      "id": "date-maths-2-s-away",
+      "fingerprint": "d1e6cca56c6b5438a4dad612a705dbcead2537fb8de604594a40ec6a9b131e49",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_7jgysqde2v9wctx6njs4dsk7e4",
+      "milli_credits": 8,
+      "duration": 9.2,
+      "sha256": "ff5d3dc03502c9dd6f67b0107bfb8a87d13597dd4d474dee91efa0220fd79a60"
+    },
+    {
+      "id": "date-maths-2-s-minus",
+      "fingerprint": "a7020634ff868140e5449b724e5879643b540daa3a0a10a23e5bc827725b27a2",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_150jys75b198193n65pdvdrz4p",
+      "milli_credits": 6,
+      "duration": 6.44,
+      "sha256": "1b93ae5a9dea3e5cc86c819919a711117710d37c6682920292ed571a5eb49c48"
+    },
+    {
+      "id": "date-maths-2-s-sub-1",
+      "fingerprint": "f8e42caa1c2d1d34c8904d97d978997a3a4f9228955596f5c3aec0eb67d8ef55",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_29gjeh44mj99r8nvd6zb4vm5kw",
+      "milli_credits": 11,
+      "duration": 12.4,
+      "sha256": "808488ad5897717074427fee3d82718f049d725bd4645edb45d304f15daf6e22"
+    },
+    {
+      "id": "date-maths-2-play",
+      "fingerprint": "8956b5f9686abd15f1fd6e180977d5af3659ca195f5b10448403e91a071fffd4",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_6aky3vy71796eb1semzvveyvvj",
+      "milli_credits": 3,
+      "duration": 3.68,
+      "sha256": "9cea935d01cb3c6de2dd67b2b5636d6dd8b83f76a42e897fd3d8e6eecdc31d2c"
+    },
+    {
+      "id": "date-maths-2-s-sub-2",
+      "fingerprint": "e4fd48770c3b23b36ace52a1969a252a4f5fcd75b9f8854d1bf2fd9fa661f650",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_669b492zk89dbs4057dng2tvpg",
+      "milli_credits": 11,
+      "duration": 12.12,
+      "sha256": "4c6701db934cb8f9cab39af6c8da7e1cae1833aa9d2e046c29b7480f1fba1c74"
+    },
+    {
+      "id": "date-maths-2-s-share",
+      "fingerprint": "85ef0b89aa4417762c0dd3036d3b956f109d18a4271b2e07ef909d5fe4dc2e15",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_2srw6896ct90ztpcra6fbjtm4x",
+      "milli_credits": 12,
+      "duration": 12.72,
+      "sha256": "875339910f407de080536f9c6336e831971a1801e48d29df660a8b16167051f8"
+    },
+    {
+      "id": "date-maths-2-p-ate-two",
+      "fingerprint": "5951f9d9d364ead2516a2d0e4adfd158f006ae0f25b24001a314a06eeaac567a",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_0x4mfn41xv856a01npqkawh3re",
+      "milli_credits": 5,
+      "duration": 5.44,
+      "sha256": "4d84f07c2dc4e7306db4d283b5740592fe4bca08365d559ea0041029a63947dd"
+    },
+    {
+      "id": "date-maths-2-p-nine-four",
+      "fingerprint": "d64c9fca37c29dea4fd7ff57f4ff55eea18447b611ebd3c68d98ec9b7a42a745",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_0gyaffeef198k864mshze4wp6g",
+      "milli_credits": 5,
+      "duration": 5.64,
+      "sha256": "b73a99f40830732f6b717a2a6b854c99ead9f9a7aee69360e988e6749ceaac89"
+    },
+    {
+      "id": "date-maths-2-p-neighbour",
+      "fingerprint": "f99811136920b155f07058efa617c54d73924e0085c8ed3a78559aa6cdc71871",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_0dc2y0qnp78jp9vx85b3gsacxc",
+      "milli_credits": 8,
+      "duration": 8.6,
+      "sha256": "0ca7a44ed7f4d20ca8cedbe7116ea8e85f7a2ffb6f8de3e6ec1459af686fe74a"
+    },
+    {
+      "id": "date-maths-2-q1",
+      "fingerprint": "e528c08617f6894d784b85199cb9c3769f4162276b1f4cccda9edb05f6d448b8",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_48xxd8mjej9g1am3m087dfz0bt",
+      "milli_credits": 7,
+      "duration": 7.56,
+      "sha256": "a533d4106f31fba6979de980c43d33b405b6f2b020a73f180cc6d48122275ef5"
+    },
+    {
+      "id": "date-maths-2-q2",
+      "fingerprint": "4c2737090a4ef29800e032db14fd434583bee6d0376c55b76e38fa5c8272a1bd",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_7r5fecz26a8wh9k6ktdzkhrkp6",
+      "milli_credits": 7,
+      "duration": 7.24,
+      "sha256": "d20bb1d93a656b0b332c02e156be37d7e7b21f3f35fa6cd1ad3f575504679fce"
+    },
+    {
+      "id": "date-maths-2-q3",
+      "fingerprint": "5333203d80abc69109763d1c0a23061e57ce359a2cf1bbfffb6a0643137cc434",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_4p58qtegg8936ts1cxz78b9v0g",
+      "milli_credits": 7,
+      "duration": 8.16,
+      "sha256": "c71e1e3e2a28f0470b87983dd92d43f5f2da984c4e6dfbc5851d2ffda37a6ad0"
+    },
+    {
+      "id": "answer-3472d07f",
+      "fingerprint": "c1f142428de2a9b20e3f7e0735fc314478cde5560c67cc8039108ccd3c2a31e6",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_449en94m0f8kabb20bsvw95xda",
+      "milli_credits": 6,
+      "duration": 6.68,
+      "sha256": "2ab2e14c656568577f09fa9400527ec020c8efe5be093014f6f7bd7fca6d1b64"
+    },
+    {
+      "id": "date-maths-2-real",
+      "fingerprint": "668f955369800698f97694a7112d9edff0f7d7e2589101252b6af4fea53e6fcb",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_0ng7qcfsww8v28jdzqa5v5mp8m",
+      "milli_credits": 10,
+      "duration": 10.84,
+      "sha256": "3fd730c641a431450e95b143afd8c2ff23026e6525125513bf8d8f61ba370f74"
+    },
+    {
+      "id": "answer-1904eb13",
+      "fingerprint": "a329e0e2073267a01627ebb9eacab22a711193411bfbd2de833a185399d67fea",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_1ehhx67h2m8gh8qdw74tkeeak3",
+      "milli_credits": 7,
+      "duration": 7.96,
+      "sha256": "85ce107e1375601f4e79e6f9d874b4c46235fa9409a934922864cd79afa9d3d2"
+    },
+    {
+      "id": "answer-b2e659c6",
+      "fingerprint": "e3c45e6e139877a018f8480b2eb0ff5e109a0a297c1e6fc2d9ce208307981874",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_3h2f3r1g1083wrycafhgg406y4",
+      "milli_credits": 7,
+      "duration": 8.16,
+      "sha256": "aa135c4134b9c55cf7ffcd04705a3b9944a882cde36952400d27450dc8d792cc"
+    },
+    {
+      "id": "gentle-f9548abd",
+      "fingerprint": "792b296c2c5943f9017528ee05b238dfd7a42699e61553c91c28993b9dd5e2ab",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_7xpww5ad5m9y3btes7z9f487x6",
+      "milli_credits": 6,
+      "duration": 6.52,
+      "sha256": "48620d1d2720b769958e31e1b2eb3e82eb36523eaa2189c3da69de49640efd9e"
+    },
+    {
+      "id": "answer-ef90f063",
+      "fingerprint": "f82e880db3200b96e307d8816a43dbaedcbb58474bc7199bc944d3a23d5c6ea1",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_53erwhy9sb9ha949fsptfnt44w",
+      "milli_credits": 6,
+      "duration": 6.08,
+      "sha256": "72308629beecabd432ed2e799c43ceafeb868d3f991f82f306185a90550a1c36"
+    },
+    {
+      "id": "answer-7e041c80",
+      "fingerprint": "70971d9df5fbe7f3aef88ed38b139f33e06b95fb675d8f650d136142a25fb59e",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_60h754cjw180btpz8742fnwncy",
+      "milli_credits": 7,
+      "duration": 7.28,
+      "sha256": "5f6d71710001824f0003d30d4f122590d95094dea06fe052caa843eda4778c64"
+    },
+    {
+      "id": "gentle-f812f35e",
+      "fingerprint": "3c79d44f34b511df7bd68b850a65058b26fbd46c82036afe7f0e02e8ea821dd2",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_54tknznxxw9p7v5g3yzgy9nr7m",
+      "milli_credits": 8,
+      "duration": 8.56,
+      "sha256": "627f77811c48e96e95642087ba596278ab487ece1d11a56799b6773925e8e338"
+    },
+    {
+      "id": "gentle-21c80361",
+      "fingerprint": "a029e16080d2d87789ae8dae4e0e93019a066ccd0ada9140876169da5e9f197b",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_2zbw2yjada9r6r6fs9tyrjynk1",
+      "milli_credits": 8,
+      "duration": 8.6,
+      "sha256": "1ca9f9c9abdfb9b963696c7bfa86a4a6653add10797c25ab8d1a81c15e3d354d"
+    },
+    {
+      "id": "answer-25af84eb",
+      "fingerprint": "9cb4c25080b092141b4def0464953990577e4ff1672e0d66848152fa374c3cab",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_4rp06kncdt83trg2sb2npq4nae",
+      "milli_credits": 8,
+      "duration": 8.68,
+      "sha256": "8b7d194c88da8a17539e4749b8bec09396b81017c612c24a486957236bd05535"
+    },
+    {
+      "id": "answer-8f12f60a",
+      "fingerprint": "d1b5e28d9d6ab55384622318289aef87caeb82c88b7efabc6970ad2e29b70d4b",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_754gptyde7867sfet34fnxje86",
+      "milli_credits": 6,
+      "duration": 6.68,
+      "sha256": "521a4cfa3b152418a74ec6ee25616b7c422c23f40adfdee930a28143f47f2c61"
+    },
+    {
+      "id": "answer-97bd7561",
+      "fingerprint": "3279b86f5b457c976bb000240acaaf95344809bccdfe64d4e33dde909430587a",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_1496vj5ag59b8stjapn0q4kb2c",
+      "milli_credits": 8,
+      "duration": 8.28,
+      "sha256": "fb208e1e3ba44deede18d9140b4470cadb6f9265dd8d11cbc36dfc14d20459fb"
+    },
+    {
+      "id": "gentle-9be915e6",
+      "fingerprint": "628aa02556d85b8ddca6ce5b92577469812cc391203b1672bda11a1fca4953b4",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_0pstzwyj6k8zgbhr9yys4yk52v",
+      "milli_credits": 7,
+      "duration": 7.36,
+      "sha256": "cbd788d81f92961f0bdfe57b69ff82b373ea37da97b931ee02a89f7bd085b76d"
+    },
+    {
+      "id": "answer-a515c6f4",
+      "fingerprint": "3c3e19704abb08968c524eaa1b45303db157e60c88715dd089bb4aefdac3f27d",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_30gdycfbxy9p0ahgwkxqzhxvff",
+      "milli_credits": 7,
+      "duration": 7.4,
+      "sha256": "14b8563d3daae9c2cc5fb2dedd2bc8df641961a7febed63a59b4b0593a557cf3"
+    },
+    {
+      "id": "answer-e94cca88",
+      "fingerprint": "690ca22c39237813abeb78c023f45576c5e280643f25dba9819016525275eec4",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_0gw3bx7f4299dr1fmqbz7h7pv8",
+      "milli_credits": 8,
+      "duration": 8.96,
+      "sha256": "413d46019e385a71954aa41efa9d112b5d5fc95db2236f29902202dbc4deca4a"
+    },
+    {
+      "id": "gentle-626a61e2",
+      "fingerprint": "63c88ba3ab31405060c4cd7603de5f217c51d955828caaff55d82f43c3b84700",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_32bdxs8vqm9jxs0p7tte2b0704",
+      "milli_credits": 9,
+      "duration": 9.68,
+      "sha256": "57a5cd1bd7d819f057766ab6ca3e7c2934df7fe0971e073ce80a357af82bae53"
+    },
+    {
+      "id": "answer-8579204",
+      "fingerprint": "8e8d9f8bc137287bc6b085b052165399e15966fb74d09dd49233c56973763619",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_6nfmenhgmj99p8w8nyw2nb1psz",
+      "milli_credits": 6,
+      "duration": 7.04,
+      "sha256": "d718958fb04b3a546fba72d33cf4f5bee589da076fef9e1d207b4c651aabf681"
+    },
+    {
+      "id": "gentle-90998cea",
+      "fingerprint": "ce5d5807920cf4cc99b5df6d75f9b496e46ca9358e5f9e23971b332c0970f981",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_0mcvj1z5hs8b5r5n3sp1y1cfeb",
+      "milli_credits": 6,
+      "duration": 6.92,
+      "sha256": "684db891fc356ce21fe27dd91604688b2ca4f4f404f07fa639b7e616854715af"
+    },
+    {
+      "id": "two-calendars-1-start",
+      "fingerprint": "87ed027ead6c575d648fbb0b878a2ebef1446dae413c0b9b0b9d83f1c83c7fc8",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_1k7mcqnq6g9pf928rp6xd91cvk",
+      "milli_credits": 13,
+      "duration": 14.68,
+      "sha256": "40e4ed4b8a508974ec1a23bc1226fe2d2e482ce1c141aaabeabc74aec9b95269"
+    },
+    {
+      "id": "two-calendars-1-s-grishmo",
+      "fingerprint": "cceffb404efae632596ce7bd990e25ee4180578438b6586aab77a575e274233d",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_4c943y3zgc9qnb0f7pfbgehkbt",
+      "milli_credits": 12,
+      "duration": 13.48,
+      "sha256": "dc4f5c522378bea33b7e71fa5f3ba528ec21372e2b66811d6044e8e97d5a2d6f"
+    },
+    {
+      "id": "two-calendars-1-s-borsha",
+      "fingerprint": "cffc71c9243e8398324b126b54fe2b2ca765418281432c95174db92682eb3104",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_1ehqtwt1qc8g8tcfj4mng9h0kg",
+      "milli_credits": 10,
+      "duration": 10.96,
+      "sha256": "1aa97c6a76d2da69ceed8acfee40889a6361e762430a56b5e90a5c672d2ee9a6"
+    },
+    {
+      "id": "two-calendars-1-s-shorot",
+      "fingerprint": "abdab485426cb2713175c6f5ecda1ce79f8714668a686aba17ca7bca21db4d9a",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_74xqwy9a3n889ryszs6e12kjkr",
+      "milli_credits": 14,
+      "duration": 15.44,
+      "sha256": "ee4f718f94de98a24b79d0de4e05822dce7e9cf949f6f479fce7bcf55e091207"
+    },
+    {
+      "id": "two-calendars-1-s-hemonto",
+      "fingerprint": "660162a4823ce7d1f756e8a4f891aa188818eda1ba48ddaa7ed05468cd45316c",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_49pfx80pdb9nfthatxgmeamb34",
+      "milli_credits": 10,
+      "duration": 10.44,
+      "sha256": "3cba214914455c1f1d59e2ed20fb223f1f43f3ce8cb90c405a6b7466e734b76c"
+    },
+    {
+      "id": "two-calendars-1-s-sheet",
+      "fingerprint": "9ce43c0918adb3a7edd1d45f3fd7319a5bcadf8f1e43109acd657b05b68151b4",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_5ff6zsgyd78v8bxzjsbhm32v4n",
+      "milli_credits": 10,
+      "duration": 11.48,
+      "sha256": "e765064d1441731358463e9175efb40fab03159d80205f597ddcc0323bb3ff13"
+    },
+    {
+      "id": "two-calendars-1-play",
+      "fingerprint": "6366c6adaabba1538fe31b99821f8e80c7e1624e01c79bcf8013f7d444ba655c",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_157zfr0e1f8d3b4wprqs6d675m",
+      "milli_credits": 4,
+      "duration": 4.52,
+      "sha256": "75260c57b1a94bde15f19f1977f400b0b9732b91f1b5697c0c1d87d5084258d9"
+    },
+    {
+      "id": "two-calendars-1-s-boshonto",
+      "fingerprint": "404fda2b7a0673dec493f926cfa9482ea512ab62961b83218d765a3e47815ff8",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_33v07t129y86vv8xkcyhsxgj19",
+      "milli_credits": 10,
+      "duration": 11.32,
+      "sha256": "e9069f33bca244483462d29923e3f794d4bf30fc5d791b130d78a40d00901209"
+    },
+    {
+      "id": "two-calendars-1-x-gift",
+      "fingerprint": "e425b67d341b4c79adeaa3ea31d5090895e7ff7e6bd4923791ff2ecec41e8c7d",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_5cd26knp7t95p8cyxmajd22jff",
+      "milli_credits": 13,
+      "duration": 13.92,
+      "sha256": "c857595326e020a0385276bd199a8246689400c9ded73e8d618ad1fc14840129"
+    },
+    {
+      "id": "two-calendars-1-p-rain",
+      "fingerprint": "1c3726026ea022165356e1a6c8058f13cd5462724911f8ddde9bc3494b467a36",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_1w987x3syp9vn9ck2wavathey9",
+      "milli_credits": 4,
+      "duration": 4.2,
+      "sha256": "92b745cec908a7c484b64d1f828efffed5616f7a62afb99c1495b8b983776c89"
+    },
+    {
+      "id": "two-calendars-1-p-first-month",
+      "fingerprint": "b131dbfce62478f09eb6e4661afc4dc9777ad3eaf055c6792a5b2891fd86b98f",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_6r5cy6e9gp8kr8r9gnjp16j6y6",
+      "milli_credits": 4,
+      "duration": 3.92,
+      "sha256": "0fe250aab764c8d09ad718a7edc7a7c73547315cb2bfa8c1300a3d75479889b8"
+    },
+    {
+      "id": "two-calendars-1-p-after-asharh",
+      "fingerprint": "bbd4075ef9869724925a8cdbab0b80ef0b6f116b2b7c56ea106606e6f50b5080",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_3pmr3n6e979p5t8rza6tt0vmmb",
+      "milli_credits": 3,
+      "duration": 3.56,
+      "sha256": "7de58d5e5e0758df2a6485058d6d26e150750613879312d5a5a5b5dae5eb67e6"
+    },
+    {
+      "id": "two-calendars-1-q1",
+      "fingerprint": "2f9d175e498b1a1af0a86cf96c99078ae82e5aab5021d9df1280f5468e99ae22",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_7zsze3sqnk8s290sxb9g5b43jf",
+      "milli_credits": 7,
+      "duration": 7.28,
+      "sha256": "577c8cdc15ca51923bf8b5b67cf85c4594d870113a5de7cc896a0e8b833966ac"
+    },
+    {
+      "id": "two-calendars-1-q2",
+      "fingerprint": "448fba60ce4c90a35dd4aa1caaebb57e5a9b2cb04c0f12c872285f80e5b5c873",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_7bcc4d1gfb9jgrgyt5p6886bw1",
+      "milli_credits": 7,
+      "duration": 8.16,
+      "sha256": "c027f835d3aef632f5f9d605c83b5717b529b2dea9448b23e495df984c71d186"
+    },
+    {
+      "id": "two-calendars-1-q3",
+      "fingerprint": "f80843f9ac5b05352e408f0da38342554b19e388bb9aefb3c66b25223bf0a279",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_31qp2g3dy782xsmz20f8kg923k",
+      "milli_credits": 8,
+      "duration": 8.6,
+      "sha256": "7adb57c0dd7b976df44fa563d56c74881223d5f7a47b0eaa912a3b0b0d76e0a1"
+    },
+    {
+      "id": "two-calendars-1-real",
+      "fingerprint": "fba94f3bdafc6ab531c21e03983ac021fad35d3f40d6296cbbde4dec7e9d5e25",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_5c2dkrjg739wwvfwhdq225q4a8",
+      "milli_credits": 8,
+      "duration": 8.56,
+      "sha256": "1c16f9b3300760d1bf76067191611fda26461bd2fab764f724886a3543d4aa3e"
+    },
+    {
+      "id": "two-calendars-2-s-safar",
+      "fingerprint": "6bac1577f3bd66e3781b4a9ed601cbf6a4161a1a632b158ec40f9569498fd79b",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_3snqe9phmg9ax87jj7x86x0cd4",
+      "milli_credits": 3,
+      "duration": 3.64,
+      "sha256": "fc861a6599784505dbf75ae6dc8e7177fdb60593e5c46a302e1388b64db7d1f9"
+    },
+    {
+      "id": "two-calendars-2-s-muharram",
+      "fingerprint": "6004db649f9ce111a2d24ea2817007cdfa783be2bf272e71a9f5128e52fbcd24",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_33xqtt22jx9cbr1jd46729mb6a",
+      "milli_credits": 5,
+      "duration": 5.08,
+      "sha256": "795c551bd546445c259a8a81f4a9e061ffe0996a017b5c533593eea9996c23a1"
+    },
+    {
+      "id": "two-calendars-2-start",
+      "fingerprint": "35c45374016fb299f0366494c3bb39916d670854df57383f8501e36bdcf197f2",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_7s80s1bcz09ndtrjsr0gstkm50",
+      "milli_credits": 13,
+      "duration": 14.4,
+      "sha256": "13f083d0cf16f385d711bbe2775b7ec652171d5ca3b2cb78a79925059e120866"
+    },
+    {
+      "id": "two-calendars-2-s-rabi1",
+      "fingerprint": "f8a4d947208edce482f87be352aa28f5acf6420f540d471a86b9fb83dfdbb009",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_0vnerd2tgt94jt86p8nrc3sx6z",
+      "milli_credits": 4,
+      "duration": 4.44,
+      "sha256": "79e051aa1d4a0e480c0c51e1d2e56efc6a6993ef95043200590c1cba517e741e"
+    },
+    {
+      "id": "two-calendars-2-s-rajab",
+      "fingerprint": "56ca7c8a3c5208df89fd6929660894d95d025d37c9be76c713cd031204591383",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_4d4pp8bj8698ftgdgmn6688fj7",
+      "milli_credits": 3,
+      "duration": 3.52,
+      "sha256": "9d8b84e12983f9b685950b6cd26bdebc7fb626a9a561bf7043fa13cd262ddf7b"
+    },
+    {
+      "id": "two-calendars-2-s-rabi2",
+      "fingerprint": "33550265b66d7719346bdb94038bbd3b04c6e5c0160dc16d118c5f1023054c42",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_4cr7xa9xeh91dvqmqhmsbamdxr",
+      "milli_credits": 4,
+      "duration": 4.32,
+      "sha256": "1414e3fba421f23e1fc5231b4fe6a3457f6db729f23ebf80a84a3d5209194567"
+    },
+    {
+      "id": "two-calendars-2-s-jumada1",
+      "fingerprint": "ffe850c06fc7f04d3a9a38d22f2c9229b573381e1f630dba8b901e25f8c9c163",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_3e7s4cfg5a9xj94my4766gqayx",
+      "milli_credits": 4,
+      "duration": 4.76,
+      "sha256": "ec5ba29ab28b0a386422b6c6d58796fbf44071879e345229b8cbc252b1055f19"
+    },
+    {
+      "id": "two-calendars-2-s-jumada2",
+      "fingerprint": "b0da30130207bc6e9bcc7f4d982daebc00e53263de80a3771b9057dda7ccebf0",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_0xbab2x67g9aea1mwzczyeh3wb",
+      "milli_credits": 4,
+      "duration": 4.2,
+      "sha256": "73d1a766b98ce679063bb19cce3976da6d97daf437f222c8786eedd91b2d06a2"
+    },
+    {
+      "id": "two-calendars-2-s-dhulqadah",
+      "fingerprint": "f19634d0e644fb311de29ceadc52a654ae716b2fb25ffb21bba119bdc3d81028",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_347f8p83wq8678hd5097e7y2t4",
+      "milli_credits": 3,
+      "duration": 3.36,
+      "sha256": "242c40c44bfd5d9db092bbb677da0dd6a1349b547027de1d19a0b4d9cf4f4e70"
+    },
+    {
+      "id": "two-calendars-2-s-shaban",
+      "fingerprint": "fcdf4bd4c515b2f036c4b8ee6458a9ca7596ddcb952df1203194c589ee37aea2",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_0hj9y8thtm9408qhms4jdd93a2",
+      "milli_credits": 6,
+      "duration": 6.4,
+      "sha256": "0fd04712544d4cd3c4d58a838b9e2c355a4a5b169d10af2873940e6d74c23836"
+    },
+    {
+      "id": "two-calendars-2-s-ramadan",
+      "fingerprint": "a6f5f99664bb8fd949940ad61ee0010c991daaab004f9ad78e57c586c342b1df",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_293fr18mb88pzt19cekxsgwyyk",
+      "milli_credits": 10,
+      "duration": 10.76,
+      "sha256": "c603cd42063928f65c4f5cf5a9ce326119db8e37c36bd4e5d7272937ef9a5ba5"
+    },
+    {
+      "id": "two-calendars-2-s-shawwal",
+      "fingerprint": "2556a0d6360b323db3a556933a56deb3b5b72ebb00ea9a499f4fe7a93212ab83",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_3h3jr9atve97zrcmyyckx05qy7",
+      "milli_credits": 7,
+      "duration": 7.32,
+      "sha256": "d1579c9869354b9cbac65b52a0c7c1287ef8ce6c21b3819364692bf982e03ccb"
+    },
+    {
+      "id": "two-calendars-2-play",
+      "fingerprint": "5b369128f86fcc26c5e7183085bbccb64d024c34af0ed609065386a72bbe4762",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_6y2p8z834997j80f5fwbg726bj",
+      "milli_credits": 4,
+      "duration": 4.04,
+      "sha256": "29b2d7c9f2553d5f949078c0c59cb629e3457fc607b316f07ac2f8a51bad87a4"
+    },
+    {
+      "id": "two-calendars-2-p-fasting",
+      "fingerprint": "f1f6fb48300342b09a7073edcc8fb2e843ffa0e70ff4bfd54b8a842e18cabbc7",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_62p9r3ba4e8k4rbjqptnaa9n7z",
+      "milli_credits": 4,
+      "duration": 3.96,
+      "sha256": "49830aeb4103ee6777e6e59a38c03ad94a7225167ee2c700d8d326a40d540fb3"
+    },
+    {
+      "id": "two-calendars-2-s-dhulhijjah",
+      "fingerprint": "7ba411bb76c110d53f6c68f32b01d54ea107f5b95d30af1609121956cd0b52dc",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_46kg7jkw059179r3f3t30phecm",
+      "milli_credits": 10,
+      "duration": 11.08,
+      "sha256": "7719f8c2531afac0a15ee1ed4fa2fbf6b5a65285df74e37b8170b24758d34093"
+    },
+    {
+      "id": "two-calendars-2-p-adha",
+      "fingerprint": "17a01c9e56d0b168319464d20200db7132d89cda3f4e492d7105d8d3dd278844",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_3ygsr6gv319p0s9za1r09h8h7v",
+      "milli_credits": 3,
+      "duration": 2.96,
+      "sha256": "6c17542b8cb562052bd98718db1891ffb4ff1b27c0b7fe413cb1a269c24f6bb3"
+    },
+    {
+      "id": "two-calendars-2-x-twelve",
+      "fingerprint": "81239b6e211506a5cb1576a6449b1d13c103d50da179e6f5649b688bfd60f852",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_78yw3j4cbf9vk95v7c52999tvh",
+      "milli_credits": 9,
+      "duration": 9.56,
+      "sha256": "4f9cae93ae31e8779150ea0217f26d192ed5544bbb1f02e32565556a9fe7bd31"
+    },
+    {
+      "id": "two-calendars-2-q1",
+      "fingerprint": "5eed9dd495da2684e385fb780cd45316fb380e4032909d03909f026cff50a019",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_5jysthpy7b8zzbsvxrt77xdpm4",
+      "milli_credits": 8,
+      "duration": 8.32,
+      "sha256": "9ebe44633e0ee1e74796da75bab786ab90003eeff0d0fd8edb22a9cb3abbf0f3"
+    },
+    {
+      "id": "two-calendars-2-q2",
+      "fingerprint": "5d1fcb831d0282390d8d210483bf5007be430fcd91dae512d2781882f7233232",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_78fgphf7m78fwvp603mkszew80",
+      "milli_credits": 6,
+      "duration": 7.04,
+      "sha256": "04b46ed1e6b7c69c51e6f680013a7192926c272d0c35e75aa8544bd391fa67d8"
+    },
+    {
+      "id": "two-calendars-2-q3",
+      "fingerprint": "f78fa14c7899466631da0135374ac84de7eb063a857079769eb6fce6c85173ec",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_2245g75y3r81cvyw2q70ngwfc8",
+      "milli_credits": 8,
+      "duration": 8.6,
+      "sha256": "a8d9fbfde65262f485fc2fb87184fd2560e80d0cfa5bdf7151ac749ec2b63e58"
+    },
+    {
+      "id": "two-calendars-2-real",
+      "fingerprint": "65b5dd883924326f2eee6a9b8f44b3b6f437c9b7518e0eeb02dd0850f87a979f",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_5bjgsksw3d9ves4abee91w5acg",
+      "milli_credits": 9,
+      "duration": 9.28,
+      "sha256": "317d0411777967c0c7c994121a88c82570d32680b3614388a06d4a7f72177d74"
+    },
+    {
+      "id": "answer-959bb678",
+      "fingerprint": "3ecb7ddbec5ccd33de7256d1adeec083f183e7ab373fd9debd31949db7484141",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_7k18c9343m8xmvbpnez73ewxt4",
+      "milli_credits": 6,
+      "duration": 6.68,
+      "sha256": "6d987f37abddbee58dd7b96ef313fa66af4c9ac9a4aade6a7b84c7065e2ac5eb"
+    },
+    {
+      "id": "answer-3fa8952d",
+      "fingerprint": "df3e566ba64d08afca808e7ca1ea80321e9eba9ed85ff5825b1c84bbbb243016",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_4qee6kf3y19n98y5rz6y553jae",
+      "milli_credits": 6,
+      "duration": 6.4,
+      "sha256": "cce2d0a5af00dac71caf16c885da1e6c9ae54c64e427fd09f1b554ed2e9d5897"
+    },
+    {
+      "id": "answer-3533e76f",
+      "fingerprint": "0187ed4f3bd33ce3f593f677bb0be1620ea8ab3a53f036ab6f7243410f98b729",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_05cbarn31a8g4bmgjp8y4syf92",
+      "milli_credits": 7,
+      "duration": 7.36,
+      "sha256": "16202b6ad08034554ece91157e433b4bf1cd1da10556f5cb792b4b1c73d87342"
+    },
+    {
+      "id": "answer-e12dadb1",
+      "fingerprint": "6f7c8a27c4da96595db8402cceab7a2889caa6f72905c0fb92e8676b32ebc253",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_6g6n5dt6628ebtk34f9eh3rgy0",
+      "milli_credits": 6,
+      "duration": 6.12,
+      "sha256": "e2a3895770d28c5bff08ee348dfb1adbbe6fc7fd306e5d3ec369349567cb8fc7"
+    },
+    {
+      "id": "gentle-38b61a93",
+      "fingerprint": "11782dd8b3defcbd1552982d3ad273be60c9726a3315a42ecc8c7834f2998d50",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_0rhv950gbw8zmbt2dn8bdd25vt",
+      "milli_credits": 6,
+      "duration": 6.92,
+      "sha256": "5d4c7c3b63f121daaf0438dfff90b40d1f19ecdcfa047eba8d198029ac45dc6c"
+    },
+    {
+      "id": "answer-80ab74e3",
+      "fingerprint": "eca0483a6a82f48c5addd5f03513566ae08ddf5ef2d86c50cfa7f0f4ec10e895",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_5ybjk6769p8z19p3czg6wt1nvm",
+      "milli_credits": 7,
+      "duration": 7.12,
+      "sha256": "2c1678961a9e1e83089052cbe967b0a51e16604085049c280e3e360d90ea8945"
+    },
+    {
+      "id": "gentle-51449d45",
+      "fingerprint": "d2b72e56ef2339a1507e4e79187b1a35e00c91ce5feea985f8b7d81584634e14",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_5atg0hk1fk9kxrv7n36nb4a4ya",
+      "milli_credits": 6,
+      "duration": 6.32,
+      "sha256": "2a95ca0b08501dd236a3a0919f49fb702433b7d9d00eb45c48b336b72b230569"
+    },
+    {
+      "id": "answer-7c75baeb",
+      "fingerprint": "bfbf0f0f042449c33eff0ed9be6b01703e31d22e4b248ff029a46a10d0edf366",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_5d04v67r028prva04cf6yphje9",
+      "milli_credits": 9,
+      "duration": 9.64,
+      "sha256": "73c7af474503ef2f9c5e8be9c7a5701fa6d7d3037ffd99dd596552ee4f658c0b"
+    },
+    {
+      "id": "gentle-cf44e221",
+      "fingerprint": "2f2d8856675c6a29cf7c2fb8b5c47461ac2f5e37d80f8576f71edc3abd7f3497",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_3xv7vrzvz4844aetay8bwqqwsv",
+      "milli_credits": 9,
+      "duration": 9.44,
+      "sha256": "bb643fc433f1b42ae2ec8abc9c9cb15da7f48a56692d4eee373c0bf4c4c740c5"
+    },
+    {
+      "id": "desh-nature-s-mango",
+      "fingerprint": "1378b8f5316cb08566103d7d268e61604a6013d5cb42ad363f2477cf60baeb04",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_6vfdx0gz2b9s5vc2k5g78tkvy9",
+      "milli_credits": 8,
+      "duration": 8.32,
+      "sha256": "a2dba219008f22eb60cb2ab5b3413bd0160fe9d81496c15e3132af56677cba87"
+    },
+    {
+      "id": "desh-nature-s-jackfruit",
+      "fingerprint": "1fc5e55008c3651255504a24e1f4f30f1c067856517ef396100187be5771276b",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_1cf24shn4q81bvpxpemr4ekp4r",
+      "milli_credits": 10,
+      "duration": 10.44,
+      "sha256": "0c608bb1d003dbb4ca7281a7bbfbc84d9e360c9741acacca74f322bf9182368a"
+    },
+    {
+      "id": "desh-nature-start",
+      "fingerprint": "c7f0f659b87bfc636b8cc2e92b9a1ad5401a223d0f033d20a5f647255d1dec0c",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_04x7e3kp7x9y39zm53bm887kre",
+      "milli_credits": 12,
+      "duration": 13.6,
+      "sha256": "3a70a50df56bd19363c6af80589b72bf907ad17f40dbc1d7d54f5fc5df0bf125"
+    },
+    {
+      "id": "desh-nature-s-banana",
+      "fingerprint": "a9140f7c7e952ea8de01c463929b09cc2d7ceb12b1386c7edb3902e883ac4fe1",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_6zq4s28jph9nbrnvbfv22fhat5",
+      "milli_credits": 7,
+      "duration": 7.36,
+      "sha256": "c3686f2368fa0e566427d1b6ce0f8f42c4c01bd0b8cd857ffb440ea680024757"
+    },
+    {
+      "id": "desh-nature-s-coconut",
+      "fingerprint": "31d8c9f730a26cf1c46e8b85d068338cdb27c47d072f96ee373103b9c6e16022",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_76m3fkn6459xwrb34pk0wxmrfp",
+      "milli_credits": 8,
+      "duration": 9.2,
+      "sha256": "9c96fbef2294709e422e47fece6b7f2e2396f2bc9280ad6c95ac6314e50f92cb"
+    },
+    {
+      "id": "desh-nature-s-shapla",
+      "fingerprint": "cb5bb3e11b3f0c629c67d38543791b6150f67759c3b330d1f401ea5ac2f5eb39",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_2dzgvh0tan9metvhc2vzdwrs16",
+      "milli_credits": 8,
+      "duration": 8.96,
+      "sha256": "7948b6ffd3f7e7d4802a8387fb6c445626ecdce69617b952a41df49568d59f9f"
+    },
+    {
+      "id": "desh-nature-s-rose",
+      "fingerprint": "903b09c75cf0cf319eb9c97339a6575a40ac8b2f5adade0062408d45094c71e9",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_09rz3tb5xm9fnt2qz2gmphhmj9",
+      "milli_credits": 8,
+      "duration": 9.16,
+      "sha256": "d892e2ad8d1227dd1ef59377d18e80be05308ae8a1e45ab6713ae0567a758fcd"
+    },
+    {
+      "id": "desh-nature-s-river",
+      "fingerprint": "093d07be8e0993a4ab694474f73aedaf1cdff7e305986ab562d5f6d4b631b103",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_1dxd6t9xft95jbstf3qdhzc674",
+      "milli_credits": 13,
+      "duration": 13.92,
+      "sha256": "fade7faec8a9ee6cd0648a14d5d2d6da0976617777d50ba0aa9bc1563c32e1bc"
+    },
+    {
+      "id": "desh-nature-s-capital",
+      "fingerprint": "9a36010ad00fe75cdab32940adccae576240348ad3f0be85b82ff95ce1d7178b",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_37y0nwpj4h985an9wms44e5zww",
+      "milli_credits": 5,
+      "duration": 5.24,
+      "sha256": "d1e42333b8725fe079c7402178a4b719b040ba4ebfac23d3102a44dad910371d"
+    },
+    {
+      "id": "desh-nature-x-wash",
+      "fingerprint": "b75cda78aa07281d35c1b0350bd811b9d120fdab440dfc6e21fd9e61bef4f777",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_4hk9q7x51b9w3rfcjs6z6ex98v",
+      "milli_credits": 6,
+      "duration": 6.96,
+      "sha256": "75bdf774111d4b91fecb712f39ce59c52bd6ae4eb2c0faeed73a683b720b9414"
+    },
+    {
+      "id": "desh-nature-play",
+      "fingerprint": "3a401b828a5976cf0c734221ec2ad2d6d8b227aeaa3883f19158814c74425f60",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_0388b1zpd09sjs2v1n5fwb1cvm",
+      "milli_credits": 3,
+      "duration": 3.64,
+      "sha256": "e0b1dfd679f2ecf013070c94294ae6da318b26dbf8eaa673fcc182b72c451acc"
+    },
+    {
+      "id": "desh-nature-x-food",
+      "fingerprint": "e11486cb4f8a89b87dbb679daae8d1988ea4dcab8be5df0121526d349fe24be9",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_0246e3z9zw838r8hx22hfhz2gt",
+      "milli_credits": 11,
+      "duration": 12.36,
+      "sha256": "1fa7007d864f07d5980d0e2c5a5369815ff12b3f4f1993c378a260fef9bb4f18"
+    },
+    {
+      "id": "desh-nature-p-national-fruit",
+      "fingerprint": "a6aaa9acc37f4178c03a002af407da63f2a18b20c76bb8a129195cf45ff06714",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_0gy36a8pk99pqtxaxx6a7a676y",
+      "milli_credits": 3,
+      "duration": 3.0,
+      "sha256": "2b4395936e29e44acce19be1a8806676e063690f30fdebe5bfa282256e9235bd"
+    },
+    {
+      "id": "desh-nature-p-national-flower",
+      "fingerprint": "b8ae26dfbff002b4d2fbbe4d453665eed77a06f2aff4d19090d02273e6a145fb",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_4qgtye3mcm99btvrrtzj8gp0g2",
+      "milli_credits": 3,
+      "duration": 3.4,
+      "sha256": "c9ba9a6c47b8505349e62581ab438a890fc05897b64b5f9ae6fe1cede3e1e4c1"
+    },
+    {
+      "id": "desh-nature-p-capital",
+      "fingerprint": "5130242366221fe78f35073cb7a7df25b8fdf42512935ccd74c416603e7f9c04",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_6wbc3t2te59qm8760tfg5fg9xx",
+      "milli_credits": 3,
+      "duration": 3.36,
+      "sha256": "0f461f6e5a8903c818b5e3d5b1926b4cb5e1725d42657c54f8fe5251d8995309"
+    },
+    {
+      "id": "desh-nature-q1",
+      "fingerprint": "8b48386bbf19c1523aa4011ce246bcc996b039314ea7677a0314060d6296acc1",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_5tqmgrj6cf9zvbye2rzk9f3phg",
+      "milli_credits": 7,
+      "duration": 8.04,
+      "sha256": "e7ee2a878d99c3089621db2162f66b2ced7a21b1d15091f19da0d468ce18505b"
+    },
+    {
+      "id": "desh-nature-q2",
+      "fingerprint": "5236d6e373b1b3da0c78ae8f9d571c04a0c9fba18e6f0218bbe6a23d77cac253",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_3d1seg1n6h9hgbjzeptbsygdpy",
+      "milli_credits": 7,
+      "duration": 7.56,
+      "sha256": "b6078327200ca833b889c30a3668a119a3d7f1d7b37960dcf29b6c03132bc8ec"
+    },
+    {
+      "id": "desh-nature-q3",
+      "fingerprint": "13a82f290168d470f5839a1f0a16b1c523a440aeff4c0bb53a7c724d47a78afc",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_2axye309vy8ztbehp5m9ej9yvh",
+      "milli_credits": 8,
+      "duration": 8.24,
+      "sha256": "65f8c1e061b8c0bc81d2252055ff8d7853ffdaf44a35ff4f886b0f1e3fb4a56a"
+    },
+    {
+      "id": "desh-nature-real",
+      "fingerprint": "88daaaf98f231f393c484364ba9b4aa2f921a550675aff85f183e2f294084d3c",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_38b3esh1c08a2skjyym9afv3rr",
+      "milli_credits": 10,
+      "duration": 11.36,
+      "sha256": "3cf2c0233407d8a5d998fef7a546942e75e207eddbf15391f973c5d39497bffd"
+    },
+    {
+      "id": "answer-345282ff",
+      "fingerprint": "c14520fd232d919aa4f33cecb50268f17cd0a947ce9675cc207b30a1dc9f5c43",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_5grm4dg0868msvfgq7r21q8pws",
+      "milli_credits": 6,
+      "duration": 6.76,
+      "sha256": "f7fd7b134ef39a77ec7d05ec13c0a2d4dc7718901b57b5304aab38dae65a5b6d"
+    },
+    {
+      "id": "answer-cd23ea44",
+      "fingerprint": "2c2baa52c26b724a82e7e459491119581d1825855a9b6e4ca77b07d3b5db9627",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_6hv8d54krg941ta0c7r16n5xea",
+      "milli_credits": 7,
+      "duration": 7.68,
+      "sha256": "d6e34db48032226263b904adb89b4d0b1a5f39619546430c29b17f66646c849c"
+    },
+    {
+      "id": "answer-d1083157",
+      "fingerprint": "7ca88e977bea8ed6536bf3addb998ceb2a15f8dc31a98e2595ac52331c66a47a",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_3evev4rcyw8wkre2j3ewhzrthg",
+      "milli_credits": 6,
+      "duration": 7.04,
+      "sha256": "02ea2972fce1e257f9a783af4918f57d5b8d9c73b7e52785b9848db422ea59f4"
+    },
+    {
+      "id": "gentle-34fa75a5",
+      "fingerprint": "fc1de18a2c914f3114721d36ab7dcd0f5cac45e213eb82b8ae82c87ebf2468e2",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_0xfx1td6dp8h2t16nmp02qr5sj",
+      "milli_credits": 6,
+      "duration": 6.24,
+      "sha256": "2581e1daf7fae6ff7e5bdb3a2211d1eb76e24d675cb1a9571f0d70023eedd140"
+    },
+    {
+      "id": "answer-280ee29f",
+      "fingerprint": "d5eb1c37bea0576f044080b868956fb43c2949390a7d6cf24708c273e71e898d",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_5n5w4j61z09av8cknh9xayn0e6",
+      "milli_credits": 7,
+      "duration": 7.64,
+      "sha256": "97ec7809faf79f10a27677b20151feaeee6210f91ad5e995198a3a54caffa0b8"
+    },
+    {
+      "id": "gentle-47db55b1",
+      "fingerprint": "4e9281ab16e9a126628bc40cec1718a85a038ae1fac52b751e5b15848911450a",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_2d5cfnpcvk84cs9j8v609mnexy",
+      "milli_credits": 8,
+      "duration": 8.8,
+      "sha256": "92b27961130cd97169d4f63c38c6b8c030a2d1373c75266c778bbd7cf5db1843"
+    },
+    {
+      "id": "answer-c7dc8b28",
+      "fingerprint": "279fd0738da2ad5ad27fd9d589212f5b3b7387ad629fbdedf2ce341446d02da5",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_0vxk6sfx818qsssjfnwr1p36hr",
+      "milli_credits": 7,
+      "duration": 7.32,
+      "sha256": "334191874da6333b75094bc5ae7d6b35ac5292d3b1db8042253ad8f60e30933a"
+    },
+    {
+      "id": "gentle-b5a7edde",
+      "fingerprint": "08815effc0ed252c96e8fed33e1fd645ffbbac5cdfdc0609fa5b603075884f29",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_5g3s1n3jmd8hea4bhr3kmbw3hg",
+      "milli_credits": 6,
+      "duration": 6.88,
+      "sha256": "6e26952e6412bdbe8e8f38371e3abb014e50e10e608e871b9ba4de12970a658c"
+    },
+    {
+      "id": "answer-d3ee0e17",
+      "fingerprint": "1a02d5b36c9bddcae46f704d71c7276a44a2c8d5ad436fdaec4f9cce544e9cab",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_6wt0gweaam8hyb5kfy0cam500a",
+      "milli_credits": 7,
+      "duration": 7.52,
+      "sha256": "9854414ad3efc1a889657a4f91f5c57834a698c1069acbcc01564928baaf2b43"
+    },
+    {
+      "id": "answer-9b83d45e",
+      "fingerprint": "8dcdaf8b6ac302e0bbf16902b6cb5b2200f9b4f087ca947549d7968cdb8b9e82",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_534gkbyax98aev1mb4r8fejsqt",
+      "milli_credits": 7,
+      "duration": 7.2,
+      "sha256": "9954323798508f6546fc4cc07302b1eb7f900aa0a4e7002c4be4c5354c16c93d"
+    },
+    {
+      "id": "answer-1af49f79",
+      "fingerprint": "dc735730fca2f6cf13255f6a292088330e243a83b5924a6dc759d956ec49e861",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_7jg1zh7yqa82caqarrzdanc3z1",
+      "milli_credits": 6,
+      "duration": 6.0,
+      "sha256": "c3e5fe95f4d7ae6d58ae99a17780bf45946de5304f4bd1df5acd7832ba220b65"
+    },
+    {
+      "id": "answer-6026b608",
+      "fingerprint": "e2790413c265a688f4f4653948d2b73f81b140a0d514c774a99604dfde9d102c",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_1spp1pvhtf88g8q8xvp81dp2zb",
+      "milli_credits": 8,
+      "duration": 8.2,
+      "sha256": "76e74577a2224c54694523861a6bef304046536463583bf7ef239f7c4c78eddc"
+    },
+    {
+      "id": "gentle-2d3850cb",
+      "fingerprint": "978042ac99acc7802414240adb11865397e93827be7996e8116b2d29a925e062",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_2998rsh3k98n8b6kt8q21cwmcz",
+      "milli_credits": 7,
+      "duration": 7.4,
+      "sha256": "6d228f728238b182a30fea5d65d14a62d88bc3e34c799933f6ddad49b76fdca8"
+    },
+    {
+      "id": "answer-97e98a0e",
+      "fingerprint": "f40ee83e640d7b48b1da43e9ae93f94c6ad9775b78d2b4aebe612f37d688c900",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_2x7xzkqz3f90ar0qcqftsjedfm",
+      "milli_credits": 7,
+      "duration": 7.48,
+      "sha256": "76354e895722174085d72bbe0f21fa9505e2fdf8e84e8543e6b7e6783bee0040"
+    },
+    {
+      "id": "answer-96b9954e",
+      "fingerprint": "fbe8cecdfb8a8dd8ba8b3e923770ffe0461888d966a92f4e44a0afc15cff5fe9",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_4xhvab220v8mab30r0r655herw",
+      "milli_credits": 6,
+      "duration": 7.0,
+      "sha256": "cbb104611be7f2f578a35f87194834732ec99b3515b3f158a1cb9fd578d4ff1c"
+    },
+    {
+      "id": "gentle-6382426c",
+      "fingerprint": "3aac1edfe6e14d57bb3764a3027e9f7c7a0159cda3c63556744a3866019bc87e",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_4smsg456ha8xe95r23km1e69r1",
+      "milli_credits": 6,
+      "duration": 6.84,
+      "sha256": "348c130b15672a74691ac9ac54906ed7742c827ad466274635f389033bbf5cbf"
+    },
+    {
+      "id": "gentle-54f185dc",
+      "fingerprint": "f23f280ce59d7de6ac04be07ea91e713c6201169d07612e8c84598c99cd77430",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_6k1waxe9cm82wbph9yde2f6977",
+      "milli_credits": 6,
+      "duration": 6.56,
+      "sha256": "7686661f6af3d43273f2b206334cb14106c5e6265e4c516710eff6d4ac01ee99"
+    },
+    {
+      "id": "shapes-colours-1-start",
+      "fingerprint": "0ae27e116a8d93bc5e7b2a228680d286d647066b90b74de19d1f4acda374a37c",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_6rd5aa4m0w9zeaadr81xghd8tr",
+      "milli_credits": 11,
+      "duration": 12.24,
+      "sha256": "c87b2affb2c9072570440987f76220e74fb6a62dc6d8b13bfd29affb31d3686b"
+    },
+    {
+      "id": "shapes-colours-1-s-circle",
+      "fingerprint": "c3cba673ac2c79a9ca60610c6047268c924155e787ee451f2c8a0a64cd2dbce0",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_6zyx9ewqnr9kqaxkqnb5kepz95",
+      "milli_credits": 9,
+      "duration": 9.6,
+      "sha256": "b946179461a64c2e0d38963c451b8f2557114ea1ec48be6b6012e7c74350eab7"
+    },
+    {
+      "id": "shapes-colours-1-s-triangle",
+      "fingerprint": "8273de9cb19dab021bcf4d7483fd269dc4bb01f8d910da08b049e7ecee80610a",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_5ngepp524a9r4a155dexze103k",
+      "milli_credits": 6,
+      "duration": 6.36,
+      "sha256": "1b8c598d3a544555029a5893a01ac32c76c32812dcaac3a983ac358f0afc850d"
+    },
+    {
+      "id": "shapes-colours-1-s-square",
+      "fingerprint": "a42b5bc5029dd4d9406b4bad1ee890130ee9bcc3e6170905a1556f35fa197a1e",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_4edwmv169e9p39qyc7d02s265x",
+      "milli_credits": 6,
+      "duration": 6.8,
+      "sha256": "14543cf03458c66539863ea0c1284c8e795309d71f8bee3fcf9dd1f30de65840"
+    },
+    {
+      "id": "shapes-colours-1-s-rectangle",
+      "fingerprint": "83c03d3e1b5113641a7575b37660423fba79cbbb78fb155f0d976051147704cd",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_4z039v05pd939admz4912q1eqn",
+      "milli_credits": 10,
+      "duration": 11.16,
+      "sha256": "e27d2e922838ddad80da1af73b0815e74624d3aed46bc82746e358bfaffc170d"
+    },
+    {
+      "id": "shapes-colours-1-play",
+      "fingerprint": "5a12be6b136ae8c1a203cf1c66ece27cb0fdbeeed040671eb5a00967fdf1d903",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_2fyy1pamxz9x4bjhbwh6ct9014",
+      "milli_credits": 4,
+      "duration": 3.92,
+      "sha256": "349e496d4cfe844e84d19056ccf6da83fdeaf0bcf8b01f222c18d2d2d09b5ea5"
+    },
+    {
+      "id": "shapes-colours-1-s-dome",
+      "fingerprint": "109edb8d13afe9929b3b916c7016453b42770bf579bdbdb9aed3e70a9c0be422",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_1e16aasa2k84d9vqvzrq5h4aft",
+      "milli_credits": 11,
+      "duration": 12.2,
+      "sha256": "f6b8c5ae1bec37bbcf163c0ca6d50cb98808c4886e490400b112e85c9399f79a"
+    },
+    {
+      "id": "shapes-colours-1-s-star",
+      "fingerprint": "c006c64b8536b641f2688d86892f19d45e314e923f4b9ae15fe4f3efc3621f8e",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_544wa40jmz8edarwm25471rjsx",
+      "milli_credits": 4,
+      "duration": 4.52,
+      "sha256": "c62567fe49ab404e335887b3b496dfc795f65a2481034d99081fa371dc03f063"
+    },
+    {
+      "id": "shapes-colours-1-p-find-triangle",
+      "fingerprint": "7e0333666f7ae1813760647b55f846634591eb9cfac169adf44e6ef4c796122e",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_41ea142nd987784z3m9xdvc44a",
+      "milli_credits": 2,
+      "duration": 2.12,
+      "sha256": "4da4af2ab3fd83e65d98860d0b24cc6627cc895f6676579e148188de282f80c4"
+    },
+    {
+      "id": "shapes-colours-1-p-no-corner",
+      "fingerprint": "9f020c3f804e8da20812d05eb6f24b65b0c92bcb7d45555e5e3495bb75bbcd6c",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_2w12e442rh91at9j6r4dma4jmm",
+      "milli_credits": 4,
+      "duration": 4.16,
+      "sha256": "a24646a50e84ee0b8933e04d1ba7bbb2ffabe29a0ae5fab2aa4b0af8c441f23c"
+    },
+    {
+      "id": "shapes-colours-1-q1",
+      "fingerprint": "ec395bbdfe61da105f56d743472262229ba342b7556b3f48872e222b868978a5",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_3ryj8kykhq8mvv6e67epcj2cq4",
+      "milli_credits": 6,
+      "duration": 6.6,
+      "sha256": "2b3c1d0867cad1251452bc2cd9898604d79a8b91598d751d9b87b7c9b9bb0679"
+    },
+    {
+      "id": "shapes-colours-1-p-dome",
+      "fingerprint": "2de851a6f09fe1790faba532bf7d71ae352b8324d164a74f7aabe6ee7bf726b9",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_6x5vhdytjm8zxtk6x2404n8q9s",
+      "milli_credits": 4,
+      "duration": 4.32,
+      "sha256": "1dc6a99088135994f339fa4f11f68933d776793c526dc1a8b0a84c5c812e2e25"
+    },
+    {
+      "id": "shapes-colours-1-q2",
+      "fingerprint": "96f95223234ee3762e9bb8ce3b1500b7d620a618fed58caefab490056c91e82f",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_126acqyagh8mw9ys19hdjaa15r",
+      "milli_credits": 7,
+      "duration": 7.6,
+      "sha256": "23e908e3a8df1c0d3cfb92354d7989707cb95a84f11bf4105796ff59f8fd5bab"
+    },
+    {
+      "id": "shapes-colours-1-q3",
+      "fingerprint": "68a8093ce7411a9a8e33b1bac7c96945b1d7980b97807c83faf0caba28fb0f6e",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_3bjecvpgxe913vdyzskhv0xw9p",
+      "milli_credits": 6,
+      "duration": 6.32,
+      "sha256": "5366818e6a29731aa6a96c0e0dbb169cd1bfb1b1c774fa142d95725ec5abc778"
+    },
+    {
+      "id": "shapes-colours-1-real",
+      "fingerprint": "50d9547602490722fa0d2729f73b46e4b657de228b8102927964548db6b1dfc9",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_3nz6fbydva8pkaqhb0txks7nkd",
+      "milli_credits": 7,
+      "duration": 7.4,
+      "sha256": "6ceb1c3509c1d5cc81a71ef4dbf4a8a2e3942dd3c79119d17c04441780750407"
+    },
+    {
+      "id": "shapes-colours-2-start",
+      "fingerprint": "351c1497febbc05bf3b5fb0dd8a31e5ddd6381193a063b3f160f4a286e54467b",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_3bf4tyat019g9v8g5vatpck7z6",
+      "milli_credits": 11,
+      "duration": 11.92,
+      "sha256": "88c70d996b5b6675e2b7ebfe4142a16d7936ee7c70c7ea6cdaf39b42d571b926"
+    },
+    {
+      "id": "shapes-colours-2-s-red",
+      "fingerprint": "ce5971407bb5630ede77e3ef36ab7c8769dda62d48ea7424e0fccffb0abb2a42",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_4vn8g3n8xt8fhbamnn2c0y8s9y",
+      "milli_credits": 4,
+      "duration": 4.84,
+      "sha256": "90b2c9554d03d967320174599d787f264a7182003433633abcbb394f9e523870"
+    },
+    {
+      "id": "shapes-colours-2-s-green",
+      "fingerprint": "ba1172f368471fb3af57c146b334325ab936ad621900f1657b961a644cd9cebf",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_675f2ervaq87z8z6fmt4cjm0q5",
+      "milli_credits": 6,
+      "duration": 6.16,
+      "sha256": "a6cee3abad15b2686981bb903fc95b6781513d9806ba5c72e33556eb1366c274"
+    },
+    {
+      "id": "shapes-colours-2-s-blue",
+      "fingerprint": "a60ea8bf8b8742b1781fe816e1849aae48d1af8c4245cd70725479cab62d666e",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_151edxptcf9v59hw7jf78w708y",
+      "milli_credits": 6,
+      "duration": 6.76,
+      "sha256": "c5c7303869b9766def1a86c8dcb8c10de02b98efc628eb7f0b0f1d49a6e0555a"
+    },
+    {
+      "id": "shapes-colours-2-s-yellow",
+      "fingerprint": "0c887f24e0e1f1d141f545fc3e5ff6e973ec4e2e5df686485d3783ac02b90b13",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_2xj4jdh8f29mxvptmna5frpkj6",
+      "milli_credits": 5,
+      "duration": 5.32,
+      "sha256": "5ae99ce1b05ca155827e95efbbba640cec2f11e574d21e57709895b24ac73ea6"
+    },
+    {
+      "id": "shapes-colours-2-s-white",
+      "fingerprint": "ffff25a385ba4592e8b41f28e265a6365deda6145d8e7738e65cbffe065999b1",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_67jtkmvksg8qqsk9j8cwy4tfvg",
+      "milli_credits": 5,
+      "duration": 5.88,
+      "sha256": "dbb6f754cde60781a5786c1c2f42374e9e7216df39fc4c618c05dbdbe7726df2"
+    },
+    {
+      "id": "shapes-colours-2-play",
+      "fingerprint": "cd1f308ebf554356e57117de6e93408ed52514264966613960678e6b2ccafe18",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_4ngxx2ktz282gan4zyf5kjbhym",
+      "milli_credits": 3,
+      "duration": 3.6,
+      "sha256": "32c1b8991e6d88bdf1e014a8d0083b2495b5f6b394fb742873c2fc65ae5d9bd4"
+    },
+    {
+      "id": "shapes-colours-2-s-orange",
+      "fingerprint": "bbe952895ebd3e0317217da53948d8f3c5dc772aa13479905396e7dba4dec218",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_56re5hb44j8mw8vnjmpkw240dk",
+      "milli_credits": 5,
+      "duration": 4.88,
+      "sha256": "400f989026c209bcc63c5eac5272465e73a98a983953581a2a5c838e4daccc96"
+    },
+    {
+      "id": "shapes-colours-2-p-leaf",
+      "fingerprint": "60ce697051a895834f542745d0b2758ee494f895f219f01b07736eecefca97bd",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_6q8n5xdj399g2ae4dvst80x7s5",
+      "milli_credits": 3,
+      "duration": 2.84,
+      "sha256": "e1ee394b4728c3e973002c23109523d4e40d7d1d8800ad071e7551f2d8173da7"
+    },
+    {
+      "id": "shapes-colours-2-p-yellow",
+      "fingerprint": "d0cb738197565e1e5989f84a34587467a4d9cda3e68c20890036a88dd0e2a68f",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_5555bjs5z99rb9w6h9jvkksshe",
+      "milli_credits": 2,
+      "duration": 2.2,
+      "sha256": "4f8338854fc4da2fa02b8385618f3056b2092f818e688130b1883f28c66eacf2"
+    },
+    {
+      "id": "shapes-colours-2-x-fruits",
+      "fingerprint": "aa80ef2310e44d274f799842c419f41130b1bba7df5b2c6495bcb3fc66293a24",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_2f4jw2gnk19r5t7w5087bvxr8n",
+      "milli_credits": 12,
+      "duration": 13.48,
+      "sha256": "205b9eb3ec51e63788866811c4b3288a36694738f786223844ce06af2d8d335e"
+    },
+    {
+      "id": "shapes-colours-2-p-sky",
+      "fingerprint": "c22ea39045a8a8c94d2832229df92f33618cce2a100590cedba68508564dc732",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_1878v7q5ka8q3bxh37t77evsh0",
+      "milli_credits": 4,
+      "duration": 4.44,
+      "sha256": "3cc67013f88ef1cfbc6e9817395f080437910ab51feb8799c31ba5b14d8dcd64"
+    },
+    {
+      "id": "shapes-colours-2-q1",
+      "fingerprint": "1aca4fcb7ac7ea9bb5ba372ff9eab6cfc3adb8ad9176919f2c54f2c83f303bfe",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_5tfhyard3q8phbwvcpxht7nqfq",
+      "milli_credits": 6,
+      "duration": 6.88,
+      "sha256": "b6ad13351faf8c2ff296269c0e57ac3f65631bf6de2ee5e38b70d39835100366"
+    },
+    {
+      "id": "shapes-colours-2-q2",
+      "fingerprint": "e162a6b35dec33dfd408f8f097d8711f9cf974de53b6b3db6bf8e839c46cfff2",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_1xfvfnktzm9yz8znpcc6p3h40h",
+      "milli_credits": 7,
+      "duration": 7.88,
+      "sha256": "30241ce06ae7d67260693e65fac7da4705839ea58f6f518acb2408dbee0abb3b"
+    },
+    {
+      "id": "shapes-colours-2-q3",
+      "fingerprint": "42b38acd960f3caac6ded8a8c9c31137a55ff555203e4559143cad0251e3442d",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_1tvjvbww3m9ffvbry860cwgjmz",
+      "milli_credits": 8,
+      "duration": 8.48,
+      "sha256": "43f999b260028444532726e9ebd638776d59421a76cca695674f81ad9e97d740"
+    },
+    {
+      "id": "shapes-colours-2-real",
+      "fingerprint": "4b3a925d6de10349794a9bc668f236ba8ec7079dca99db6ddd1015dc50868acb",
+      "model": "google/gemini-3.8-flash-tts",
+      "voice": "bn-in-podcaster-1",
+      "job": "speech_1re4rx962g89wvvz2qsfm8djb6",
+      "milli_credits": 9,
+      "duration": 9.56,
+      "sha256": "bbfa3e91068931d0ed769fc315c1494a308718b279a867dd5444cfb6f22ecd0a"
     }
   ],
   "failures": []
