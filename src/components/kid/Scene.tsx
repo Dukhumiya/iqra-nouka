@@ -25,14 +25,26 @@ const STARS: [number, number, number][] = [
 ];
 const SPARK = "M0 -8C1 -2 2 -1 8 0C2 1 1 2 0 8C-1 2 -2 1 -8 0C-2 -1 -1 -2 0 -8Z";
 
-export function Scene({ game, className, children }: { game: string; className?: string; children: ReactNode }) {
+export function Scene({
+  game,
+  className,
+  children,
+}: {
+  game: string;
+  className?: string;
+  children: ReactNode;
+}) {
   const scene = SCENES[game];
   const has = (effect: Effect) => scene?.effects.includes(effect) ?? false;
   const [gx, gy] = scene?.at ?? [50, 50];
   return (
     <div className={cn("kid-motion relative overflow-hidden", className)} data-testid="scene">
       {children}
-      <svg viewBox="0 0 100 100" aria-hidden className="pointer-events-none absolute inset-0 size-full">
+      <svg
+        viewBox="0 0 100 100"
+        aria-hidden
+        className="pointer-events-none absolute inset-0 size-full"
+      >
         {has("glow") && <circle cx={gx} cy={gy} r="20" className="scene-glow fill-dawn" />}
         {has("clouds") && (
           <>
@@ -49,16 +61,33 @@ export function Scene({ game, className, children }: { game: string; className?:
         {has("stars") &&
           STARS.map(([x, y, delay]) => (
             <g key={`${x}-${y}`} transform={`translate(${x} ${y}) scale(0.55)`}>
-              <path d={SPARK} className="scene-star fill-dawn" style={{ animationDelay: `${delay}s` }} />
+              <path
+                d={SPARK}
+                className="scene-star fill-dawn"
+                style={{ animationDelay: `${delay}s` }}
+              />
             </g>
           ))}
         {has("drops") &&
           [28, 44, 58, 70].map((x, i) => (
-            <path key={x} d={`M${x} 58c2 3 3 4.5 3 6a3 3 0 0 1-6 0c0-1.500 1-3 3-6Z`} className="scene-drop fill-sky" style={{ animationDelay: `${i * 0.7}s` }} />
+            <path
+              key={x}
+              d={`M${x} 58c2 3 3 4.5 3 6a3 3 0 0 1-6 0c0-1.500 1-3 3-6Z`}
+              className="scene-drop fill-sky"
+              style={{ animationDelay: `${i * 0.7}s` }}
+            />
           ))}
         {has("steam") &&
           [66, 72, 78].map((x, i) => (
-            <path key={x} d={`M${x} 24c-2-3 2-5 0-8s2-5 0-8`} className="scene-steam stroke-card" fill="none" strokeWidth="1.6" strokeLinecap="round" style={{ animationDelay: `${i * 0.9}s` }} />
+            <path
+              key={x}
+              d={`M${x} 24c-2-3 2-5 0-8s2-5 0-8`}
+              className="scene-steam stroke-card"
+              fill="none"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              style={{ animationDelay: `${i * 0.9}s` }}
+            />
           ))}
       </svg>
     </div>

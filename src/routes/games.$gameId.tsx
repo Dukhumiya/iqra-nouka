@@ -37,7 +37,9 @@ function GamePage() {
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col items-center justify-center gap-5 px-4 py-10 text-center">
       <Noor className="w-40" priority />
       <h1 className="type-display">{game ? game.title : "এই খেলাটি খুঁজে পাইনি"}</h1>
-      <p className="type-body">{game ? "শীঘ্রই আসছে, ইনশাআল্লাহ!" : "চলো নদীতে ফিরে অন্য খেলা দেখি।"}</p>
+      <p className="type-body">
+        {game ? "শীঘ্রই আসছে, ইনশাআল্লাহ!" : "চলো নদীতে ফিরে অন্য খেলা দেখি।"}
+      </p>
       <Link to="/" className={buttonClass("primary")}>
         নদীতে ফিরি
       </Link>

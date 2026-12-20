@@ -1,7 +1,8 @@
 import type { HTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 
-export type Tone = "card" | "river" | "river-light" | "dawn" | "dawn-light" | "paddy" | "lotus" | "sky";
+export type Tone =
+  "card" | "river" | "river-light" | "dawn" | "dawn-light" | "paddy" | "lotus" | "sky";
 
 export const TONES: Record<Tone, string> = {
   card: "bg-card text-ink",
@@ -14,8 +15,13 @@ export const TONES: Record<Tone, string> = {
   sky: "bg-sky-light text-sky-deep",
 };
 
-export const cardClass = (tone: Tone = "card", className?: string) => cn("rounded-card p-5 shadow-soft", TONES[tone], className);
+export const cardClass = (tone: Tone = "card", className?: string) =>
+  cn("rounded-card p-5 shadow-soft", TONES[tone], className);
 
-export function Card({ tone = "card", className, ...props }: HTMLAttributes<HTMLDivElement> & { tone?: Tone }) {
+export function Card({
+  tone = "card",
+  className,
+  ...props
+}: HTMLAttributes<HTMLDivElement> & { tone?: Tone }) {
   return <div className={cardClass(tone, className)} {...props} />;
 }

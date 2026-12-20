@@ -15,7 +15,8 @@ import { useSettings } from "@/lib/settings";
 import { cn } from "@/lib/utils";
 
 const TITLE = "অভিভাবক — ইকরা নৌকা";
-const DESCRIPTION = "অভিভাবকের পাতা: শিশুর অগ্রগতি, শব্দ ও নড়াচড়ার পছন্দ, আর অ্যাপ ইনস্টল করার নিয়ম।";
+const DESCRIPTION =
+  "অভিভাবকের পাতা: শিশুর অগ্রগতি, শব্দ ও নড়াচড়ার পছন্দ, আর অ্যাপ ইনস্টল করার নিয়ম।";
 
 export const Route = createFileRoute("/parent")({
   head: () => ({
@@ -38,7 +39,17 @@ function banglaDay(day: string): string {
   return `${toBn(date)}/${toBn(month)}/${toBn(year)}`;
 }
 
-function Switch({ label, hint, checked, onChange }: { label: string; hint: string; checked: boolean; onChange: (next: boolean) => void }) {
+function Switch({
+  label,
+  hint,
+  checked,
+  onChange,
+}: {
+  label: string;
+  hint: string;
+  checked: boolean;
+  onChange: (next: boolean) => void;
+}) {
   return (
     <button
       type="button"
@@ -51,8 +62,18 @@ function Switch({ label, hint, checked, onChange }: { label: string; hint: strin
         <span className="block type-body font-bold">{label}</span>
         <span className="block type-small text-soft-ink">{hint}</span>
       </span>
-      <span className={cn("flex h-9 w-16 items-center rounded-chip p-1 transition-colors", checked ? "bg-river" : "bg-sand-deep")}>
-        <span className={cn("size-7 rounded-full bg-card transition-transform", checked && "translate-x-7")} />
+      <span
+        className={cn(
+          "flex h-9 w-16 items-center rounded-chip p-1 transition-colors",
+          checked ? "bg-river" : "bg-sand-deep",
+        )}
+      >
+        <span
+          className={cn(
+            "size-7 rounded-full bg-card transition-transform",
+            checked && "translate-x-7",
+          )}
+        />
       </span>
     </button>
   );
@@ -80,7 +101,8 @@ function ParentPage() {
       <Card className="grid grid-cols-2 gap-3 text-center">
         <div className="rounded-button bg-river-light p-3 text-river-deep">
           <p className="type-display leading-tight" data-testid="lessons-today">
-            {ready ? toBn(Math.min(lessonsDoneToday(progress, today), DAILY_LESSON_LIMIT)) : "·"} / {toBn(DAILY_LESSON_LIMIT)}
+            {ready ? toBn(Math.min(lessonsDoneToday(progress, today), DAILY_LESSON_LIMIT)) : "·"} /{" "}
+            {toBn(DAILY_LESSON_LIMIT)}
           </p>
           <p className="type-small font-bold">আজকের পাঠ</p>
         </div>
@@ -105,7 +127,12 @@ function ParentPage() {
             update({ sound });
           }}
         />
-        <Switch label="নড়াচড়া কমাও" hint="চালু রাখলে মেঘ, ঢেউ ও ছবির নড়াচড়া থেমে থাকবে।" checked={settings.calm} onChange={(calm) => update({ calm })} />
+        <Switch
+          label="নড়াচড়া কমাও"
+          hint="চালু রাখলে মেঘ, ঢেউ ও ছবির নড়াচড়া থেমে থাকবে।"
+          checked={settings.calm}
+          onChange={(calm) => update({ calm })}
+        />
       </Card>
 
       <Card aria-labelledby="parent-progress" role="group" className="flex flex-col gap-3">
@@ -114,14 +141,25 @@ function ParentPage() {
         </h2>
         <ul className="flex flex-col divide-y-2 divide-sand">
           {stickers.map(({ game, stars, plays, lastDay }) => (
-            <li key={game.id} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 py-3" data-testid="parent-game">
-              <span className={cn("flex size-12 items-center justify-center rounded-full", gameTone(game.id))}>
+            <li
+              key={game.id}
+              className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 py-3"
+              data-testid="parent-game"
+            >
+              <span
+                className={cn(
+                  "flex size-12 items-center justify-center rounded-full",
+                  gameTone(game.id),
+                )}
+              >
                 <GameIcon id={game.id} className="size-9" />
               </span>
               <span className="min-w-0">
                 <span className="block type-body font-bold leading-snug">{game.title}</span>
                 <span className="block type-small text-soft-ink">
-                  {plays === 0 ? "এখনো খেলা হয়নি" : `${toBn(plays)} বার · শেষ খেলা: ${lastDay ? banglaDay(lastDay) : "জানা নেই"}`}
+                  {plays === 0
+                    ? "এখনো খেলা হয়নি"
+                    : `${toBn(plays)} বার · শেষ খেলা: ${lastDay ? banglaDay(lastDay) : "জানা নেই"}`}
                 </span>
               </span>
               <Stars count={stars} size="sm" />
@@ -132,7 +170,12 @@ function ParentPage() {
 
       <InstallApp />
 
-      <Card tone="river-light" aria-labelledby="parent-promise" role="group" className="flex flex-col gap-2">
+      <Card
+        tone="river-light"
+        aria-labelledby="parent-promise"
+        role="group"
+        className="flex flex-col gap-2"
+      >
         <h2 id="parent-promise" className="text-xl font-bold">
           আমাদের প্রতিশ্রুতি
         </h2>
@@ -145,7 +188,9 @@ function ParentPage() {
         </ul>
       </Card>
 
-      <p className="rounded-card border-2 border-dawn bg-dawn-light p-4 type-small text-dawn-ink">এই অ্যাপের ইসলামি বিষয়বস্তু আলেমের যাচাইয়ের অপেক্ষায়।</p>
+      <p className="rounded-card border-2 border-dawn bg-dawn-light p-4 type-small text-dawn-ink">
+        এই অ্যাপের ইসলামি বিষয়বস্তু আলেমের যাচাইয়ের অপেক্ষায়।
+      </p>
     </main>
   );
 }

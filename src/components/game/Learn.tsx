@@ -13,7 +13,17 @@ import { Visual } from "@/components/kid/Visual";
 import { PoseAnimation } from "@/components/kid/PoseAnimation";
 import { Garden } from "@/components/kid/Garden";
 
-export function Learn({ steps, extras, garden = false, onDone }: { steps: LessonStep[]; extras: ExtraCard[]; garden?: boolean; onDone: () => void }) {
+export function Learn({
+  steps,
+  extras,
+  garden = false,
+  onDone,
+}: {
+  steps: LessonStep[];
+  extras: ExtraCard[];
+  garden?: boolean;
+  onDone: () => void;
+}) {
   const total = steps.length + extras.length;
   const [index, setIndex] = useState(0);
   const step = steps[index];
@@ -32,9 +42,19 @@ export function Learn({ steps, extras, garden = false, onDone }: { steps: Lesson
 
   return (
     <div className="flex flex-1 flex-col gap-4">
-      <div className="flex flex-wrap items-center justify-center gap-1.5" role="img" aria-label={`${toBn(total)}টির মধ্যে ${toBn(index + 1)} নম্বর পাতা`}>
+      <div
+        className="flex flex-wrap items-center justify-center gap-1.5"
+        role="img"
+        aria-label={`${toBn(total)}টির মধ্যে ${toBn(index + 1)} নম্বর পাতা`}
+      >
         {Array.from({ length: total }, (_, i) => (
-          <span key={i} className={cn("h-2.5 rounded-full transition-all", i === index ? "w-7 bg-river" : i < index ? "w-2.5 bg-dawn" : "w-2.5 bg-sand-deep")} />
+          <span
+            key={i}
+            className={cn(
+              "h-2.5 rounded-full transition-all",
+              i === index ? "w-7 bg-river" : i < index ? "w-2.5 bg-dawn" : "w-2.5 bg-sand-deep",
+            )}
+          />
         ))}
       </div>
 
@@ -42,23 +62,44 @@ export function Learn({ steps, extras, garden = false, onDone }: { steps: Lesson
 
       {step && (
         <article className={cardClass("card", "flex flex-col items-center gap-3 text-center")}>
-          {step.frames ? <PoseAnimation key={step.id} frames={step.frames} alt={step.title} /> : <Visual key={step.id} visual={step} alt={step.title} size="lg" />}
+          {step.frames ? (
+            <PoseAnimation key={step.id} frames={step.frames} alt={step.title} />
+          ) : (
+            <Visual key={step.id} visual={step} alt={step.title} size="lg" />
+          )}
           <div className="flex flex-wrap items-center justify-center gap-2">
             <Chip>ধাপ {toBn(index + 1)}</Chip>
-            {step.kind && <Chip tone={step.kind === "ফরজ" ? "lotus" : step.kind === "ওয়াজিব" ? "dawn-light" : "sky"}>{step.kind}</Chip>}
+            {step.kind && (
+              <Chip
+                tone={
+                  step.kind === "ফরজ" ? "lotus" : step.kind === "ওয়াজিব" ? "dawn-light" : "sky"
+                }
+              >
+                {step.kind}
+              </Chip>
+            )}
           </div>
           <h2 className="type-title text-[1.75rem] leading-snug">{step.title}</h2>
           <p className="type-body text-xl">{step.text}</p>
-          {step.note && <p className="rounded-button bg-sand px-4 py-2 type-body font-semibold text-soft-ink">{step.note}</p>}
+          {step.note && (
+            <p className="rounded-button bg-sand px-4 py-2 type-body font-semibold text-soft-ink">
+              {step.note}
+            </p>
+          )}
           <ListenButton audio={step.audio} label="শুনি" />
           {step.citation && <CitationCard citation={step.citation} />}
-          {step.recitation && <ListenButton audio={step.recitation} label="তিলাওয়াত শোনো" tone="river" />}
+          {step.recitation && (
+            <ListenButton audio={step.recitation} label="তিলাওয়াত শোনো" tone="river" />
+          )}
         </article>
       )}
 
       {extra && (
         <article className={cardClass("card", "flex flex-col items-center gap-3 text-center")}>
-          <span className="flex size-28 items-center justify-center rounded-full bg-dawn-light text-6xl" aria-hidden>
+          <span
+            className="flex size-28 items-center justify-center rounded-full bg-dawn-light text-6xl"
+            aria-hidden
+          >
             {extra.emoji}
           </span>
           <h2 className="type-title text-[1.75rem] leading-snug">{extra.title}</h2>
@@ -66,7 +107,10 @@ export function Learn({ steps, extras, garden = false, onDone }: { steps: Lesson
           {extra.tips && (
             <ul className="flex w-full flex-col gap-2 text-left">
               {extra.tips.map((tip) => (
-                <li key={tip} className="rounded-button bg-sky-light px-4 py-2 type-body font-semibold text-sky-deep">
+                <li
+                  key={tip}
+                  className="rounded-button bg-sky-light px-4 py-2 type-body font-semibold text-sky-deep"
+                >
                   {extra.tipEmoji ?? "🌟"} {tip}
                 </li>
               ))}
@@ -78,7 +122,13 @@ export function Learn({ steps, extras, garden = false, onDone }: { steps: Lesson
       )}
 
       <div className="mt-auto grid grid-cols-[auto_minmax(0,1fr)] gap-3">
-        <Button variant="icon" onClick={() => go(index - 1)} disabled={index === 0} aria-label="আগের পাতা" className="size-[72px]">
+        <Button
+          variant="icon"
+          onClick={() => go(index - 1)}
+          disabled={index === 0}
+          aria-label="আগের পাতা"
+          className="size-[72px]"
+        >
           <ArrowIcon className="size-8 rotate-180" />
         </Button>
         <Button onClick={() => go(index + 1)}>

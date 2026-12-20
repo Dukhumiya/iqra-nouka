@@ -45,7 +45,9 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="type-title text-ink">পাতাটি খুলতে পারিনি</h1>
-        <p className="mt-2 type-body text-soft-ink">একটু সমস্যা হয়েছে। আবার চেষ্টা করো, অথবা নদীতে ফিরে যাও।</p>
+        <p className="mt-2 type-body text-soft-ink">
+          একটু সমস্যা হয়েছে। আবার চেষ্টা করো, অথবা নদীতে ফিরে যাও।
+        </p>
         <div className="mt-6 flex flex-col gap-4">
           <button
             onClick={() => {
@@ -78,9 +80,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "apple-mobile-web-app-title", content: "ইকরা নৌকা" },
       { name: "apple-mobile-web-app-status-bar-style", content: "default" },
       { title: "ইকরা নৌকা" },
-      { name: "description", content: "ছোটদের জন্য বাংলায় ইসলামি শেখার খেলা। শুধু কণ্ঠ, কোনো বাদ্যযন্ত্র নেই।" },
+      {
+        name: "description",
+        content: "ছোটদের জন্য বাংলায় ইসলামি শেখার খেলা। শুধু কণ্ঠ, কোনো বাদ্যযন্ত্র নেই।",
+      },
       { property: "og:title", content: "ইকরা নৌকা" },
-      { property: "og:description", content: "ছোটদের জন্য বাংলায় ইসলামি শেখার খেলা। শুধু কণ্ঠ, কোনো বাদ্যযন্ত্র নেই।" },
+      {
+        property: "og:description",
+        content: "ছোটদের জন্য বাংলায় ইসলামি শেখার খেলা। শুধু কণ্ঠ, কোনো বাদ্যযন্ত্র নেই।",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

@@ -90,17 +90,33 @@ export function GameFlow({ game }: { game: GameMeta }) {
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-5 px-4 pb-10 pt-3">
       <header className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3">
-        <Link to="/" onClick={() => stopNarration()} aria-label="বন্ধ করি, নদীতে ফিরি" className={buttonClass("icon")}>
+        <Link
+          to="/"
+          onClick={() => stopNarration()}
+          aria-label="বন্ধ করি, নদীতে ফিরি"
+          className={buttonClass("icon")}
+        >
           <CloseIcon className="size-7" />
         </Link>
-        <ProgressBeads steps={STAGES.map((s) => STAGE_LABELS[s])} current={STAGES.indexOf(stage)} label="পাঠের ধাপ" />
+        <ProgressBeads
+          steps={STAGES.map((s) => STAGE_LABELS[s])}
+          current={STAGES.indexOf(stage)}
+          label="পাঠের ধাপ"
+        />
         <SoundToggle />
       </header>
 
       {stage === "start" && (
         <section className="flex flex-1 flex-col items-center gap-4 text-center">
           <Scene game={game.id} className="w-full max-w-64 rounded-card shadow-soft">
-            <img src={content.intro.image} alt="" width={640} height={640} fetchPriority="high" className="aspect-square w-full object-cover" />
+            <img
+              src={content.intro.image}
+              alt=""
+              width={640}
+              height={640}
+              fetchPriority="high"
+              className="aspect-square w-full object-cover"
+            />
           </Scene>
           <h1 className="type-display leading-snug">{game.title}</h1>
           {game.lessons.length > 1 && content.lessonTitle && (
@@ -116,11 +132,21 @@ export function GameFlow({ game }: { game: GameMeta }) {
         </section>
       )}
 
-      {stage === "learn" && <Learn steps={content.steps} extras={content.extras} garden={game.garden === true} onDone={() => goTo("play")} />}
+      {stage === "learn" && (
+        <Learn
+          steps={content.steps}
+          extras={content.extras}
+          garden={game.garden === true}
+          onDone={() => goTo("play")}
+        />
+      )}
 
       {stage === "play" && round && (
         <section className="flex flex-col gap-4">
-          <Card tone="river-light" className="flex flex-col items-center gap-2 p-4 text-center shadow-none">
+          <Card
+            tone="river-light"
+            className="flex flex-col items-center gap-2 p-4 text-center shadow-none"
+          >
             <Chip tone="card">
               খেলা {toBn(roundIndex + 1)} / {toBn(content.rounds.length)}
             </Chip>
@@ -128,8 +154,14 @@ export function GameFlow({ game }: { game: GameMeta }) {
             <ListenButton audio={content.playIntro.audio} label="শুনি" tone="card" />
           </Card>
           {content.reward && (
-            <p className="rounded-card bg-card px-4 py-3 text-center text-xl font-bold shadow-soft" data-testid="reward">
-              {content.reward.label}: <span aria-hidden>{roundIndex === 0 ? "…" : content.reward.emoji.repeat(roundIndex)}</span>
+            <p
+              className="rounded-card bg-card px-4 py-3 text-center text-xl font-bold shadow-soft"
+              data-testid="reward"
+            >
+              {content.reward.label}:{" "}
+              <span aria-hidden>
+                {roundIndex === 0 ? "…" : content.reward.emoji.repeat(roundIndex)}
+              </span>
               <span className="sr-only">{toBn(roundIndex)}টি</span>
             </p>
           )}
@@ -142,9 +174,15 @@ export function GameFlow({ game }: { game: GameMeta }) {
               onDone={roundDone}
             />
           )}
-          {round.type === "pick" && <PickRound key={round.id} round={round} isLast={lastRound} onDone={roundDone} />}
-          {round.type === "listen" && <ListenRound key={round.id} round={round} isLast={lastRound} onDone={roundDone} />}
-          {round.type === "qibla" && <QiblaRound key={round.id} round={round} isLast={lastRound} onDone={roundDone} />}
+          {round.type === "pick" && (
+            <PickRound key={round.id} round={round} isLast={lastRound} onDone={roundDone} />
+          )}
+          {round.type === "listen" && (
+            <ListenRound key={round.id} round={round} isLast={lastRound} onDone={roundDone} />
+          )}
+          {round.type === "qibla" && (
+            <QiblaRound key={round.id} round={round} isLast={lastRound} onDone={roundDone} />
+          )}
         </section>
       )}
 
@@ -166,13 +204,17 @@ export function GameFlow({ game }: { game: GameMeta }) {
         <section className="flex flex-1 flex-col items-center gap-4 text-center">
           <Stars count={result.stars} size="lg" animate />
           <div className="relative">
-            <span aria-hidden className="animate-lantern-light absolute inset-0 rounded-full bg-dawn blur-xl" />
+            <span
+              aria-hidden
+              className="animate-lantern-light absolute inset-0 rounded-full bg-dawn blur-xl"
+            />
             <Noor className="relative w-32" />
           </div>
           <h1 className="type-display leading-snug">মাশাআল্লাহ! তুমি পারলে।</h1>
           <p className="type-title text-river-deep">আলহামদুলিল্লাহ! তুমি খুব সুন্দর শিখেছ।</p>
           <Card className="px-6 py-4 text-xl font-semibold">
-            তোমার স্কোর: <span className="type-display text-river-deep">{toBn(result.score)}</span> / {toBn(total)}
+            তোমার স্কোর: <span className="type-display text-river-deep">{toBn(result.score)}</span>{" "}
+            / {toBn(total)}
           </Card>
           <ListenButton audio="score" label="শুনি" />
           <Button onClick={() => goTo("real")} className="mt-auto">
@@ -183,14 +225,28 @@ export function GameFlow({ game }: { game: GameMeta }) {
 
       {stage === "real" && (
         <section className="flex flex-1 flex-col gap-4">
-          <Card tone="dawn-light" className="flex flex-1 flex-col items-center justify-center gap-5 px-6 py-8 text-center">
-            <span className={cn("flex size-36 items-center justify-center rounded-full border-4 border-card", gameTone(game.id))}>
+          <Card
+            tone="dawn-light"
+            className="flex flex-1 flex-col items-center justify-center gap-5 px-6 py-8 text-center"
+          >
+            <span
+              className={cn(
+                "flex size-36 items-center justify-center rounded-full border-4 border-card",
+                gameTone(game.id),
+              )}
+            >
               <GameIcon id={game.id} className="size-24" />
             </span>
             <h1 className="type-title">এখন বাস্তবে করো</h1>
             <p className="type-title leading-relaxed text-ink">{content.realLife.text}</p>
             <ListenButton audio={content.realLife.audio} label="শুনি" tone="card" />
-            <div aria-live="polite">{showing && <p className="type-body font-semibold">মাশাআল্লাহ! এবার ফোনটা রেখে আব্বু-আম্মুকে করে দেখাও।</p>}</div>
+            <div aria-live="polite">
+              {showing && (
+                <p className="type-body font-semibold">
+                  মাশাআল্লাহ! এবার ফোনটা রেখে আব্বু-আম্মুকে করে দেখাও।
+                </p>
+              )}
+            </div>
           </Card>
           {showing ? (
             <Link to="/" onClick={() => stopNarration()} className={buttonClass("primary")}>

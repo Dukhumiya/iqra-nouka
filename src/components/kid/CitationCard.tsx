@@ -15,7 +15,9 @@ export function CitationCard({ citation }: { citation: Citation }) {
         <span className="text-soft-ink">অর্থ: </span>
         {citation.meaning}
       </p>
-      <figcaption className="mt-3 type-small font-semibold text-soft-ink">সূত্র: {citation.source}</figcaption>
+      <figcaption className="mt-3 type-small font-semibold text-soft-ink">
+        সূত্র: {citation.source}
+      </figcaption>
     </figure>
   );
 }

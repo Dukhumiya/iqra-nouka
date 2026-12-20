@@ -14,7 +14,11 @@ export function InstallApp() {
 
   useEffect(() => {
     const standalone = window.matchMedia("(display-mode: standalone)");
-    const sync = () => setInstalled(standalone.matches || (navigator as Navigator & { standalone?: boolean }).standalone === true);
+    const sync = () =>
+      setInstalled(
+        standalone.matches ||
+          (navigator as Navigator & { standalone?: boolean }).standalone === true,
+      );
     const capture = (event: Event) => {
       if (!("prompt" in event) || !("userChoice" in event)) return;
       event.preventDefault();
@@ -54,7 +58,9 @@ export function InstallApp() {
   return (
     <section aria-label="অ্যাপ ইনস্টল" className="rounded-card bg-card p-5 shadow-soft">
       <h2 className="text-xl font-bold">অভিভাবকের জন্য: মোবাইলে রাখুন</h2>
-      <p className="mt-1 type-body text-soft-ink">হোম স্ক্রিনে "ইকরা নৌকা" আইকন থেকে খুলতে পারবেন। ইন্টারনেট লাগবে।</p>
+      <p className="mt-1 type-body text-soft-ink">
+        হোম স্ক্রিনে "ইকরা নৌকা" আইকন থেকে খুলতে পারবেন। ইন্টারনেট লাগবে।
+      </p>
       {prompt && (
         <Button variant="secondary" className="mt-3" onClick={install} disabled={busy}>
           <Download aria-hidden className="size-5 shrink-0" />
@@ -62,11 +68,22 @@ export function InstallApp() {
         </Button>
       )}
       <details className="mt-3 text-base">
-        <summary className="flex min-h-16 cursor-pointer items-center rounded-lg font-bold focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-ring/40">ইনস্টল করার নিয়ম</summary>
+        <summary className="flex min-h-16 cursor-pointer items-center rounded-lg font-bold focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-ring/40">
+          ইনস্টল করার নিয়ম
+        </summary>
         <div className="mt-2 space-y-3 text-soft-ink">
-          <p>অ্যান্ড্রয়েড: Chrome-এ এই সাইট খুলুন। ⋮ মেনু থেকে “অ্যাপ ইনস্টল করুন” অথবা “হোম স্ক্রিনে যোগ করুন” বেছে নিন।</p>
-          <p>আইফোন / আইপ্যাড: Safari-তে এই সাইট খুলুন। শেয়ার বোতাম → “হোম স্ক্রিনে যোগ করুন” → “যোগ করুন” চাপুন। “ওয়েব অ্যাপ হিসেবে খুলুন” থাকলে চালু রাখুন।</p>
-          <p>এখানকার পূর্বরূপের বদলে প্রকাশিত সাইটটি সরাসরি ব্রাউজারে খুলুন। ব্রাউজারভেদে মেনুর নাম কিছুটা আলাদা হতে পারে।</p>
+          <p>
+            অ্যান্ড্রয়েড: Chrome-এ এই সাইট খুলুন। ⋮ মেনু থেকে “অ্যাপ ইনস্টল করুন” অথবা “হোম
+            স্ক্রিনে যোগ করুন” বেছে নিন।
+          </p>
+          <p>
+            আইফোন / আইপ্যাড: Safari-তে এই সাইট খুলুন। শেয়ার বোতাম → “হোম স্ক্রিনে যোগ করুন” → “যোগ
+            করুন” চাপুন। “ওয়েব অ্যাপ হিসেবে খুলুন” থাকলে চালু রাখুন।
+          </p>
+          <p>
+            এখানকার পূর্বরূপের বদলে প্রকাশিত সাইটটি সরাসরি ব্রাউজারে খুলুন। ব্রাউজারভেদে মেনুর নাম
+            কিছুটা আলাদা হতে পারে।
+          </p>
         </div>
       </details>
     </section>

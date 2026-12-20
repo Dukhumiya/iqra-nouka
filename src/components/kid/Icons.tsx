@@ -13,13 +13,20 @@ export function CloseIcon(props: IconProps) {
   );
 }
 
-const SPEAKER = "M4 9.2c0-.7.5-1.2 1.2-1.2H8l4.2-3.6c.7-.6 1.8-.1 1.8.8v13.6c0 .9-1.1 1.4-1.8.8L8 16H5.2C4.5 16 4 15.5 4 14.8Z";
+const SPEAKER =
+  "M4 9.2c0-.7.5-1.2 1.2-1.2H8l4.2-3.6c.7-.6 1.8-.1 1.8.8v13.6c0 .9-1.1 1.4-1.8.8L8 16H5.2C4.5 16 4 15.5 4 14.8Z";
 
 export function SpeakerIcon(props: IconProps) {
   return (
     <svg {...base} {...props}>
       <path d={SPEAKER} />
-      <path d="M16.8 9a4.2 4.2 0 0 1 0 6M19 6.3a8 8 0 0 1 0 11.4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+      <path
+        d="M16.8 9a4.2 4.2 0 0 1 0 6M19 6.3a8 8 0 0 1 0 11.4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
@@ -28,7 +35,13 @@ export function SpeakerOffIcon(props: IconProps) {
   return (
     <svg {...base} {...props}>
       <path d={SPEAKER} />
-      <path d="M17 9.5l5 5m0-5-5 5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+      <path
+        d="M17 9.5l5 5m0-5-5 5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
@@ -53,7 +66,14 @@ export function ArrowIcon(props: IconProps) {
 export function CheckIcon(props: IconProps) {
   return (
     <svg {...base} {...props}>
-      <path d="M5 12.8l4.6 4.6L19.2 7" fill="none" stroke="currentColor" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" />
+      <path
+        d="M5 12.8l4.6 4.6L19.2 7"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="3.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
@@ -74,7 +94,9 @@ export function StarIcon(props: IconProps) {
 export function GripIcon(props: IconProps) {
   return (
     <svg {...base} {...props}>
-      {[6, 12, 18].flatMap((y) => [9, 15].map((x) => <circle key={`${x}-${y}`} cx={x} cy={y} r="1.9" />))}
+      {[6, 12, 18].flatMap((y) =>
+        [9, 15].map((x) => <circle key={`${x}-${y}`} cx={x} cy={y} r="1.9" />),
+      )}
     </svg>
   );
 }
@@ -84,7 +106,10 @@ export function BoatIcon(props: IconProps) {
   return (
     <svg {...base} {...props}>
       <path d="M2.5 12.5c2.8 3.7 6 5.5 9.5 5.5s6.7-1.8 9.5-5.5c-3 1.3-6.2 2-9.5 2s-6.5-.7-9.5-2Z" />
-      <path d="M7.5 13.3c0-4 1.8-6.8 4.5-6.8s4.5 2.8 4.5 6.8c-1.5.3-3 .4-4.5.4s-3-.1-4.5-.4Z" opacity=".55" />
+      <path
+        d="M7.5 13.3c0-4 1.8-6.8 4.5-6.8s4.5 2.8 4.5 6.8c-1.5.3-3 .4-4.5.4s-3-.1-4.5-.4Z"
+        opacity=".55"
+      />
       <rect x="4" y="19.6" width="16" height="2" rx="1" opacity=".55" />
     </svg>
   );
@@ -95,7 +120,10 @@ export function BagIcon(props: IconProps) {
   return (
     <svg {...base} {...props}>
       <path d="M8.2 8.5h7.6c2.6 2.3 4.2 5 4.2 7.7 0 3-2.3 4.8-8 4.8s-8-1.8-8-4.8c0-2.7 1.6-5.4 4.2-7.7Z" />
-      <path d="M8.6 3.6c.9-.9 2.2-.6 3.4.2 1.2-.8 2.5-1.1 3.4-.2.7.7.3 2-.6 3.3H9.2C8.3 5.6 7.9 4.3 8.6 3.6Z" opacity=".55" />
+      <path
+        d="M8.6 3.6c.9-.9 2.2-.6 3.4.2 1.2-.8 2.5-1.1 3.4-.2.7.7.3 2-.6 3.3H9.2C8.3 5.6 7.9 4.3 8.6 3.6Z"
+        opacity=".55"
+      />
     </svg>
   );
 }
@@ -115,7 +143,14 @@ export function GuardianIcon(props: IconProps) {
   return (
     <svg {...base} {...props}>
       <path d="M12 2.5l7.2 2.6c.5.2.8.6.8 1.1v5.3c0 4.6-3 8-8 10-5-2-8-5.4-8-10V6.2c0-.5.3-.9.8-1.1Z" />
-      <path d="M8.6 12l2.5 2.5 4.5-4.8" fill="none" stroke="var(--card)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+      <path
+        d="M8.6 12l2.5 2.5 4.5-4.8"
+        fill="none"
+        stroke="var(--card)"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
@@ -127,8 +162,14 @@ export function LogoMark({ className }: { className?: string }) {
       <rect width="64" height="64" rx="16" className="fill-river" />
       <circle cx="43" cy="19" r="9" className="fill-dawn" />
       <circle cx="47.5" cy="16" r="8.5" className="fill-river" />
-      <path d="M21 39c0-9 4.5-15 11-15s11 6 11 15c-3.6.7-7.3 1-11 1s-7.4-.3-11-1Z" className="fill-dawn-light" />
-      <path d="M8 36c6 10.5 14.5 16 24 16s18-5.5 24-16c-7.5 3.5-15.5 5.3-24 5.3S15.5 39.5 8 36Z" className="fill-dawn" />
+      <path
+        d="M21 39c0-9 4.5-15 11-15s11 6 11 15c-3.6.7-7.3 1-11 1s-7.4-.3-11-1Z"
+        className="fill-dawn-light"
+      />
+      <path
+        d="M8 36c6 10.5 14.5 16 24 16s18-5.5 24-16c-7.5 3.5-15.5 5.3-24 5.3S15.5 39.5 8 36Z"
+        className="fill-dawn"
+      />
     </svg>
   );
 }

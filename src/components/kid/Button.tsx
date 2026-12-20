@@ -4,9 +4,12 @@ import { cn } from "@/lib/utils";
 export type ButtonVariant = "primary" | "secondary" | "ghost" | "icon";
 
 const VARIANTS: Record<ButtonVariant, string> = {
-  primary: "min-h-[72px] w-full px-6 py-2 type-title bg-dawn text-dawn-ink [--ledge:var(--dawn-deep)]",
-  secondary: "min-h-[72px] w-full px-6 py-2 type-title bg-river text-primary-foreground [--ledge:var(--river-deep)]",
-  ghost: "min-h-16 w-full border-2 border-sand-deep bg-card px-5 py-2 text-xl font-bold text-ink [--ledge:var(--sand-deep)]",
+  primary:
+    "min-h-[72px] w-full px-6 py-2 type-title bg-dawn text-dawn-ink [--ledge:var(--dawn-deep)]",
+  secondary:
+    "min-h-[72px] w-full px-6 py-2 type-title bg-river text-primary-foreground [--ledge:var(--river-deep)]",
+  ghost:
+    "min-h-16 w-full border-2 border-sand-deep bg-card px-5 py-2 text-xl font-bold text-ink [--ledge:var(--sand-deep)]",
   icon: "size-16 shrink-0 border-2 border-sand-deep bg-card text-river-deep [--ledge:var(--sand-deep)]",
 };
 

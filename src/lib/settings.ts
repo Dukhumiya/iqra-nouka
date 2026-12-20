@@ -17,7 +17,8 @@ let loaded = false;
 const listeners = new Set<(settings: Settings) => void>();
 
 function apply(settings: Settings): void {
-  if (typeof document !== "undefined") document.documentElement.classList.toggle("calm-motion", settings.calm);
+  if (typeof document !== "undefined")
+    document.documentElement.classList.toggle("calm-motion", settings.calm);
 }
 
 export function readSettings(): Settings {

@@ -39,7 +39,13 @@ export function ListenButton({
         className,
       )}
     >
-      {muted ? <SpeakerOffIcon className="size-7" /> : playing ? <StopIcon className="size-6" /> : <SpeakerIcon className="size-7" />}
+      {muted ? (
+        <SpeakerOffIcon className="size-7" />
+      ) : playing ? (
+        <StopIcon className="size-6" />
+      ) : (
+        <SpeakerIcon className="size-7" />
+      )}
       {playing ? "থামাও" : label}
     </button>
   );

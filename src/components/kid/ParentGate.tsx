@@ -6,7 +6,13 @@ import { Card } from "./Card";
 import { GuardianIcon } from "./Icons";
 
 /** A sum in Bangla words stands between a child and the parent page. A wrong answer only brings a new sum. */
-export function ParentGate({ onOpen, firstQuestion }: { onOpen: () => void; firstQuestion?: GateQuestion }) {
+export function ParentGate({
+  onOpen,
+  firstQuestion,
+}: {
+  onOpen: () => void;
+  firstQuestion?: GateQuestion;
+}) {
   const [question, setQuestion] = useState<GateQuestion | null>(firstQuestion ?? null);
   const [typed, setTyped] = useState("");
   const [retry, setRetry] = useState(false);
@@ -45,7 +51,7 @@ export function ParentGate({ onOpen, firstQuestion }: { onOpen: () => void; firs
       <div aria-live="polite" className="min-h-7 type-body text-soft-ink">
         {retry && "মিলল না। নতুন একটি প্রশ্ন দিলাম, আবার চেষ্টা করুন।"}
       </div>
-      <div className="grid w-full grid-cols-5 gap-2">
+      <div className="grid w-full grid-cols-4 gap-2">
         {[1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((digit) => (
           <Button
             key={digit}
@@ -60,15 +66,13 @@ export function ParentGate({ onOpen, firstQuestion }: { onOpen: () => void; firs
             {toBn(digit)}
           </Button>
         ))}
-      </div>
-      <div className="grid w-full grid-cols-2 gap-3">
-        <Button variant="ghost" onClick={() => setTyped("")}>
+        <Button variant="ghost" className="col-span-2" onClick={() => setTyped("")}>
           মুছি
         </Button>
-        <Button variant="secondary" className="min-h-16 text-xl" onClick={submit} disabled={!typed}>
-          ভেতরে যাই
-        </Button>
       </div>
+      <Button variant="secondary" onClick={submit} disabled={!typed}>
+        ভেতরে যাই
+      </Button>
     </Card>
   );
 }

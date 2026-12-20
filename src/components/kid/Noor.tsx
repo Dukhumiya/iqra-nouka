@@ -36,7 +36,10 @@ export function Noor({ className, priority = false }: { className?: string; prio
         ref={glow}
         aria-hidden
         className="absolute inset-[6%] rounded-full bg-dawn blur-lg transition-opacity"
-        style={{ opacity: "calc(var(--voice, 0) * 0.9)", transform: "scale(calc(0.85 + var(--voice, 0) * 0.45))" }}
+        style={{
+          opacity: "calc(var(--voice, 0) * 0.9)",
+          transform: "scale(calc(0.85 + var(--voice, 0) * 0.45))",
+        }}
       />
       <img
         src={noor}
@@ -44,7 +47,10 @@ export function Noor({ className, priority = false }: { className?: string; prio
         width={512}
         height={512}
         {...(priority ? { fetchPriority: "high" as const } : { loading: "lazy" as const })}
-        className={cn("relative h-auto w-full select-none", speaking ? "animate-kid-sway" : "animate-kid-float")}
+        className={cn(
+          "relative h-auto w-full select-none",
+          speaking ? "animate-kid-sway" : "animate-kid-float",
+        )}
         draggable={false}
       />
     </span>

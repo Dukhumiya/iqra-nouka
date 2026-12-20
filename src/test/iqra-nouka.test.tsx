@@ -22,12 +22,19 @@ describe("the app is called ইকরা নৌকা", () => {
   it("in the browser title and the phone's app title", () => {
     const meta = (RootRoute.options.head as () => { meta: Record<string, string>[] })().meta;
     expect(meta.find((m) => "title" in m)?.["title"]).toBe("ইকরা নৌকা");
-    expect(meta.find((m) => m["name"] === "apple-mobile-web-app-title")?.["content"]).toBe("ইকরা নৌকা");
+    expect(meta.find((m) => m["name"] === "apple-mobile-web-app-title")?.["content"]).toBe(
+      "ইকরা নৌকা",
+    );
     expect(meta.find((m) => m["property"] === "og:title")?.["content"]).toBe("ইকরা নৌকা");
-    expect(meta.find((m) => m["name"] === "description")?.["content"]).toBe("ছোটদের জন্য বাংলায় ইসলামি শেখার খেলা। শুধু কণ্ঠ, কোনো বাদ্যযন্ত্র নেই।");
+    expect(meta.find((m) => m["name"] === "description")?.["content"]).toBe(
+      "ছোটদের জন্য বাংলায় ইসলামি শেখার খেলা। শুধু কণ্ঠ, কোনো বাদ্যযন্ত্র নেই।",
+    );
   });
   it("in the installed app's name", () => {
-    const manifest = JSON.parse(readFileSync("public/manifest.webmanifest", "utf8")) as { name: string; short_name: string };
+    const manifest = JSON.parse(readFileSync("public/manifest.webmanifest", "utf8")) as {
+      name: string;
+      short_name: string;
+    };
     expect(manifest.name).toBe("ইকরা নৌকা");
     expect(manifest.short_name).toBe("ইকরা নৌকা");
   });
@@ -69,19 +76,33 @@ describe("parent gate", () => {
 
 describe("আমার ঝুলি", () => {
   it("is counted from the saved progress alone", () => {
-    expect(collectionOf(GAMES, emptyProgress())).toMatchObject({ totalStars: 0, earned: 0, maxStars: GAMES.length * 3 });
+    expect(collectionOf(GAMES, emptyProgress())).toMatchObject({
+      totalStars: 0,
+      earned: 0,
+      maxStars: GAMES.length * 3,
+    });
     let progress = recordLesson(emptyProgress(), "wudu", 9, 3, "2026-12-19");
     progress = recordLesson(progress, "wudu", 2, 1, "2026-12-20");
     progress = recordLesson(progress, "namaz", 5, 2, "2026-12-20");
     const collection = collectionOf(GAMES, progress);
     expect(collection.totalStars).toBe(5);
     expect(collection.earned).toBe(2);
-    expect(collection.stickers.find((s) => s.game.id === "wudu")).toMatchObject({ stars: 3, plays: 2, lastDay: "2026-12-20" });
-    expect(collection.stickers.find((s) => s.game.id === "food")).toMatchObject({ stars: 0, plays: 0 });
+    expect(collection.stickers.find((s) => s.game.id === "wudu")).toMatchObject({
+      stars: 3,
+      plays: 2,
+      lastDay: "2026-12-20",
+    });
+    expect(collection.stickers.find((s) => s.game.id === "food")).toMatchObject({
+      stars: 0,
+      plays: 0,
+    });
   });
   it("puts games without a group on the first island and each group on its own", () => {
     const islands = islandsOf(GAMES);
-    expect(islands.map((island) => island.title)).toEqual(["দৈনন্দিন আমল", "আরবি ও কুরআন পাঠের প্রস্তুতি"]);
+    expect(islands.map((island) => island.title)).toEqual([
+      "দৈনন্দিন আমল",
+      "আরবি ও কুরআন পাঠের প্রস্তুতি",
+    ]);
     expect(islands.map((island) => island.games.length)).toEqual([10, 7]);
     const extra = islandsOf([...GAMES, { ...GAMES[0]!, id: "new", group: "নতুন দ্বীপ" }]);
     expect(extra.at(-1)).toMatchObject({ title: "নতুন দ্বীপ" });
@@ -95,10 +116,9 @@ describe("sound switch", () => {
   const play = vi.fn().mockResolvedValue(undefined);
   beforeEach(() => {
     play.mockClear();
-    vi.stubGlobal(
-      "Audio",
-      vi.fn(() => ({ play, pause: vi.fn(), addEventListener: vi.fn() })),
-    );
+    vi.stubGlobal("Audio", function Audio() {
+      return { play, pause: vi.fn(), addEventListener: vi.fn() };
+    });
   });
   afterEach(() => {
     updateSettings({ sound: true });

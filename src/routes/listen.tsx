@@ -35,7 +35,11 @@ function ListenPage() {
   return (
     <div className="relative min-h-[calc(100dvh-5rem)] overflow-hidden bg-linear-to-b from-dusk-deep via-dusk to-dusk text-card">
       {/* Evening sky: a quiet moon and a few slow stars. */}
-      <svg viewBox="0 0 400 200" aria-hidden className="kid-motion pointer-events-none absolute inset-x-0 top-0 w-full">
+      <svg
+        viewBox="0 0 400 200"
+        aria-hidden
+        className="kid-motion pointer-events-none absolute inset-x-0 top-0 w-full"
+      >
         <circle cx="318" cy="64" r="36" className="fill-dawn-light" />
         <circle cx="334" cy="54" r="33" className="fill-dusk-deep" />
         {[
@@ -45,7 +49,11 @@ function ListenPage() {
           [40, 130, 0.6],
         ].map(([x, y, delay]) => (
           <g key={`${x}-${y}`} transform={`translate(${x} ${y}) scale(0.9)`}>
-            <path d={SPARK} className="scene-star fill-dawn-light" style={{ animationDelay: `${delay}s` }} />
+            <path
+              d={SPARK}
+              className="scene-star fill-dawn-light"
+              style={{ animationDelay: `${delay}s` }}
+            />
           </g>
         ))}
       </svg>
@@ -67,7 +75,12 @@ function ListenPage() {
                   params={{ gameId: game.id }}
                   className="chunky grid min-h-28 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 rounded-card bg-card p-4 text-ink [--ledge:var(--dusk-light)] focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-dawn"
                 >
-                  <span className={cn("flex size-20 items-center justify-center rounded-full", gameTone(game.id))}>
+                  <span
+                    className={cn(
+                      "flex size-20 items-center justify-center rounded-full",
+                      gameTone(game.id),
+                    )}
+                  >
                     <GameIcon id={game.id} className="size-14" />
                   </span>
                   <span className="min-w-0">

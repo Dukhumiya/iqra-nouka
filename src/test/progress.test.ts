@@ -18,7 +18,7 @@ describe("daily lesson limit", () => {
   it("keeps the best stars and score on the device record", () => {
     let p = recordLesson(emptyProgress(), "wudu", 10, 3, "2026-12-19");
     p = recordLesson(p, "wudu", 4, 1, "2026-12-19");
-    expect(p.games["wudu"]).toEqual({ bestStars: 3, bestScore: 10, plays: 2 });
+    expect(p.games["wudu"]).toEqual({ bestStars: 3, bestScore: 10, plays: 2, lastDay: "2026-12-19" });
   });
 });
 

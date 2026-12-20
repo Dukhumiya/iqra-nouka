@@ -80,14 +80,23 @@ function SortCard({
       <div
         {...attributes}
         {...listeners}
-        className={cn("flex min-h-16 min-w-0 flex-1 items-center gap-3 rounded-button", !locked && "cursor-grab active:cursor-grabbing")}
+        className={cn(
+          "flex min-h-16 min-w-0 flex-1 items-center gap-3 rounded-button",
+          !locked && "cursor-grab active:cursor-grabbing",
+        )}
       >
         <span className="relative shrink-0">
           <Visual visual={step} size="sm" />
-          <span className="absolute -left-2 -top-2 flex size-8 items-center justify-center rounded-full bg-river text-lg font-bold leading-none text-primary-foreground">{toBn(index + 1)}</span>
+          <span className="absolute -left-2 -top-2 flex size-8 items-center justify-center rounded-full bg-river text-lg font-bold leading-none text-primary-foreground">
+            {toBn(index + 1)}
+          </span>
         </span>
         <span className="min-w-0 flex-1 type-body font-bold leading-snug">{step.title}</span>
-        {locked ? <CheckIcon className="size-8 shrink-0 text-paddy-deep" /> : <GripIcon className="size-6 shrink-0 text-soft-ink" />}
+        {locked ? (
+          <CheckIcon className="size-8 shrink-0 text-paddy-deep" />
+        ) : (
+          <GripIcon className="size-6 shrink-0 text-soft-ink" />
+        )}
       </div>
       {!locked && (
         <div className="flex shrink-0 gap-1">
@@ -149,7 +158,9 @@ export function SortRound({
     const { active, over } = event;
     if (!over || active.id === over.id) return;
     setWrongIds([]);
-    setOrder((prev) => arrayMove(prev, prev.indexOf(String(active.id)), prev.indexOf(String(over.id))));
+    setOrder((prev) =>
+      arrayMove(prev, prev.indexOf(String(active.id)), prev.indexOf(String(over.id))),
+    );
   }
 
   function move(index: number, direction: -1 | 1) {
@@ -179,7 +190,11 @@ export function SortRound({
     const firstWrong = order.findIndex((id, i) => id !== correct[i]);
     const shouldBe = byId.get(correct[firstWrong] ?? "")?.title ?? "";
     const before = firstWrong > 0 ? byId.get(correct[firstWrong - 1] ?? "")?.title : undefined;
-    setHint(before ? `একটু সাহায্য: «${before}»-এর পরে আসে «${shouldBe}»।` : `একটু সাহায্য: সবার আগে আসে «${shouldBe}»।`);
+    setHint(
+      before
+        ? `একটু সাহায্য: «${before}»-এর পরে আসে «${shouldBe}»।`
+        : `একটু সাহায্য: সবার আগে আসে «${shouldBe}»।`,
+    );
     playNarration("play-retry");
   }
 
@@ -191,11 +206,15 @@ export function SortRound({
         collisionDetection={closestCenter}
         onDragEnd={handleDragEnd}
         accessibility={{
-          screenReaderInstructions: { draggable: "সরাতে স্পেস চাপো, তীর দিয়ে সরাও, আবার স্পেস চেপে রাখো।" },
+          screenReaderInstructions: {
+            draggable: "সরাতে স্পেস চাপো, তীর দিয়ে সরাও, আবার স্পেস চেপে রাখো।",
+          },
           announcements: {
             onDragStart: ({ active }) => `${title_(active.id)} তোলা হয়েছে।`,
-            onDragOver: ({ active, over }) => (over ? `${title_(active.id)} এখন ${title_(over.id)}-এর জায়গায়।` : undefined),
-            onDragEnd: ({ active, over }) => (over ? `${title_(active.id)} রাখা হয়েছে ${title_(over.id)}-এর জায়গায়।` : undefined),
+            onDragOver: ({ active, over }) =>
+              over ? `${title_(active.id)} এখন ${title_(over.id)}-এর জায়গায়।` : undefined,
+            onDragEnd: ({ active, over }) =>
+              over ? `${title_(active.id)} রাখা হয়েছে ${title_(over.id)}-এর জায়গায়।` : undefined,
             onDragCancel: ({ active }) => `${title_(active.id)} আগের জায়গায় ফিরে গেছে।`,
           },
         }}
@@ -227,18 +246,24 @@ export function SortRound({
             প্রায় হয়ে গেছে! হলুদ ছবিগুলো আরেকবার সাজিয়ে দেখো। {hint}
           </p>
         )}
-        {status === "correct" && <p className="rounded-card bg-paddy-light px-4 py-3 text-paddy-deep">{CORRECT_PRAISE}</p>}
+        {status === "correct" && (
+          <p className="rounded-card bg-paddy-light px-4 py-3 text-paddy-deep">{CORRECT_PRAISE}</p>
+        )}
         {status === "shown" && (
-          <p className="rounded-card bg-sky-light px-4 py-3 text-sky-deep">চলো একসাথে দেখি, ঠিক ক্রম এটা। তুমি খুব ভালো চেষ্টা করেছ!</p>
+          <p className="rounded-card bg-sky-light px-4 py-3 text-sky-deep">
+            চলো একসাথে দেখি, ঠিক ক্রম এটা। তুমি খুব ভালো চেষ্টা করেছ!
+          </p>
         )}
       </div>
 
       {status === "arranging" ? (
-        <Button onClick={check}>
+        <Button variant="secondary" onClick={check}>
           <CheckIcon className="size-7" /> মিলিয়ে দেখি
         </Button>
       ) : (
-        <Button variant="secondary" onClick={() => onDone(status === "correct" && tries.current === 0)}>{isLast ? "কুইজে যাই" : "পরের খেলা"}</Button>
+        <Button onClick={() => onDone(status === "correct" && tries.current === 0)}>
+          {isLast ? "কুইজে যাই" : "পরের খেলা"}
+        </Button>
       )}
     </div>
   );

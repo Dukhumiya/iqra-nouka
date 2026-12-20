@@ -1,7 +1,12 @@
 import { useState } from "react";
 import type { QuizQuestion } from "@/games/types";
 import { playNarration, stopNarration } from "@/lib/narration";
-import { correctFeedback, correctFeedbackAudio, gentleFeedback, gentleFeedbackAudio } from "@/lib/feedback";
+import {
+  correctFeedback,
+  correctFeedbackAudio,
+  gentleFeedback,
+  gentleFeedbackAudio,
+} from "@/lib/feedback";
 import { toBn } from "@/lib/bangla";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/kid/Button";
@@ -11,7 +16,13 @@ import { CheckIcon } from "@/components/kid/Icons";
 import { ListenButton } from "@/components/kid/ListenButton";
 
 /** The child picks an answer, then taps "যাচাই করি"; the explanation rises from the bottom. */
-export function Quiz({ questions, onDone }: { questions: QuizQuestion[]; onDone: (correctCount: number) => void }) {
+export function Quiz({
+  questions,
+  onDone,
+}: {
+  questions: QuizQuestion[];
+  onDone: (correctCount: number) => void;
+}) {
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [chosen, setChosen] = useState<number | null>(null);
@@ -52,7 +63,11 @@ export function Quiz({ questions, onDone }: { questions: QuizQuestion[]; onDone:
       </Chip>
       <Card className="text-center">
         {question.glyph && (
-          <p lang="ar" dir="rtl" className="font-arabic pb-6 text-[6rem] leading-none text-river-deep">
+          <p
+            lang="ar"
+            dir="rtl"
+            className="font-arabic pb-6 text-[6rem] leading-none text-river-deep"
+          >
             {question.glyph}
           </p>
         )}
@@ -72,9 +87,16 @@ export function Quiz({ questions, onDone }: { questions: QuizQuestion[]; onDone:
               className={cn(
                 "chunky flex min-h-[72px] w-full items-center justify-center gap-2 rounded-button border-4 px-5 py-2 type-title leading-snug focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-ring/40",
                 !answered && picked !== i && "border-sand-deep bg-card [--ledge:var(--sand-deep)]",
-                !answered && picked === i && "border-river bg-river-light text-river-deep [--ledge:var(--river)]",
-                answered && isAnswer && "animate-kid-hop border-paddy bg-paddy-light text-paddy-deep [--ledge:var(--paddy)]",
-                answered && !isAnswer && i === chosen && "border-dawn bg-dawn-light text-dawn-ink [--ledge:var(--dawn)]",
+                !answered &&
+                  picked === i &&
+                  "border-river bg-river-light text-river-deep [--ledge:var(--river)]",
+                answered &&
+                  isAnswer &&
+                  "animate-kid-hop border-paddy bg-paddy-light text-paddy-deep [--ledge:var(--paddy)]",
+                answered &&
+                  !isAnswer &&
+                  i === chosen &&
+                  "border-dawn bg-dawn-light text-dawn-ink [--ledge:var(--dawn)]",
                 answered && !isAnswer && i !== chosen && "border-sand-deep bg-card opacity-60",
               )}
             >
@@ -100,7 +122,11 @@ export function Quiz({ questions, onDone }: { questions: QuizQuestion[]; onDone:
               wasRight ? "bg-paddy-light text-paddy-deep" : "bg-dawn-light text-dawn-ink",
             )}
           >
-            <p className="text-xl font-semibold leading-relaxed">{wasRight ? correctFeedback(question.explain).text : gentleFeedback(question.explain).text}</p>
+            <p className="text-xl font-semibold leading-relaxed">
+              {wasRight
+                ? correctFeedback(question.explain).text
+                : gentleFeedback(question.explain).text}
+            </p>
             <Button onClick={next} variant={wasRight ? "secondary" : "primary"}>
               {isLast ? "আমার তারা দেখি" : "পরের"}
             </Button>

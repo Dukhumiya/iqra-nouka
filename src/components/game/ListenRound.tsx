@@ -13,7 +13,15 @@ type Listen = Extract<PlayRound, { type: "listen" }>;
  * Screen-off audio story: one tap starts it, the screen goes dark so the child looks at the food,
  * not the phone, and the story ends by itself. Nothing else plays afterwards.
  */
-export function ListenRound({ round, isLast, onDone }: { round: Listen; isLast: boolean; onDone: (firstTry: boolean) => void }) {
+export function ListenRound({
+  round,
+  isLast,
+  onDone,
+}: {
+  round: Listen;
+  isLast: boolean;
+  onDone: (firstTry: boolean) => void;
+}) {
   const [status, setStatus] = useState<"idle" | "playing" | "stopped" | "finished">("idle");
   const [part, setPart] = useState(0);
   const { settings } = useSettings();
@@ -45,9 +53,21 @@ export function ListenRound({ round, isLast, onDone }: { round: Listen; isLast: 
       </Card>
 
       <div aria-live="polite" className="min-h-8 text-center text-xl font-semibold">
-        {status === "finished" && <p className="rounded-card bg-paddy-light px-4 py-3 text-paddy-deep">গল্প শেষ। আলহামদুলিল্লাহ!</p>}
-        {status === "stopped" && <p className="rounded-card bg-sky-light px-4 py-3 text-sky-deep">গল্প থামানো হয়েছে। চাইলে আবার প্রথম থেকে শুনতে পারো।</p>}
-        {!settings.sound && status !== "finished" && <p className="rounded-card bg-dawn-light px-4 py-3 text-dawn-ink">শব্দ বন্ধ আছে। গল্প শুনতে উপরের শব্দ বোতামটি চালু করো।</p>}
+        {status === "finished" && (
+          <p className="rounded-card bg-paddy-light px-4 py-3 text-paddy-deep">
+            গল্প শেষ। আলহামদুলিল্লাহ!
+          </p>
+        )}
+        {status === "stopped" && (
+          <p className="rounded-card bg-sky-light px-4 py-3 text-sky-deep">
+            গল্প থামানো হয়েছে। চাইলে আবার প্রথম থেকে শুনতে পারো।
+          </p>
+        )}
+        {!settings.sound && status !== "finished" && (
+          <p className="rounded-card bg-dawn-light px-4 py-3 text-dawn-ink">
+            শব্দ বন্ধ আছে। গল্প শুনতে উপরের শব্দ বোতামটি চালু করো।
+          </p>
+        )}
       </div>
 
       {status !== "finished" && (
@@ -62,12 +82,21 @@ export function ListenRound({ round, isLast, onDone }: { round: Listen; isLast: 
       )}
 
       {status === "playing" && (
-        <div role="dialog" aria-label="পর্দা বন্ধ, গল্প চলছে" data-testid="screen-off" className="fixed inset-0 z-50 flex flex-col items-center justify-between bg-black px-6 py-16 text-center text-white/45">
+        <div
+          role="dialog"
+          aria-label="পর্দা বন্ধ, গল্প চলছে"
+          data-testid="screen-off"
+          className="fixed inset-0 z-50 flex flex-col items-center justify-between bg-black px-6 py-16 text-center text-white/45"
+        >
           <p className="type-body">
             গল্প চলছে · {toBn(part + 1)} / {toBn(round.parts.length)}
           </p>
           <p className="type-title">পর্দায় নয়, খাবারের দিকে তাকাও</p>
-          <button type="button" onClick={stop} className="inline-flex min-h-16 items-center gap-2 rounded-chip border-2 border-white/30 px-7 text-xl font-bold text-white/70">
+          <button
+            type="button"
+            onClick={stop}
+            className="inline-flex min-h-16 items-center gap-2 rounded-chip border-2 border-white/30 px-7 text-xl font-bold text-white/70"
+          >
             <StopIcon className="size-6" /> থামাও
           </button>
         </div>

@@ -29,7 +29,13 @@ export function PoseAnimation({ frames, alt }: { frames: string[]; alt: string }
   const shown = frames[Math.min(index, last)];
   return (
     <div className="flex w-full flex-col items-center gap-2">
-      <div role="img" aria-label={alt} data-testid="pose" data-frame={index} className="relative aspect-square w-full max-w-72 overflow-hidden rounded-card">
+      <div
+        role="img"
+        aria-label={alt}
+        data-testid="pose"
+        data-frame={index}
+        className="relative aspect-square w-full max-w-72 overflow-hidden rounded-card"
+      >
         {[...new Set(frames)].map((src) => (
           <img
             key={src}
@@ -38,7 +44,10 @@ export function PoseAnimation({ frames, alt }: { frames: string[]; alt: string }
             width={640}
             height={640}
             draggable={false}
-            className={cn("absolute inset-0 size-full object-cover transition-opacity duration-500", src === shown ? "opacity-100" : "opacity-0")}
+            className={cn(
+              "absolute inset-0 size-full object-cover transition-opacity duration-500",
+              src === shown ? "opacity-100" : "opacity-0",
+            )}
           />
         ))}
       </div>

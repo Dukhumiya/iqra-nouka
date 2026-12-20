@@ -30,7 +30,14 @@ export function WriteGlyph({ glyph, label }: { glyph: string; label: string }) {
   return (
     <span className="flex flex-col items-center gap-2">
       <span className="flex size-52 items-center justify-center rounded-[2.5rem] bg-river-light text-river-deep">
-        <svg key={run} viewBox={`${x} ${y} ${side} ${side}`} className="size-[88%]" role="img" aria-label={label} data-testid="write-glyph">
+        <svg
+          key={run}
+          viewBox={`${x} ${y} ${side} ${side}`}
+          className="size-[88%]"
+          role="img"
+          aria-label={label}
+          data-testid="write-glyph"
+        >
           <defs>
             <mask id={id} maskUnits="userSpaceOnUse" x={x} y={y} width={side} height={side}>
               {strokes.map((stroke, i) => (
@@ -39,7 +46,10 @@ export function WriteGlyph({ glyph, label }: { glyph: string; label: string }) {
                   d={stroke.d}
                   pathLength={1}
                   className="write-stroke"
-                  style={{ animationDuration: `${stroke.duration}s`, animationDelay: `${stroke.delay}s` }}
+                  style={{
+                    animationDuration: `${stroke.duration}s`,
+                    animationDelay: `${stroke.delay}s`,
+                  }}
                   fill="none"
                   stroke="white"
                   strokeWidth={letter.w}

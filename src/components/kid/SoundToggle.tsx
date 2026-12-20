@@ -17,7 +17,11 @@ export function SoundToggle({ className }: { className?: string }) {
       }}
       className={buttonClass("icon", className)}
     >
-      {settings.sound ? <SpeakerIcon className="size-8" /> : <SpeakerOffIcon className="size-8 text-soft-ink" />}
+      {settings.sound ? (
+        <SpeakerIcon className="size-8" />
+      ) : (
+        <SpeakerOffIcon className="size-8 text-soft-ink" />
+      )}
     </button>
   );
 }

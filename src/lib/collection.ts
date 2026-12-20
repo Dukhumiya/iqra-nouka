@@ -28,7 +28,9 @@ export function collectionOf(games: GameMeta[], progress: Progress) {
 /** "গল্প শুনি": games with a listening round, and the story games. */
 export function storyGames(games: GameMeta[]): GameMeta[] {
   return games.filter(
-    (game) => STORY_GAME_IDS.includes(game.id) || game.lessons.some((lesson) => lesson.rounds.some((round) => round.type === "listen")),
+    (game) =>
+      STORY_GAME_IDS.includes(game.id) ||
+      game.lessons.some((lesson) => lesson.rounds.some((round) => round.type === "listen")),
   );
 }
 

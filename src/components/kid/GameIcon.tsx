@@ -4,9 +4,27 @@ import { cn } from "@/lib/utils";
 // One simple picture per game, drawn from soft filled shapes in two or three colours.
 // No faces, no animals. Games about Arabic letters carry one large Amiri letter.
 
-function Glyph({ children, size = 34, x = 32, y = 43 }: { children: string; size?: number; x?: number; y?: number }) {
+function Glyph({
+  children,
+  size = 34,
+  x = 32,
+  y = 43,
+}: {
+  children: string;
+  size?: number;
+  x?: number;
+  y?: number;
+}) {
   return (
-    <text x={x} y={y} textAnchor="middle" fontSize={size} className="font-arabic fill-river-deep" lang="ar" direction="rtl">
+    <text
+      x={x}
+      y={y}
+      textAnchor="middle"
+      fontSize={size}
+      className="font-arabic fill-river-deep"
+      lang="ar"
+      direction="rtl"
+    >
       {children}
     </text>
   );
@@ -19,9 +37,23 @@ const ICONS: Record<string, { tone: string; art: ReactNode }> = {
     tone: "bg-sky-light",
     art: (
       <>
-        <path d="M32 7c11 13.5 17 22 17 31a17 17 0 0 1-34 0c0-9 6-17.5 17-31Z" className="fill-sky" />
-        <ellipse cx="24.5" cy="39" rx="3" ry="6.5" transform="rotate(18 24.5 39)" className="fill-card" opacity=".7" />
-        <path d="M52 8c2.6 3.2 4 5.2 4 7.3a4 4 0 0 1-8 0c0-2.1 1.4-4.1 4-7.3Z" className="fill-river" />
+        <path
+          d="M32 7c11 13.5 17 22 17 31a17 17 0 0 1-34 0c0-9 6-17.5 17-31Z"
+          className="fill-sky"
+        />
+        <ellipse
+          cx="24.5"
+          cy="39"
+          rx="3"
+          ry="6.5"
+          transform="rotate(18 24.5 39)"
+          className="fill-card"
+          opacity=".7"
+        />
+        <path
+          d="M52 8c2.6 3.2 4 5.2 4 7.3a4 4 0 0 1-8 0c0-2.1 1.4-4.1 4-7.3Z"
+          className="fill-river"
+        />
         <path d="M11 14c2 2.5 3 4 3 5.6a3 3 0 0 1-6 0c0-1.6 1-3.1 3-5.6Z" className="fill-river" />
       </>
     ),
@@ -31,7 +63,15 @@ const ICONS: Record<string, { tone: string; art: ReactNode }> = {
     art: (
       <>
         <rect x="15" y="6" width="34" height="52" rx="7" className="fill-river" />
-        <rect x="20" y="11" width="24" height="42" rx="4" className="fill-river-light" opacity=".35" />
+        <rect
+          x="20"
+          y="11"
+          width="24"
+          height="42"
+          rx="4"
+          className="fill-river-light"
+          opacity=".35"
+        />
         <path d="M23 48V29a9 9 0 0 1 18 0v19Z" className="fill-dawn" />
         <circle cx="32" cy="17" r="2.5" className="fill-dawn-light" />
       </>
@@ -41,7 +81,10 @@ const ICONS: Record<string, { tone: string; art: ReactNode }> = {
     tone: "bg-lotus-light",
     art: (
       <>
-        <path d="M21 23c-4.5-4.5 2-7.5 0-13 5.5 3.5 4.5 8.5 0 13ZM32 21c-4.5-4.5 2-7.5 0-13 5.5 3.5 4.5 8.5 0 13ZM43 23c-4.5-4.5 2-7.5 0-13 5.5 3.5 4.5 8.5 0 13Z" className="fill-dawn" />
+        <path
+          d="M21 23c-4.5-4.5 2-7.5 0-13 5.5 3.5 4.5 8.5 0 13ZM32 21c-4.5-4.5 2-7.5 0-13 5.5 3.5 4.5 8.5 0 13ZM43 23c-4.5-4.5 2-7.5 0-13 5.5 3.5 4.5 8.5 0 13Z"
+          className="fill-dawn"
+        />
         <path d="M10 33h44c0 13-9 22-22 22S10 46 10 33Z" className="fill-lotus" />
         <rect x="7" y="28" width="50" height="7" rx="3.5" className="fill-lotus-deep" />
       </>
@@ -52,7 +95,13 @@ const ICONS: Record<string, { tone: string; art: ReactNode }> = {
     art: (
       <>
         <path d="M3 57c7-17 17-22 28-17s19 2 30-10v27Z" className="fill-paddy" />
-        <path d="M24 57c2-8 12-9 10-16s-9-6-7-13" fill="none" className="stroke-dawn-light" strokeWidth="6" strokeLinecap="round" />
+        <path
+          d="M24 57c2-8 12-9 10-16s-9-6-7-13"
+          fill="none"
+          className="stroke-dawn-light"
+          strokeWidth="6"
+          strokeLinecap="round"
+        />
         <g transform="translate(45 15) scale(1.5)">
           <path d={STAR} className="fill-dawn" />
         </g>
@@ -68,8 +117,8 @@ const ICONS: Record<string, { tone: string; art: ReactNode }> = {
             <circle key={angle} cx="32" cy="13" r="12" transform={`rotate(${angle} 32 32)`} />
           ))}
         </g>
-        <circle cx="32" cy="32" r="16" className="fill-card" />
-        <Glyph size={30} y={40}>
+        <circle cx="32" cy="32" r="19" className="fill-card" />
+        <Glyph size={40} y={42}>
           ب
         </Glyph>
       </>
@@ -99,7 +148,12 @@ const ICONS: Record<string, { tone: string; art: ReactNode }> = {
     art: (
       <>
         <rect x="13" y="28" width="38" height="28" rx="5" className="fill-card" />
-        <path d="M8 31L32 10l24 21Z" className="fill-lotus stroke-lotus" strokeWidth="5" strokeLinejoin="round" />
+        <path
+          d="M8 31L32 10l24 21Z"
+          className="fill-lotus stroke-lotus"
+          strokeWidth="5"
+          strokeLinejoin="round"
+        />
         <path d="M27 56V44a5 5 0 0 1 10 0v12Z" className="fill-river" />
         <circle cx="20.5" cy="40" r="3.5" className="fill-sky" />
         <circle cx="43.5" cy="40" r="3.5" className="fill-sky" />
@@ -112,7 +166,15 @@ const ICONS: Record<string, { tone: string; art: ReactNode }> = {
       <>
         <g className="fill-dawn">
           {[-60, -30, 0, 30, 60].map((angle) => (
-            <rect key={angle} x="30" y="9" width="4" height="10" rx="2" transform={`rotate(${angle} 32 42)`} />
+            <rect
+              key={angle}
+              x="30"
+              y="9"
+              width="4"
+              height="10"
+              rx="2"
+              transform={`rotate(${angle} 32 42)`}
+            />
           ))}
           <path d="M16 42a16 16 0 0 1 32 0Z" />
         </g>
@@ -152,7 +214,7 @@ const ICONS: Record<string, { tone: string; art: ReactNode }> = {
       <>
         <circle cx="32" cy="32" r="26" className="fill-card" />
         <path d="M50 8c1 8-3 13-11 13-1-8 3-13 11-13Z" className="fill-paddy" />
-        <Glyph size={34} y={47}>
+        <Glyph size={46} y={50}>
           بَ
         </Glyph>
       </>
@@ -164,7 +226,7 @@ const ICONS: Record<string, { tone: string; art: ReactNode }> = {
       <>
         <rect x="6" y="6" width="52" height="40" rx="12" className="fill-card" />
         <path d="M4 58V50h56v8H48a16 12 0 0 0-32 0Z" className="fill-sky" />
-        <Glyph size={30} y={34}>
+        <Glyph size={42} y={36}>
           ـبـ
         </Glyph>
       </>
@@ -176,7 +238,7 @@ const ICONS: Record<string, { tone: string; art: ReactNode }> = {
       <>
         <path d="M11 58V27a21 21 0 0 1 42 0v31Z" className="fill-dawn" />
         <path d="M16 58V28a16 16 0 0 1 32 0v30Z" className="fill-card" />
-        <Glyph size={32} y={50}>
+        <Glyph size={40} y={53}>
           بّ
         </Glyph>
       </>
@@ -188,7 +250,7 @@ const ICONS: Record<string, { tone: string; art: ReactNode }> = {
       <>
         <rect x="5" y="12" width="54" height="42" rx="8" className="fill-dawn" />
         <rect x="10" y="8" width="44" height="42" rx="6" className="fill-card" />
-        <Glyph size={32} y={38}>
+        <Glyph size={44} y={38}>
           ق
         </Glyph>
       </>
@@ -199,8 +261,14 @@ const ICONS: Record<string, { tone: string; art: ReactNode }> = {
     art: (
       <>
         <circle cx="26" cy="32" r="20" className="fill-card" />
-        <path d="M49 18a20 20 0 0 1 0 28M56 11a30 30 0 0 1 0 42" fill="none" className="stroke-lotus" strokeWidth="5" strokeLinecap="round" />
-        <Glyph size={30} x={26} y={40}>
+        <path
+          d="M49 18a20 20 0 0 1 0 28M56 11a30 30 0 0 1 0 42"
+          fill="none"
+          className="stroke-lotus"
+          strokeWidth="5"
+          strokeLinecap="round"
+        />
+        <Glyph size={42} x={26} y={40}>
           ع
         </Glyph>
       </>
@@ -213,7 +281,7 @@ const ICONS: Record<string, { tone: string; art: ReactNode }> = {
         <circle cx="32" cy="34" r="24" className="fill-card" />
         <circle cx="48" cy="14" r="10" className="fill-dawn" />
         <circle cx="52.5" cy="11" r="9" className="fill-river-light" />
-        <Glyph size={34} y={44}>
+        <Glyph size={46} y={44}>
           ن
         </Glyph>
       </>
@@ -229,7 +297,7 @@ const ICONS: Record<string, { tone: string; art: ReactNode }> = {
           <circle cx="32" cy="55" r="5" />
           <circle cx="48" cy="55" r="5" />
         </g>
-        <Glyph size={34} y={39}>
+        <Glyph size={46} y={40}>
           ٣
         </Glyph>
       </>
