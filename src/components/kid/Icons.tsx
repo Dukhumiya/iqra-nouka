@@ -102,6 +102,27 @@ export function GripIcon(props: IconProps) {
   );
 }
 
+/** The browser's "⋮" menu. */
+export function MenuDotsIcon(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <circle cx="12" cy="5" r="2.2" />
+      <circle cx="12" cy="12" r="2.2" />
+      <circle cx="12" cy="19" r="2.2" />
+    </svg>
+  );
+}
+
+/** The share button of an iPhone or iPad: an arrow rising out of a box. */
+export function ShareIcon(props: IconProps) {
+  return (
+    <svg {...base} {...props} fill="none" stroke="currentColor" strokeWidth="2.2">
+      <path d="M12 15V3.5M7.5 7.5 12 3l4.5 4.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M7 11H5.5v9.5h13V11H17" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 /** Tab "নদী": a small boat on the water. */
 export function BoatIcon(props: IconProps) {
   return (

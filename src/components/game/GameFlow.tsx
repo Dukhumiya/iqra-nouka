@@ -3,7 +3,9 @@ import { Link } from "@tanstack/react-router";
 import type { GameMeta } from "@/games/types";
 import { lessonIndexFor } from "@/games/registry";
 import { useProgress } from "@/hooks/use-progress";
-import { canPlayToday, starsFor } from "@/lib/progress";
+import { breakDue } from "@/lib/break";
+import { starsFor } from "@/lib/progress";
+import { readSettings } from "@/lib/settings";
 import { maxScore, roundPoints } from "@/lib/scoring";
 import { stopNarration } from "@/lib/narration";
 import { toBn } from "@/lib/bangla";
@@ -25,7 +27,7 @@ import { PickRound } from "./PickRound";
 import { ListenRound } from "./ListenRound";
 import { QiblaRound } from "./QiblaRound";
 import { Quiz } from "./Quiz";
-import { Goodbye } from "./Goodbye";
+import { BreakCard } from "./BreakCard";
 
 // Every game follows the same flow.
 const STAGES = ["start", "learn", "play", "quiz", "score", "real"] as const;
@@ -40,7 +42,7 @@ const STAGE_LABELS: Record<Stage, string> = {
 };
 
 export function GameFlow({ game }: { game: GameMeta }) {
-  const { progress, today, ready, finishLesson } = useProgress();
+  const { progress, ready, finishLesson } = useProgress();
   // Which lesson of this game the child gets: chosen once, when the saved progress has been read.
   const [lessonIndex, setLessonIndex] = useState(0);
   const chosen = useRef(false);
@@ -57,6 +59,8 @@ export function GameFlow({ game }: { game: GameMeta }) {
   const [result, setResult] = useState<{ score: number; stars: number } | null>(null);
   // "আব্বু-আম্মুকে দেখাব" was tapped on the last screen.
   const [showing, setShowing] = useState(false);
+  // The break reminder is waiting to be answered.
+  const [resting, setResting] = useState(false);
 
   const content = game.lessons[lessonIndex];
   if (!content) return null;
@@ -70,20 +74,24 @@ export function GameFlow({ game }: { game: GameMeta }) {
     } else {
       stopNarration();
       setRoundIndex((i) => i + 1);
+      suggestBreak();
       window.scrollTo({ top: 0 });
     }
+  }
+
+  // Asked only when one screen has ended and the next has not begun, never in the middle of one.
+  function suggestBreak() {
+    if (breakDue(readSettings().breakMinutes)) setResting(true);
   }
 
   function goTo(next: Stage) {
     stopNarration();
     setStage(next);
+    suggestBreak();
     window.scrollTo({ top: 0 });
   }
 
-  // The daily limit is checked when a lesson starts, so a lesson in progress is never cut off.
-  if (ready && stage === "start" && !canPlayToday(progress, today)) {
-    return <Goodbye />;
-  }
+  if (resting) return <BreakCard onContinue={() => setResting(false)} />;
 
   const round = content.rounds[roundIndex];
 

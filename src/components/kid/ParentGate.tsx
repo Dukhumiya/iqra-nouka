@@ -5,7 +5,7 @@ import { Button } from "./Button";
 import { Card } from "./Card";
 import { GuardianIcon } from "./Icons";
 
-/** A sum in Bangla words stands between a child and the parent page. A wrong answer only brings a new sum. */
+/** A small sum stands between a child and the parent page. A wrong answer only brings a new sum. */
 export function ParentGate({
   onOpen,
   firstQuestion,
@@ -22,34 +22,42 @@ export function ParentGate({
     setQuestion((current) => current ?? makeGateQuestion());
   }, []);
 
+  function newQuestion(afterMistake: boolean) {
+    setTyped("");
+    setRetry(afterMistake);
+    setQuestion(makeGateQuestion());
+  }
+
   function submit() {
     if (!question) return;
-    if (gateOpens(question, typed)) {
-      onOpen();
-      return;
-    }
-    setTyped("");
-    setRetry(true);
-    setQuestion(makeGateQuestion());
+    if (gateOpens(question, typed)) onOpen();
+    else newQuestion(true);
   }
 
   return (
     <Card className="flex flex-col items-center gap-4 text-center">
       <GuardianIcon className="size-14 text-river" />
       <h1 className="type-title">এই পাতা অভিভাবকের জন্য</h1>
-      <p className="type-body text-soft-ink">যোগফলটি সংখ্যায় লিখুন:</p>
-      <p className="type-display text-river-deep" data-testid="gate-question">
+      <p
+        className="text-center text-4xl font-bold leading-normal text-river-deep"
+        data-testid="gate-question"
+      >
         {question ? question.text : "…"}
       </p>
+      <p className="type-body text-soft-ink">উত্তরটি নিচের বোতাম চেপে লিখুন</p>
       <p
         aria-label="আপনার উত্তর"
         role="status"
         className="flex min-h-16 w-40 items-center justify-center rounded-button border-2 border-sand-deep bg-sand type-display leading-none"
       >
-        {typed ? toBn(Number(typed)) : <span className="text-sand-deep">০</span>}
+        {typed ? (
+          typed.replace(/\d/g, (digit) => toBn(Number(digit)))
+        ) : (
+          <span className="text-sand-deep">০</span>
+        )}
       </p>
-      <div aria-live="polite" className="min-h-7 type-body text-soft-ink">
-        {retry && "মিলল না। নতুন একটি প্রশ্ন দিলাম, আবার চেষ্টা করুন।"}
+      <div aria-live="polite" className="min-h-7 type-body font-bold text-river-deep">
+        {retry && "আবার চেষ্টা করুন"}
       </div>
       <div className="grid w-full grid-cols-4 gap-2">
         {[1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((digit) => (
@@ -72,6 +80,13 @@ export function ParentGate({
       </div>
       <Button variant="secondary" onClick={submit} disabled={!typed}>
         ভেতরে যাই
+      </Button>
+      <Button
+        variant="ghost"
+        className="w-auto px-6 type-body font-bold"
+        onClick={() => newQuestion(false)}
+      >
+        নতুন প্রশ্ন
       </Button>
     </Card>
   );

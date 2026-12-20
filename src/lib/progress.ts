@@ -1,8 +1,5 @@
 // Progress and scores are kept on the device only (no database in this phase).
 
-/** How many lessons a child may finish in one day (anti-addiction rule). */
-export const DAILY_LESSON_LIMIT = 3;
-
 const STORAGE_KEY = "iqra-progress-v1";
 /** The key used before the app was renamed; its data is moved to STORAGE_KEY once. */
 const LEGACY_STORAGE_KEY = "noor-progress-v1";
@@ -17,6 +14,7 @@ export type GameRecord = {
 
 export type Progress = {
   day: string;
+  /** Kept for data saved earlier; nothing limits play by it. */
   lessonsToday: number;
   games: Record<string, GameRecord>;
 };
@@ -32,12 +30,8 @@ export function dayKey(date: Date): string {
   return `${date.getFullYear()}-${m}-${d}`;
 }
 
-export function lessonsDoneToday(progress: Progress, today: string): number {
+function lessonsDoneToday(progress: Progress, today: string): number {
   return progress.day === today ? progress.lessonsToday : 0;
-}
-
-export function canPlayToday(progress: Progress, today: string): boolean {
-  return lessonsDoneToday(progress, today) < DAILY_LESSON_LIMIT;
 }
 
 /** Every finished lesson earns at least one star, so no child leaves discouraged. */
@@ -98,5 +92,15 @@ export function saveProgress(progress: Progress): void {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
   } catch {
     // Storage can be unavailable (private mode); the lesson still works.
+  }
+}
+
+/** Removes the saved stars and scores from this device, under the old key too. */
+export function clearProgress(): void {
+  try {
+    window.localStorage.removeItem(STORAGE_KEY);
+    window.localStorage.removeItem(LEGACY_STORAGE_KEY);
+  } catch {
+    // Nothing was saved if storage is unavailable.
   }
 }

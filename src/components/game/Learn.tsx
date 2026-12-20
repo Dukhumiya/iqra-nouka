@@ -42,21 +42,9 @@ export function Learn({
 
   return (
     <div className="flex flex-1 flex-col gap-4">
-      <div
-        className="flex flex-wrap items-center justify-center gap-1.5"
-        role="img"
-        aria-label={`${toBn(total)}টির মধ্যে ${toBn(index + 1)} নম্বর পাতা`}
-      >
-        {Array.from({ length: total }, (_, i) => (
-          <span
-            key={i}
-            className={cn(
-              "h-2.5 rounded-full transition-all",
-              i === index ? "w-7 bg-river" : i < index ? "w-2.5 bg-dawn" : "w-2.5 bg-sand-deep",
-            )}
-          />
-        ))}
-      </div>
+      <Chip tone="card" className="self-center">
+        পাতা {toBn(index + 1)} / {toBn(total)}
+      </Chip>
 
       {garden && <Garden bloomed={Math.min(index + 1, steps.length)} total={steps.length} />}
 

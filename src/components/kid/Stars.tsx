@@ -2,7 +2,10 @@ import { cn } from "@/lib/utils";
 import { toBn } from "@/lib/bangla";
 import { StarIcon } from "./Icons";
 
-/** Zero to three stars. With `animate`, the earned stars light up one after another, softly. */
+/**
+ * Zero to three stars: earned ones are filled gold, the rest are gold outlines waiting to be
+ * filled (never grey). With `animate`, the earned stars light up one after another, softly.
+ */
 export function Stars({
   count,
   size = "md",
@@ -23,9 +26,11 @@ export function Stars({
         <StarIcon
           key={i}
           style={animate ? { animationDelay: `${0.2 + i * 0.5}s` } : undefined}
+          fill={i < count ? "currentColor" : "none"}
+          data-earned={i < count}
           className={cn(
             dim,
-            i < count ? "text-dawn" : "text-sand-deep",
+            i < count ? "text-dawn" : "text-dawn-deep",
             animate && i < count && "animate-star-light",
           )}
         />

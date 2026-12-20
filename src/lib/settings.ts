@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { BREAK_OPTIONS, DEFAULT_BREAK_MINUTES, type BreakMinutes } from "@/lib/break";
 
 // A family's choices are kept on the device only, like the scores.
 const STORAGE_KEY = "iqra-settings-v1";
@@ -8,9 +9,15 @@ export type Settings = {
   sound: boolean;
   /** On: all movement stops, as with the device's own "reduce motion" setting. */
   calm: boolean;
+  /** After this many minutes of play the app kindly suggests a break; 0 is off. */
+  breakMinutes: BreakMinutes;
 };
 
-export const DEFAULT_SETTINGS: Settings = { sound: true, calm: false };
+export const DEFAULT_SETTINGS: Settings = {
+  sound: true,
+  calm: false,
+  breakMinutes: DEFAULT_BREAK_MINUTES,
+};
 
 let state: Settings = DEFAULT_SETTINGS;
 let loaded = false;
@@ -31,6 +38,9 @@ export function readSettings(): Settings {
       state = {
         sound: typeof parsed.sound === "boolean" ? parsed.sound : DEFAULT_SETTINGS.sound,
         calm: typeof parsed.calm === "boolean" ? parsed.calm : DEFAULT_SETTINGS.calm,
+        breakMinutes:
+          BREAK_OPTIONS.find((option) => option === parsed.breakMinutes) ??
+          DEFAULT_SETTINGS.breakMinutes,
       };
     }
   } catch {
@@ -47,6 +57,20 @@ export function updateSettings(patch: Partial<Settings>): Settings {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch {
     // The choice still holds until the page is closed.
+  }
+  apply(state);
+  for (const listener of listeners) listener(state);
+  return state;
+}
+
+/** Forgets the family's choices on this device and goes back to the defaults. */
+export function resetSettings(): Settings {
+  state = DEFAULT_SETTINGS;
+  loaded = true;
+  try {
+    window.localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // Nothing was saved if storage is unavailable.
   }
   apply(state);
   for (const listener of listeners) listener(state);
