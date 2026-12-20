@@ -17,7 +17,7 @@ describe("Arabic and Qur'an reading preparation games", () => {
       "quran-words",
       "arabic-numbers",
     ]);
-    expect(GAMES.slice(10)).toEqual(prep);
+    expect(GAMES.slice(10, 17)).toEqual(prep);
     for (const game of prep) expect(game.verified, game.id).toBe(false);
     for (const game of GAMES.slice(0, 10)) expect(game.group, game.id).toBeUndefined();
   });

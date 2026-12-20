@@ -16,9 +16,18 @@ import { firstWordsLessons } from "./first-words";
 import { makhrajLessons } from "./makhraj";
 import { quranWordsLessons } from "./quran-words";
 import { arabicNumbersLessons } from "./arabic-numbers";
+import { kalimaLessons } from "./kalima";
+import { asmaLessons } from "./asma";
+import { imanHouseLessons } from "./iman-house";
+import { pillarsLessons } from "./pillars";
+import { shukrLessons } from "./shukr";
+import { bodyGiftLessons } from "./body-gift";
 
 export const ARABIC_PREP = "আরবি ও কুরআন পাঠের প্রস্তুতি";
 const prep = { group: ARABIC_PREP, verified: false } as const;
+
+export const IMAN_BASICS = "ঈমানের মৌলিক বিষয়";
+const iman = { group: IMAN_BASICS, verified: false } as const;
 
 export const GAMES: GameMeta[] = [
   { id: "wudu", title: "ওযু শিখি", tagline: "ধাপে ধাপে ওযু", emoji: "💧", tile: "bg-sky text-sky-foreground", lessons: [wuduContent] },
@@ -38,6 +47,12 @@ export const GAMES: GameMeta[] = [
   { id: "makhraj", title: "আওয়াজ কোথা থেকে", tagline: "গলা, ঠোঁট, জিহ্বা", emoji: "🔔", tile: "bg-sky text-sky-foreground", ...prep, lessons: makhrajLessons },
   { id: "quran-words", title: "কুরআনের চেনা শব্দ", tagline: "কুরআনে যে শব্দ আছে", emoji: "🌙", tile: "bg-leaf text-leaf-foreground", ...prep, lessons: quranWordsLessons },
   { id: "arabic-numbers", title: "আরবি সংখ্যা", tagline: "এক থেকে দশ", emoji: "🔢", tile: "bg-coral text-coral-foreground", ...prep, lessons: arabicNumbersLessons },
+  { id: "kalima", title: "কালিমার চাবি", tagline: "লা ইলাহা ইল্লাল্লাহ", emoji: "🔑", tile: "bg-sun text-sun-foreground", ...iman, lessons: kalimaLessons },
+  { id: "asma", title: "আল্লাহর নামের তারা", tagline: "আল্লাহর সুন্দর নাম", emoji: "⭐", tile: "bg-sky text-sky-foreground", ...iman, lessons: asmaLessons },
+  { id: "iman-house", title: "ঈমানের ঘর", tagline: "ঈমানের ছয়টি খুঁটি", emoji: "🏠", tile: "bg-leaf text-leaf-foreground", ...iman, lessons: imanHouseLessons },
+  { id: "pillars", title: "ইসলামের পাঁচ দরজা", tagline: "ইসলামের পাঁচ স্তম্ভ", emoji: "🚪", tile: "bg-coral text-coral-foreground", ...iman, lessons: pillarsLessons },
+  { id: "shukr", title: "শুকরিয়ার বোতল", tagline: "আলহামদুলিল্লাহ বলি", emoji: "🫙", tile: "bg-sun text-sun-foreground", ...iman, lessons: shukrLessons },
+  { id: "body-gift", title: "আমার শরীর আল্লাহর দান", tagline: "শরীর দিয়ে ভালো কাজ", emoji: "👐", tile: "bg-sky text-sky-foreground", ...iman, lessons: bodyGiftLessons },
 ];
 
 export function findGame(id: string): GameMeta | undefined {

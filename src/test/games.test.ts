@@ -37,7 +37,7 @@ describe("movement and writing", () => {
 
 describe("all games", () => {
   it("are all playable: every game has at least one lesson", () => {
-    expect(GAMES.map((g) => g.id)).toEqual(["wudu", "namaz", "food", "prophets", "letters", "surah", "adab", "dua", "qibla", "sadaqah", "harakat", "joining", "sukun-shadda", "first-words", "makhraj", "quran-words", "arabic-numbers"]);
+    expect(GAMES.map((g) => g.id)).toEqual(["wudu", "namaz", "food", "prophets", "letters", "surah", "adab", "dua", "qibla", "sadaqah", "harakat", "joining", "sukun-shadda", "first-words", "makhraj", "quran-words", "arabic-numbers", "kalima", "asma", "iman-house", "pillars", "shukr", "body-gift"]);
     for (const game of GAMES) expect(game.lessons.length, game.id).toBeGreaterThan(0);
   });
 
@@ -120,9 +120,10 @@ describe("lesson choice", () => {
   it("offers the first unplayed game as today's lesson, then one game per day in turn", () => {
     expect(todaysGame({}, 0)?.id).toBe("wudu");
     expect(todaysGame({ wudu: 2 }, 0)?.id).toBe("namaz");
+    const count = GAMES.length;
     const all = Object.fromEntries(GAMES.map((g) => [g.id, 1]));
-    expect(todaysGame(all, 17 + 2)?.id).toBe("food");
-    expect(todaysGame(all, 17 + 3)?.id).toBe("prophets");
+    expect(todaysGame(all, count + 2)?.id).toBe("food");
+    expect(todaysGame(all, count + 3)?.id).toBe("prophets");
   });
 });
 
