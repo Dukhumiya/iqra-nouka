@@ -7,6 +7,7 @@ import { GAMES } from "@/games/registry";
 import { useProgress } from "@/hooks/use-progress";
 import { toBn } from "@/lib/bangla";
 import { collectionOf } from "@/lib/collection";
+import { OG_IMAGE, seo } from "@/lib/seo";
 import { pageTitle } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -14,18 +15,18 @@ const TITLE = pageTitle("আমার ঝুলি");
 const DESCRIPTION = "প্রতিটি খেলা শেষ করলে একটি স্টিকার আর তারা জমে নৌকার ঝুলিতে।";
 
 export const Route = createFileRoute("/collection")({
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  head: () => seo({ title: TITLE, description: DESCRIPTION, path: "/collection", image: OG_IMAGE }),
   component: CollectionPage,
 });
+
+/** A sticker not earned yet is drawn as a dashed outline in the game's own colour: waiting, never locked. */
+const OUTLINE: Record<string, string> = {
+  "bg-sky-light": "border-sky",
+  "bg-river-light": "border-river",
+  "bg-lotus-light": "border-lotus",
+  "bg-paddy-light": "border-paddy",
+  "bg-dawn-light": "border-dawn",
+};
 
 /** "নৌকার ঝুলি": the boat's cloth bag, with the stars peeking out. */
 function BagPicture() {
@@ -78,30 +79,26 @@ function CollectionPage() {
         {stickers.map(({ game, stars }) => (
           <li key={game.id}>
             <Card
-              className={cn(
-                "flex h-full flex-col items-center gap-2 p-4 text-center",
-                stars === 0 && "bg-card/60 shadow-none",
-              )}
+              className="flex h-full flex-col items-center gap-2 p-4 text-center"
               data-testid="sticker"
               data-earned={stars > 0}
             >
               <span
                 className={cn(
                   "flex size-24 items-center justify-center rounded-full border-4",
-                  stars > 0 ? cn(gameTone(game.id), "border-dawn") : "border-sand-deep bg-sand",
+                  stars > 0
+                    ? cn(gameTone(game.id), "border-dawn")
+                    : cn("border-dashed", OUTLINE[gameTone(game.id)] ?? "border-dawn"),
                 )}
               >
-                <GameIcon
-                  id={game.id}
-                  className={cn("size-16", stars === 0 && "opacity-30 grayscale")}
-                />
+                <GameIcon id={game.id} className={cn("size-16", stars === 0 && "opacity-40")} />
               </span>
-              <h2
-                className={cn("type-body font-bold leading-snug", stars === 0 && "text-soft-ink")}
-              >
-                {game.title}
-              </h2>
-              <Stars count={stars} size="sm" />
+              <h2 className="type-body font-bold leading-snug">{game.title}</h2>
+              {stars > 0 ? (
+                <Stars count={stars} size="sm" />
+              ) : (
+                <p className="type-small font-semibold text-soft-ink">খেললেই পাবে</p>
+              )}
             </Card>
           </li>
         ))}

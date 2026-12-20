@@ -1,14 +1,32 @@
 import { useEffect, useState } from "react";
-import { Download } from "lucide-react";
 import { SITE } from "@/lib/site";
+import { cn } from "@/lib/utils";
 import { Button } from "./Button";
+import { MenuDotsIcon, ShareIcon } from "./Icons";
 
 type InstallPrompt = Event & {
   prompt: () => Promise<void>;
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 };
 
+type Device = "android" | "ios";
+
+const DEVICES: { id: Device; label: string }[] = [
+  { id: "android", label: "অ্যান্ড্রয়েড" },
+  { id: "ios", label: "আইফোন / আইপ্যাড" },
+];
+
+const inlineIcon = "mx-1 inline size-6 rounded-md bg-sand p-0.5 align-text-bottom text-river-deep";
+
+/** iPhones and iPads (an iPad may call itself a Mac, but it has a touch screen). */
+function deviceOf(userAgent: string, touchPoints: number): Device {
+  return /iPhone|iPad|iPod/.test(userAgent) || (/Macintosh/.test(userAgent) && touchPoints > 1)
+    ? "ios"
+    : "android";
+}
+
 export function InstallApp() {
+  const [device, setDevice] = useState<Device>("android");
   const [prompt, setPrompt] = useState<InstallPrompt | null>(null);
   const [installed, setInstalled] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -30,6 +48,7 @@ export function InstallApp() {
       setPrompt(null);
     };
     sync();
+    setDevice(deviceOf(navigator.userAgent, navigator.maxTouchPoints));
     standalone.addEventListener("change", sync);
     window.addEventListener("beforeinstallprompt", capture);
     window.addEventListener("appinstalled", complete);
@@ -57,36 +76,73 @@ export function InstallApp() {
   if (installed) return null;
 
   return (
-    <section aria-label="অ্যাপ ইনস্টল" className="rounded-card bg-card p-5 shadow-soft">
+    <section
+      aria-label="অ্যাপ ইনস্টল"
+      className="flex flex-col gap-3 rounded-card bg-card p-5 shadow-soft"
+    >
       <h2 className="text-xl font-bold">অভিভাবকের জন্য: মোবাইলে রাখুন</h2>
-      <p className="mt-1 type-body text-soft-ink">
+      <p className="type-body text-soft-ink">
         হোম স্ক্রিনে "{SITE.nameBn}" আইকন থেকে খুলতে পারবেন। ইন্টারনেট লাগবে।
       </p>
-      {prompt && (
-        <Button variant="secondary" className="mt-3" onClick={install} disabled={busy}>
-          <Download aria-hidden className="size-5 shrink-0" />
-          {busy ? "ইনস্টল খুলছে…" : "অ্যাপ ইনস্টল করুন"}
+      {prompt ? (
+        <Button onClick={install} disabled={busy}>
+          {busy ? "ইনস্টল খুলছে…" : "ফোনে অ্যাপটি রাখুন"}
         </Button>
+      ) : (
+        <>
+          <h3 className="type-body font-bold">ইনস্টল করার নিয়ম</h3>
+          <div role="tablist" aria-label="কোন ফোন" className="grid grid-cols-2 gap-2">
+            {DEVICES.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                role="tab"
+                id={`install-tab-${item.id}`}
+                aria-selected={device === item.id}
+                aria-controls="install-steps"
+                onClick={() => setDevice(item.id)}
+                className={cn(
+                  "min-h-16 rounded-button border-2 px-2 type-body font-bold leading-snug focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-ring/40",
+                  device === item.id
+                    ? "border-river bg-river-light text-river-deep"
+                    : "border-sand-deep bg-card text-ink",
+                )}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+          <ol
+            id="install-steps"
+            role="tabpanel"
+            aria-labelledby={`install-tab-${device}`}
+            className="flex list-decimal flex-col gap-2 rounded-button bg-sand py-4 pl-10 pr-4 type-body marker:font-bold marker:text-river-deep"
+          >
+            {device === "android" ? (
+              <>
+                <li>Chrome-এ সাইটটি খুলুন।</li>
+                <li>
+                  উপরে ডানে <MenuDotsIcon className={cn(inlineIcon, "bg-card")} />
+                  <span className="sr-only">তিন ফোঁটার মেনু</span> চাপুন।
+                </li>
+                <li>"অ্যাপ ইনস্টল করুন" বা "হোম স্ক্রিনে যোগ করুন" চাপুন।</li>
+              </>
+            ) : (
+              <>
+                <li>Safari-তে সাইটটি খুলুন।</li>
+                <li>
+                  নিচে শেয়ার বোতাম <ShareIcon className={cn(inlineIcon, "bg-card")} /> চাপুন।
+                </li>
+                <li>"হোম স্ক্রিনে যোগ করুন" চাপুন।</li>
+                <li>"যোগ করুন" চাপুন।</li>
+              </>
+            )}
+          </ol>
+        </>
       )}
-      <details className="mt-3 text-base">
-        <summary className="flex min-h-16 cursor-pointer items-center rounded-lg font-bold focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-ring/40">
-          ইনস্টল করার নিয়ম
-        </summary>
-        <div className="mt-2 space-y-3 text-soft-ink">
-          <p>
-            অ্যান্ড্রয়েড: Chrome-এ এই সাইট খুলুন। ⋮ মেনু থেকে “অ্যাপ ইনস্টল করুন” অথবা “হোম
-            স্ক্রিনে যোগ করুন” বেছে নিন।
-          </p>
-          <p>
-            আইফোন / আইপ্যাড: Safari-তে এই সাইট খুলুন। শেয়ার বোতাম → “হোম স্ক্রিনে যোগ করুন” → “যোগ
-            করুন” চাপুন। “ওয়েব অ্যাপ হিসেবে খুলুন” থাকলে চালু রাখুন।
-          </p>
-          <p>
-            এখানকার পূর্বরূপের বদলে প্রকাশিত সাইটটি সরাসরি ব্রাউজারে খুলুন। ব্রাউজারভেদে মেনুর নাম
-            কিছুটা আলাদা হতে পারে।
-          </p>
-        </div>
-      </details>
+      <p className="type-small text-soft-ink">
+        Lovable এর preview এর ভেতরে ইনস্টল হয় না; প্রকাশিত ঠিকানাটি সরাসরি খুলুন।
+      </p>
     </section>
   );
 }

@@ -16,6 +16,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AppHeader } from "../components/kid/AppHeader";
 import { TabBar } from "../components/kid/TabBar";
 import { buttonClass } from "../components/kid/Button";
+import { startBreakClock } from "../lib/break";
 import { useSettings } from "../lib/settings";
 import { SITE } from "../lib/site";
 
@@ -94,6 +95,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
+      { rel: "icon", href: "/favicon.ico", sizes: "32x32" },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "manifest", href: "/manifest.webmanifest" },
       { rel: "apple-touch-icon", href: "/icons/apple-touch-icon.png" },
@@ -125,6 +127,8 @@ function RootComponent() {
   const inGame = useLocation({ select: (location) => location.pathname.startsWith("/games/") });
   // Reads the family's sound and motion choices once, so "নড়াচড়া কমাও" holds on every page.
   useSettings();
+  // Minutes of play are counted for the gentle break reminder, only while the app is on screen.
+  useEffect(() => startBreakClock(), []);
 
   return (
     <QueryClientProvider client={queryClient}>

@@ -121,25 +121,53 @@ describe("the four tabs", () => {
 });
 
 describe("parent gate", () => {
-  it("asks a sum in Bangla words and opens only for its answer", () => {
+  const sequence = (...values: number[]) => {
+    let i = 0;
+    return () => values[i++] ?? 0;
+  };
+  it("asks a sum in Bangla digits and opens only for its answer", () => {
     const question = makeGateQuestion(() => 0.6);
-    expect(question).toEqual({ a: 7, b: 7, text: "সাত যোগ সাত" });
+    expect(question).toEqual({ text: "৭ + ৭ = ?", answer: 14 });
+    expect(makeGateQuestion(sequence(0.8, 0.6, 0.9)).text).toBe("৮ + ৭ = ?");
     expect(gateOpens(question, "14")).toBe(true);
     expect(gateOpens(question, "13")).toBe(false);
     expect(gateOpens(question, "")).toBe(false);
   });
+  it("sometimes asks a subtraction whose answer is at least two", () => {
+    const question = makeGateQuestion(sequence(0.6, 0.3, 0.1));
+    expect(question).toEqual({ text: "১২ − ৫ = ?", answer: 7 });
+    expect(gateOpens(question, "7")).toBe(true);
+    expect(gateOpens(question, "17")).toBe(false);
+    for (let i = 0; i < 300; i++) {
+      const { text, answer } = makeGateQuestion();
+      expect(text).toMatch(/^[০-৯]{1,2} [+−] [০-৯] = \?$/);
+      expect(answer).toBeGreaterThanOrEqual(2);
+    }
+  });
   it("stays closed after a wrong answer and asks again; opens after the right one", () => {
     const onOpen = vi.fn();
-    render(<ParentGate onOpen={onOpen} firstQuestion={{ a: 7, b: 5, text: "সাত যোগ পাঁচ" }} />);
-    expect(screen.getByText("সাত যোগ পাঁচ")).toBeInTheDocument();
+    render(<ParentGate onOpen={onOpen} firstQuestion={{ text: "৭ + ৫ = ?", answer: 12 }} />);
+    expect(screen.getByText("৭ + ৫ = ?")).toBeInTheDocument();
+    expect(screen.getByText("উত্তরটি নিচের বোতাম চেপে লিখুন")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "সংখ্যা ৯" }));
     fireEvent.click(screen.getByRole("button", { name: "ভেতরে যাই" }));
     expect(onOpen).not.toHaveBeenCalled();
-    expect(screen.getByText(/আবার চেষ্টা করুন/)).toBeInTheDocument();
-    const [a = "", b = ""] = (screen.getByTestId("gate-question").textContent ?? "").split(" যোগ ");
-    const words = ["শূন্য", "এক", "দুই", "তিন", "চার", "পাঁচ", "ছয়", "সাত", "আট", "নয়"];
+    expect(screen.getByText("আবার চেষ্টা করুন")).toBeInTheDocument();
     const bangla = "০১২৩৪৫৬৭৮৯";
-    for (const digit of String(words.indexOf(a) + words.indexOf(b))) {
+    const read = () => {
+      const text = screen.getByTestId("gate-question").textContent ?? "";
+      const [a = 0, b = 0] = (text.match(/[০-৯]+/g) ?? []).map((n) =>
+        Number(n.replace(/[০-৯]/g, (d) => String(bangla.indexOf(d)))),
+      );
+      return { text, answer: text.includes("−") ? a - b : a + b };
+    };
+    expect(read().text).not.toBe("৭ + ৫ = ?");
+    // "নতুন প্রশ্ন" brings another sum without complaining.
+    vi.spyOn(Math, "random").mockReturnValue(0.99);
+    fireEvent.click(screen.getByRole("button", { name: "নতুন প্রশ্ন" }));
+    expect(read().text).toBe("৯ + ৯ = ?");
+    expect(screen.queryByText("আবার চেষ্টা করুন")).not.toBeInTheDocument();
+    for (const digit of String(read().answer)) {
       fireEvent.click(screen.getByRole("button", { name: `সংখ্যা ${bangla[Number(digit)]}` }));
     }
     fireEvent.click(screen.getByRole("button", { name: "ভেতরে যাই" }));

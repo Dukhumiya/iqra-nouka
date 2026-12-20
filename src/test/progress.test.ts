@@ -1,24 +1,27 @@
 import { describe, expect, it } from "vitest";
-import { DAILY_LESSON_LIMIT, canPlayToday, emptyProgress, lessonsDoneToday, recordLesson, starsFor } from "@/lib/progress";
+import * as progressRules from "@/lib/progress";
+import { emptyProgress, recordLesson, starsFor } from "@/lib/progress";
 import { maxScore, misplaced, roundPoints } from "@/lib/scoring";
 import { wuduContent } from "@/games/wudu";
 
-describe("daily lesson limit", () => {
-  it("stops after the daily limit and opens again the next day", () => {
+describe("saved progress", () => {
+  it("has no daily limit: every lesson of a long day is recorded", () => {
+    expect(progressRules).not.toHaveProperty("DAILY_LESSON_LIMIT");
+    expect(progressRules).not.toHaveProperty("canPlayToday");
     let p = emptyProgress();
-    for (let i = 0; i < DAILY_LESSON_LIMIT; i++) {
-      expect(canPlayToday(p, "2026-12-19")).toBe(true);
-      p = recordLesson(p, "wudu", 5, 2, "2026-12-19");
-    }
-    expect(lessonsDoneToday(p, "2026-12-19")).toBe(DAILY_LESSON_LIMIT);
-    expect(canPlayToday(p, "2026-12-19")).toBe(false);
-    expect(canPlayToday(p, "2026-12-20")).toBe(true);
+    for (let i = 0; i < 25; i++) p = recordLesson(p, "wudu", 5, 2, "2026-12-19");
+    expect(p.games["wudu"]?.plays).toBe(25);
   });
 
   it("keeps the best stars and score on the device record", () => {
     let p = recordLesson(emptyProgress(), "wudu", 10, 3, "2026-12-19");
     p = recordLesson(p, "wudu", 4, 1, "2026-12-19");
-    expect(p.games["wudu"]).toEqual({ bestStars: 3, bestScore: 10, plays: 2, lastDay: "2026-12-19" });
+    expect(p.games["wudu"]).toEqual({
+      bestStars: 3,
+      bestScore: 10,
+      plays: 2,
+      lastDay: "2026-12-19",
+    });
   });
 });
 

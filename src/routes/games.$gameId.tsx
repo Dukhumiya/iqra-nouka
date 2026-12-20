@@ -3,25 +3,21 @@ import { GameFlow } from "@/components/game/GameFlow";
 import { buttonClass } from "@/components/kid/Button";
 import { Noor } from "@/components/kid/Noor";
 import { findGame } from "@/games/registry";
+import { OG_IMAGE, seo } from "@/lib/seo";
 import { SITE, pageTitle } from "@/lib/site";
 
 export const Route = createFileRoute("/games/$gameId")({
   head: ({ params }) => {
     const game = findGame(params.gameId);
     const title = game ? pageTitle(game.title) : SITE.nameBn;
-    const description = game
-      ? `${game.title}: ${game.tagline}। ছোটদের জন্য বাংলায় শেখা, খেলা আর কুইজ।`
-      : SITE.descriptionBn;
-    return {
-      meta: [
-        { title },
-        { name: "description", content: description },
-        { property: "og:title", content: title },
-        { property: "og:description", content: description },
-        { property: "og:type", content: "website" },
-        { name: "twitter:card", content: "summary" },
-      ],
-    };
+    const description = game ? `${game.tagline}। শিশুদের জন্য খেলায় শিখি।` : SITE.descriptionBn;
+    return seo({
+      title,
+      description,
+      path: `/games/${params.gameId}`,
+      image: OG_IMAGE,
+      noindex: !game,
+    });
   },
   component: GamePage,
 });

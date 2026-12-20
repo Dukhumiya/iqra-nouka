@@ -1,16 +1,22 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import { useState } from "react";
+import { Button } from "@/components/kid/Button";
 import { Card } from "@/components/kid/Card";
 import { GameIcon, gameTone } from "@/components/kid/GameIcon";
 import { InstallApp } from "@/components/kid/InstallApp";
 import { ParentGate } from "@/components/kid/ParentGate";
+import { POLICY_LINKS } from "@/components/kid/SiteFooter";
+import { ArrowIcon } from "@/components/kid/Icons";
+import { ReviewNote } from "@/components/policy/PolicyPage";
 import { Stars } from "@/components/kid/Stars";
 import { GAMES } from "@/games/registry";
 import { useProgress } from "@/hooks/use-progress";
 import { toBn } from "@/lib/bangla";
 import { collectionOf } from "@/lib/collection";
 import { stopNarration } from "@/lib/narration";
-import { DAILY_LESSON_LIMIT, lessonsDoneToday } from "@/lib/progress";
+import { BREAK_OPTIONS } from "@/lib/break";
+import { OG_IMAGE, seo } from "@/lib/seo";
 import { useSettings } from "@/lib/settings";
 import { pageTitle } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -20,16 +26,14 @@ const DESCRIPTION =
   "অভিভাবকের পাতা: শিশুর অগ্রগতি, শব্দ ও নড়াচড়ার পছন্দ, আর অ্যাপ ইনস্টল করার নিয়ম।";
 
 export const Route = createFileRoute("/parent")({
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  head: () =>
+    seo({
+      title: TITLE,
+      description: DESCRIPTION,
+      path: "/parent",
+      image: OG_IMAGE,
+      noindex: true,
+    }),
   component: ParentPage,
 });
 
@@ -83,9 +87,12 @@ function Switch({
 function ParentPage() {
   // The gate closes again whenever the parent leaves this page.
   const [open, setOpen] = useState(false);
-  const { progress, today, ready } = useProgress();
+  const { progress, ready, clearAll } = useProgress();
   const { settings, update } = useSettings();
   const { stickers, totalStars, maxStars } = collectionOf(GAMES, progress);
+  const played = stickers.filter((sticker) => sticker.plays > 0).length;
+  // Deleting asks once more before anything is removed.
+  const [erase, setErase] = useState<"idle" | "confirm" | "done">("idle");
 
   if (!open) {
     return (
@@ -101,14 +108,13 @@ function ParentPage() {
 
       <Card className="grid grid-cols-2 gap-3 text-center">
         <div className="rounded-button bg-river-light p-3 text-river-deep">
-          <p className="type-display leading-tight" data-testid="lessons-today">
-            {ready ? toBn(Math.min(lessonsDoneToday(progress, today), DAILY_LESSON_LIMIT)) : "·"} /{" "}
-            {toBn(DAILY_LESSON_LIMIT)}
+          <p className="type-display leading-tight" data-testid="games-played">
+            {ready ? toBn(played) : "·"} / {toBn(GAMES.length)}
           </p>
-          <p className="type-small font-bold">আজকের পাঠ</p>
+          <p className="type-small font-bold">খেলা হয়েছে</p>
         </div>
         <div className="rounded-button bg-dawn-light p-3 text-dawn-ink">
-          <p className="type-display leading-tight">
+          <p className="type-display leading-tight" data-testid="parent-stars">
             {ready ? toBn(totalStars) : "·"} / {toBn(maxStars)}
           </p>
           <p className="type-small font-bold">মোট তারা</p>
@@ -134,6 +140,40 @@ function ParentPage() {
           checked={settings.calm}
           onChange={(calm) => update({ calm })}
         />
+        <div role="radiogroup" aria-labelledby="break-label" className="flex flex-col gap-2 pt-2">
+          <p id="break-label" className="type-body font-bold">
+            বিরতির কথা মনে করানো
+          </p>
+          <p className="type-small text-soft-ink">
+            এতক্ষণ খেলার পর অ্যাপ বিরতির কথা বলে। কিছু বন্ধ হয় না; শিশু চাইলে আবার খেলতে পারে।
+          </p>
+          <div className="grid grid-cols-4 gap-2">
+            {BREAK_OPTIONS.map((minutes) => (
+              <button
+                key={minutes}
+                type="button"
+                role="radio"
+                aria-checked={settings.breakMinutes === minutes}
+                onClick={() => update({ breakMinutes: minutes })}
+                className={cn(
+                  "flex min-h-16 flex-col items-center justify-center rounded-button border-2 px-1 leading-tight focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-ring/40",
+                  settings.breakMinutes === minutes
+                    ? "border-river bg-river-light text-river-deep"
+                    : "border-sand-deep bg-card text-ink",
+                )}
+              >
+                {minutes === 0 ? (
+                  <span className="type-body font-bold">বন্ধ</span>
+                ) : (
+                  <>
+                    <span className="text-xl font-bold">{toBn(minutes)}</span>
+                    <span className="type-small">মিনিট</span>
+                  </>
+                )}
+              </button>
+            ))}
+          </div>
+        </div>
       </Card>
 
       <Card aria-labelledby="parent-progress" role="group" className="flex flex-col gap-3">
@@ -185,13 +225,65 @@ function ParentPage() {
           <li>কোনো ট্র্যাকার নেই।</li>
           <li>কোনো বাদ্যযন্ত্র নেই; শুধু কণ্ঠ ও তিলাওয়াত।</li>
           <li>স্কোর ও পছন্দ শুধু এই ডিভাইসেই থাকে।</li>
-          <li>দিনে {toBn(DAILY_LESSON_LIMIT)}টি পাঠের পর অ্যাপ নিজেই বিদায় জানায়।</li>
+          <li>সব খেলা সবসময় খোলা। কিছুক্ষণ পর পর অ্যাপ মমতা দিয়ে বিরতির কথা মনে করিয়ে দেয়।</li>
         </ul>
       </Card>
 
-      <p className="rounded-card border-2 border-dawn bg-dawn-light p-4 type-small text-dawn-ink">
-        এই অ্যাপের ইসলামি বিষয়বস্তু আলেমের যাচাইয়ের অপেক্ষায়।
-      </p>
+      <ReviewNote />
+
+      <Card aria-labelledby="parent-policies" role="group" className="flex flex-col gap-1">
+        <h2 id="parent-policies" className="text-xl font-bold">
+          নীতিমালা ও যোগাযোগ
+        </h2>
+        <ul className="flex flex-col divide-y-2 divide-sand">
+          {POLICY_LINKS.map((link) => (
+            <li key={link.to}>
+              <Link
+                to={link.to}
+                className="grid min-h-16 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-button type-body font-bold text-river-deep focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-ring/40"
+              >
+                {link.label}
+                <ArrowIcon className="size-6" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Card>
+
+      <Card aria-labelledby="parent-erase" role="group" className="flex flex-col gap-3">
+        <h2 id="parent-erase" className="text-xl font-bold">
+          এই ডিভাইসের তথ্য
+        </h2>
+        <p className="type-body text-soft-ink">
+          তারা, স্কোর ও পছন্দ শুধু এই ফোন বা ব্রাউজারে রাখা আছে। চাইলে সব মুছে ফেলতে পারেন।
+        </p>
+        {erase === "confirm" ? (
+          <>
+            <p className="type-body font-bold">
+              সব তারা, স্কোর ও পছন্দ মুছে যাবে। এগুলো আর ফেরত আনা যাবে না। মুছবেন?
+            </p>
+            <Button
+              variant="secondary"
+              onClick={() => {
+                clearAll();
+                setErase("done");
+              }}
+            >
+              হ্যাঁ, সব মুছুন
+            </Button>
+            <Button variant="ghost" onClick={() => setErase("idle")}>
+              না, থাক
+            </Button>
+          </>
+        ) : (
+          <Button variant="ghost" onClick={() => setErase("confirm")}>
+            আমার ডিভাইসের সব তথ্য মুছুন
+          </Button>
+        )}
+        <div aria-live="polite" className="type-body font-bold text-river-deep">
+          {erase === "done" && "এই ডিভাইসের সব তথ্য মুছে ফেলা হয়েছে।"}
+        </div>
+      </Card>
     </main>
   );
 }
