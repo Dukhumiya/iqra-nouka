@@ -2,8 +2,10 @@
 
 - [x] Part A: vite-plugin-pwa generateSW emits dist/client/sw.js (7,186 bytes), with 78 precached files (2,139,990 bytes / 2.041 MiB; audio excluded). Saves all 46 exact-route HTML pages, on-demand audio with first/cached range responses, own offline page, waiting updates and session repair switch. 146 tests pass, build OK; generated-worker checks pass. Browser-tested local production output: dev has no worker, all pages saved, previously unopened wudu starts offline, fallback page at desktop/360px, updates wait during games and only deliberate tap reloads its tab, repair clears app caches without immediate reinstall. Published-site phone test remains open below.
 - [ ] Alem review: offline page ayah (সূরা আল-বাকারা ২:১৫৩, إِنَّ اللَّهَ مَعَ الصَّابِرِينَ, উচ্চারণ ও অর্থ), verified:false.
-- [ ] Owner test: offline checklist in airplane mode (first open, second open, update); requires publishing and a phone.
-- [ ] Part B: offline voice packs and parent controls; waits for Part A live and owner phone test, then its own plan approval.
+- [x] Owner tested the published app in airplane mode on a phone (2026-12-20): works.
+- [x] Part B: offline voice (2026-12-20). `public/audio-index.json` (1,332 clips, 135,822,774 bytes), voice cache `iqra-audio-<hash>` with unchanged clips carried over, per-game packs, quiet saving (11 shared clips at first idle, a game's pack when it opens; never offline, with data saver or on 2G), parent card "ইন্টারনেট ছাড়া খেলা" (all, per island, stop, delete with confirm, low-space message). With the approved generated worker the page fetches the clips itself instead of worker messages. 152 tests pass; browser-checked on the local production output at 360px: sizes 34/20/16/20/38 MB, one island, stop, all 1,332 clips byte-exact, offline play of a never-opened game, delete keeps pages.
+- [ ] Owner test on the published site: parent card on a real phone (Wi-Fi and mobile data with data saver), and that iPhone keeps the 130 MB.
+- [ ] After adding or changing any clip: run `bun scripts/audio-index.ts` (a test fails until then).
 
 All ten games and the seven Arabic-preparation games are built and playable. Current work and review items:
 

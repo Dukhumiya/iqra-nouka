@@ -9,7 +9,11 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { VitePWA } from "vite-plugin-pwa";
+import { readFileSync } from "node:fs";
 import { audioRangeResponse } from "./src/lib/offline-range";
+
+// The voice cache is named after the clips it holds (scripts/audio-index.ts writes the index).
+const AUDIO_HASH = (JSON.parse(readFileSync("public/audio-index.json", "utf8")) as { hash: string }).hash;
 
 export default defineConfig({
   tanstackStart: {
@@ -37,7 +41,7 @@ export default defineConfig({
         clientsClaim: true,
         cleanupOutdatedCaches: true,
         navigateFallback: null,
-        globPatterns: ["**/*.{js,css,woff2,webp}", "icons/*.png", "favicon.{ico,png}", "manifest.webmanifest", "offline.html"],
+        globPatterns: ["**/*.{js,css,woff2,webp}", "icons/*.png", "favicon.{ico,png}", "manifest.webmanifest", "offline.html", "audio-index.json"],
         globIgnores: ["audio/**", "og-image.png"],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         runtimeCaching: [
@@ -59,7 +63,7 @@ export default defineConfig({
             urlPattern: ({ url, sameOrigin }) => sameOrigin && /^\/audio\/.+\.mp3$/.test(url.pathname),
             handler: "CacheFirst",
             options: {
-              cacheName: "iqra-audio-v1",
+              cacheName: `iqra-audio-${AUDIO_HASH}`,
               cacheableResponse: { statuses: [200] },
               rangeRequests: true,
               plugins: [{

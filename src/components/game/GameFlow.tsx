@@ -10,6 +10,7 @@ import { starsFor } from "@/lib/progress";
 import { readSettings } from "@/lib/settings";
 import { maxScore, roundPoints } from "@/lib/scoring";
 import { stopNarration } from "@/lib/narration";
+import { saveGameQuietly } from "@/lib/audio-save";
 import { toBn } from "@/lib/bangla";
 import { cn } from "@/lib/utils";
 import { Button, buttonClass } from "@/components/kid/Button";
@@ -55,6 +56,8 @@ export function GameFlow({ game }: { game: GameMeta }) {
       setLessonIndex(lessonIndexFor(game, plays));
     }
   }, [ready, game, plays]);
+  // This game's voice is kept for offline play, quietly and only on a connection that allows it.
+  useEffect(() => saveGameQuietly(game), [game]);
   const [stage, setStage] = useState<Stage>("start");
   const [roundIndex, setRoundIndex] = useState(0);
   const [playPoints, setPlayPoints] = useState(0);

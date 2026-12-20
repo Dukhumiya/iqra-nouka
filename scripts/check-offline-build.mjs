@@ -37,7 +37,9 @@ for (const path of ["/~oauth", "/api/private", "/_serverFn/test", "/__l5e/log"])
 assert.equal(navigation.pattern({ request: { mode: "navigate" }, url: new URL("https://elsewhere.example/"), sameOrigin: false }), false);
 assert.equal(navigation.pattern({ request: { mode: "navigate" }, url: new URL("https://iqranouka.lovable.app/games/wudu"), sameOrigin: true }), true);
 const audio = routes[1];
-assert.equal(audio.strategy.options.cacheName, "iqra-audio-v1");
+const audioIndex = JSON.parse(readFileSync("public/audio-index.json", "utf8"));
+assert.equal(audio.strategy.options.cacheName, `iqra-audio-${audioIndex.hash}`);
+assert(entries.some(({ url }) => url === "audio-index.json"), "the clip index is saved with the app");
 const custom = audio.strategy.options.plugins.find((plugin) => plugin.requestWillFetch);
 const request = new Request("https://iqranouka.lovable.app/audio/home-salam.mp3", { headers: { Range: "bytes=0-9" } });
 assert.equal((await custom.requestWillFetch({ request })).headers.has("Range"), false);

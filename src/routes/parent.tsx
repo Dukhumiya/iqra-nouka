@@ -7,6 +7,7 @@ import { CategoryLabel } from "@/components/kid/CategoryLabel";
 import { categoryFor } from "@/games/categories";
 import { GameIcon, gameTone } from "@/components/kid/GameIcon";
 import { InstallApp } from "@/components/kid/InstallApp";
+import { OfflineVoice } from "@/components/kid/OfflineVoice";
 import { ParentGate } from "@/components/kid/ParentGate";
 import { POLICY_LINKS } from "@/components/kid/SiteFooter";
 import { ArrowIcon } from "@/components/kid/Icons";
@@ -221,9 +222,7 @@ function ParentPage() {
       </Card>
 
       <InstallApp />
-      <p className="type-small text-soft-ink" role="status">
-        {offlineReady ? "এই ফোনে অ্যাপটি ইন্টারনেট ছাড়া খোলার জন্য তৈরি।" : "ইন্টারনেট ছাড়া চালাতে একবার ইন্টারনেট চালু রেখে অ্যাপটি খুলুন।"}
-      </p>
+      <OfflineVoice pagesReady={offlineReady} />
 
       <Card
         tone="river-light"

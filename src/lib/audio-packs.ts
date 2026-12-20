@@ -1,0 +1,44 @@
+// Which voice clips each game can play, so a game's voice can be kept on the phone as one pack.
+import fixed from "../../scripts/narration.json";
+import { GAMES } from "@/games/registry";
+import type { GameMeta } from "@/games/types";
+import { lessonFeedbackLines, lessonLines } from "@/lib/narration-lines";
+
+type Lesson = GameMeta["lessons"][number];
+
+/** Every "audio" (narrator) and "recitation" (qari) clip id written anywhere in the data. */
+function clipFields(value: unknown, out: Set<string>): void {
+  if (Array.isArray(value)) {
+    for (const item of value) clipFields(item, out);
+    return;
+  }
+  if (!value || typeof value !== "object") return;
+  for (const [key, item] of Object.entries(value)) {
+    if ((key === "audio" || key === "recitation") && typeof item === "string") out.add(item);
+    else clipFields(item, out);
+  }
+}
+
+function addLesson(game: GameMeta, lesson: Lesson, out: Set<string>): void {
+  for (const [id] of lessonLines(lesson)) out.add(id);
+  clipFields(lesson, out);
+  for (const [id] of lessonFeedbackLines(game, lesson)) out.add(id);
+}
+
+/** Every clip one game can play, its first lesson first. */
+export function clipsForGame(game: GameMeta): string[] {
+  const out = new Set<string>();
+  for (const lesson of game.lessons) addLesson(game, lesson, out);
+  clipFields(game, out);
+  return [...out];
+}
+
+export function clipsForGames(games: GameMeta[]): string[] {
+  return [...new Set(games.flatMap(clipsForGame))];
+}
+
+const inGames = new Set(clipsForGames(GAMES));
+/** Shared by every screen: Noor's greeting, the praise and gentle lines, the score line. */
+export const CORE_CLIPS: string[] = Object.keys(fixed).filter((id) => !inGames.has(id));
+
+export const ALL_CLIPS: string[] = [...new Set([...CORE_CLIPS, ...inGames])];

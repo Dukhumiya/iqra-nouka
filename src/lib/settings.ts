@@ -11,12 +11,15 @@ export type Settings = {
   calm: boolean;
   /** After this many minutes of play the app kindly suggests a break; 0 is off. */
   breakMinutes: BreakMinutes;
+  /** The parent chose to keep every game's voice on this phone; new clips are then saved quietly. */
+  offlineAllAudio: boolean;
 };
 
 export const DEFAULT_SETTINGS: Settings = {
   sound: true,
   calm: false,
   breakMinutes: DEFAULT_BREAK_MINUTES,
+  offlineAllAudio: false,
 };
 
 let state: Settings = DEFAULT_SETTINGS;
@@ -41,6 +44,7 @@ export function readSettings(): Settings {
         breakMinutes:
           BREAK_OPTIONS.find((option) => option === parsed.breakMinutes) ??
           DEFAULT_SETTINGS.breakMinutes,
+        offlineAllAudio: parsed.offlineAllAudio === true,
       };
     }
   } catch {

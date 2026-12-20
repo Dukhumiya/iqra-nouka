@@ -84,6 +84,12 @@ async function refreshReady() {
   } catch { publish({ ready: false }); }
 }
 
+/** Voice clips are saved only by a controlling worker; the code loads after the first idle moment. */
+function startVoice() {
+  if (!navigator.serviceWorker.controller) return;
+  void import("@/lib/audio-save").then((voice) => voice.startVoiceSaving()).catch(() => {});
+}
+
 export function applyUpdate() {
   if (!registration?.waiting || window.location.pathname.startsWith("/games/")) return;
   applying = true;
@@ -116,6 +122,7 @@ export function startOffline(): () => void {
     if (applying && !window.location.pathname.startsWith("/games/")) { applying = false; window.location.reload(); return; }
     void refreshReady();
     if (registration) void warmPages(registration);
+    startVoice();
   };
   const visible = () => {
     if (document.visibilityState === "visible" && Date.now() - lastUpdate >= 30 * 60 * 1000) {
@@ -137,6 +144,7 @@ export function startOffline(): () => void {
           if (worker.state === "activated") changed();
         });
       });
+      startVoice();
       // First page predates control: populate its exact HTML, then all game routes.
       if (reg.active) { await warmPages(reg); await refreshReady(); }
     } catch { publish({ ready: false }); }
