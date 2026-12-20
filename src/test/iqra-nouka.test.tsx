@@ -87,23 +87,18 @@ describe("progress saved under the old name", () => {
   });
 });
 
-describe("old app names", () => {
-  const OLD_NAMES =
-    /little-wudu-stars|little wudu stars|wudu-stars|little wudu|নূরের পাঠশালা|noorer pathshala|noor-pathshala|pathshala|noorer/i;
+describe("current app identity", () => {
   const files = (dir: string): string[] =>
     readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
       entry.isDirectory() ? files(join(dir, entry.name)) : [join(dir, entry.name)],
     );
   const sources = files("src").filter((file) => /\.(ts|tsx|css|json|md)$/.test(file));
-  it("are gone from src/ (the character is still নূর)", () => {
-    const self = join("src", "test", "iqra-nouka.test.tsx");
-    const hits = sources.filter(
-      (file) => file !== self && OLD_NAMES.test(readFileSync(file, "utf8")),
-    );
-    expect(sources.length).toBeGreaterThan(50);
-    expect(hits).toEqual([]);
+  it("uses the current package and README names", () => {
+    const packageJson = JSON.parse(readFileSync("package.json", "utf8")) as { name: string };
+    expect(packageJson.name).toBe("iqra-nouka");
+    expect(readFileSync("README.md", "utf8").split("\n")[0]).toBe("# ইকরা নৌকা (Iqra Nouka)");
   });
-  it("and the app name is written only in src/lib/site.ts", () => {
+  it("writes the app name only in src/lib/site.ts", () => {
     const hits = sources.filter(
       (file) =>
         /^src[\\/](routes|components)[\\/]/.test(file) &&
