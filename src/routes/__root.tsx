@@ -17,6 +17,7 @@ import { AppHeader } from "../components/kid/AppHeader";
 import { TabBar } from "../components/kid/TabBar";
 import { buttonClass } from "../components/kid/Button";
 import { useSettings } from "../lib/settings";
+import { SITE } from "../lib/site";
 
 function NotFoundComponent() {
   return (
@@ -77,18 +78,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "theme-color", content: "#0F766E" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
-      { name: "apple-mobile-web-app-title", content: "ইকরা নৌকা" },
+      { name: "apple-mobile-web-app-title", content: SITE.nameBn },
+      { name: "application-name", content: SITE.nameBn },
       { name: "apple-mobile-web-app-status-bar-style", content: "default" },
-      { title: "ইকরা নৌকা" },
-      {
-        name: "description",
-        content: "ছোটদের জন্য বাংলায় ইসলামি শেখার খেলা। শুধু কণ্ঠ, কোনো বাদ্যযন্ত্র নেই।",
-      },
-      { property: "og:title", content: "ইকরা নৌকা" },
-      {
-        property: "og:description",
-        content: "ছোটদের জন্য বাংলায় ইসলামি শেখার খেলা। শুধু কণ্ঠ, কোনো বাদ্যযন্ত্র নেই।",
-      },
+      { title: SITE.nameBn },
+      { name: "description", content: SITE.descriptionBn },
+      { property: "og:title", content: SITE.nameBn },
+      { property: "og:description", content: SITE.descriptionBn },
+      { property: "og:site_name", content: SITE.nameEn },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

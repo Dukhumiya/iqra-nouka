@@ -3,14 +3,15 @@ import { GameFlow } from "@/components/game/GameFlow";
 import { buttonClass } from "@/components/kid/Button";
 import { Noor } from "@/components/kid/Noor";
 import { findGame } from "@/games/registry";
+import { SITE, pageTitle } from "@/lib/site";
 
 export const Route = createFileRoute("/games/$gameId")({
   head: ({ params }) => {
     const game = findGame(params.gameId);
-    const title = game ? `${game.title} — ইকরা নৌকা` : "ইকরা নৌকা";
+    const title = game ? pageTitle(game.title) : SITE.nameBn;
     const description = game
       ? `${game.title}: ${game.tagline}। ছোটদের জন্য বাংলায় শেখা, খেলা আর কুইজ।`
-      : "ছোটদের জন্য বাংলায় ইসলামি শেখার খেলা। শুধু কণ্ঠ, কোনো বাদ্যযন্ত্র নেই।";
+      : SITE.descriptionBn;
     return {
       meta: [
         { title },

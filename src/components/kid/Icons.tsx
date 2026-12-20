@@ -1,3 +1,4 @@
+import { LOGO_ALT } from "@/lib/site";
 import type { SVGProps } from "react";
 
 // One icon style for the whole app: filled, soft-cornered shapes. No faces, no animals.
@@ -158,7 +159,8 @@ export function GuardianIcon(props: IconProps) {
 /** The app's mark: a golden boat and a sliver of moon on river green. */
 export function LogoMark({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 64 64" aria-hidden className={className}>
+    <svg viewBox="0 0 64 64" role="img" aria-label={LOGO_ALT} className={className}>
+      <title>{LOGO_ALT}</title>
       <rect width="64" height="64" rx="16" className="fill-river" />
       <circle cx="43" cy="19" r="9" className="fill-dawn" />
       <circle cx="47.5" cy="16" r="8.5" className="fill-river" />

@@ -11,10 +11,10 @@ import { useProgress } from "@/hooks/use-progress";
 import { islandsOf } from "@/lib/collection";
 import { DAILY_LESSON_LIMIT, canPlayToday, lessonsDoneToday } from "@/lib/progress";
 import { toBn } from "@/lib/bangla";
+import { HOME_TITLE, SITE } from "@/lib/site";
 
-const TITLE = "ইকরা নৌকা — ছোটদের ইসলামি শেখার খেলা";
-const DESCRIPTION =
-  "ছোটদের জন্য বাংলায় ইসলামি শেখার খেলা: ওযু, নামাজ, সূরা, দোয়া, আদব আর আরবি পড়ার প্রস্তুতি। শুধু কণ্ঠ, কোনো বাদ্যযন্ত্র নেই।";
+const TITLE = HOME_TITLE;
+const DESCRIPTION = SITE.descriptionBn;
 
 export const Route = createFileRoute("/")({
   head: () => ({

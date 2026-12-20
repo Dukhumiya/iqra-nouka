@@ -211,7 +211,7 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
-/* "ইকরা নৌকা" palette (light theme only). The hex each token was taken from is noted beside it. */
+/* App palette (light theme only). The hex each token was taken from is noted beside it. */
 :root {
   --radius: 1.25rem;
   --river: oklch(0.511 0.086 186.4); /* #0F766E */

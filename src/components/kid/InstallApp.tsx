@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Download } from "lucide-react";
+import { SITE } from "@/lib/site";
 import { Button } from "./Button";
 
 type InstallPrompt = Event & {
@@ -59,7 +60,7 @@ export function InstallApp() {
     <section aria-label="অ্যাপ ইনস্টল" className="rounded-card bg-card p-5 shadow-soft">
       <h2 className="text-xl font-bold">অভিভাবকের জন্য: মোবাইলে রাখুন</h2>
       <p className="mt-1 type-body text-soft-ink">
-        হোম স্ক্রিনে "ইকরা নৌকা" আইকন থেকে খুলতে পারবেন। ইন্টারনেট লাগবে।
+        হোম স্ক্রিনে "{SITE.nameBn}" আইকন থেকে খুলতে পারবেন। ইন্টারনেট লাগবে।
       </p>
       {prompt && (
         <Button variant="secondary" className="mt-3" onClick={install} disabled={busy}>

@@ -1,4 +1,5 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
 import { QueryClient } from "@tanstack/react-query";
 import { createRouter, rootRouteId } from "@tanstack/react-router";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
@@ -8,8 +9,12 @@ import { GAMES } from "@/games/registry";
 import { collectionOf, islandsOf, storyGames } from "@/lib/collection";
 import { playNarration } from "@/lib/narration";
 import { gateOpens, makeGateQuestion } from "@/lib/parent-gate";
-import { emptyProgress, recordLesson } from "@/lib/progress";
+import { emptyProgress, loadProgress, recordLesson, saveProgress } from "@/lib/progress";
 import { updateSettings } from "@/lib/settings";
+import { HOME_TITLE, LOGO_ALT, SITE, pageTitle } from "@/lib/site";
+import { LogoMark } from "@/components/kid/Icons";
+import { Route as HomeRoute } from "@/routes/index";
+import { Route as ParentRoute } from "@/routes/parent";
 import { Route as RootRoute } from "@/routes/__root";
 import { routeTree } from "@/routeTree.gen";
 
@@ -21,22 +26,90 @@ afterEach(() => {
 describe("the app is called ইকরা নৌকা", () => {
   it("in the browser title and the phone's app title", () => {
     const meta = (RootRoute.options.head as () => { meta: Record<string, string>[] })().meta;
+    const named = (key: string, value: string) => meta.find((m) => m[key] === value)?.["content"];
     expect(meta.find((m) => "title" in m)?.["title"]).toBe("ইকরা নৌকা");
+    expect(named("name", "application-name")).toBe("ইকরা নৌকা");
+    expect(named("property", "og:site_name")).toBe("Iqra Nouka");
     expect(meta.find((m) => m["name"] === "apple-mobile-web-app-title")?.["content"]).toBe(
       "ইকরা নৌকা",
     );
     expect(meta.find((m) => m["property"] === "og:title")?.["content"]).toBe("ইকরা নৌকা");
-    expect(meta.find((m) => m["name"] === "description")?.["content"]).toBe(
-      "ছোটদের জন্য বাংলায় ইসলামি শেখার খেলা। শুধু কণ্ঠ, কোনো বাদ্যযন্ত্র নেই।",
-    );
+    expect(named("name", "description")).toBe(SITE.descriptionBn);
+  });
+  it("in each page's title", () => {
+    const titleOf = (route: { options: { head?: unknown } }) =>
+      (route.options.head as () => { meta: Record<string, string>[] })().meta.find(
+        (m) => "title" in m,
+      )?.["title"];
+    expect(HOME_TITLE).toBe("ইকরা নৌকা | Iqra Nouka: শিশুদের জন্য ইসলামি শেখার খেলা");
+    expect(titleOf(HomeRoute)).toBe(HOME_TITLE);
+    expect(pageTitle("অভিভাবক")).toBe("অভিভাবক | ইকরা নৌকা");
+    expect(titleOf(ParentRoute)).toBe("অভিভাবক | ইকরা নৌকা");
+  });
+  it("in the logo's alt text", () => {
+    render(<LogoMark />);
+    expect(LOGO_ALT).toBe("ইকরা নৌকা লোগো: নদীতে সোনালি নৌকা ও চাঁদ");
+    expect(screen.getByRole("img", { name: LOGO_ALT })).toBeInTheDocument();
   });
   it("in the installed app's name", () => {
     const manifest = JSON.parse(readFileSync("public/manifest.webmanifest", "utf8")) as {
       name: string;
       short_name: string;
+      description: string;
     };
-    expect(manifest.name).toBe("ইকরা নৌকা");
+    expect(manifest.name).toBe("ইকরা নৌকা (Iqra Nouka)");
+    expect(manifest.name).toBe(SITE.fullName);
     expect(manifest.short_name).toBe("ইকরা নৌকা");
+    expect(manifest.description).toBe(SITE.descriptionBn);
+  });
+});
+
+describe("progress saved under the old name", () => {
+  beforeEach(() => window.localStorage.clear());
+  afterEach(() => window.localStorage.clear());
+  const old = {
+    day: "2026-12-19",
+    lessonsToday: 2,
+    games: { wudu: { bestStars: 3, bestScore: 9, plays: 2 } },
+  };
+  it("moves to the new key once and the old key is removed", () => {
+    window.localStorage.setItem("noor-progress-v1", JSON.stringify(old));
+    expect(loadProgress()).toEqual(old);
+    expect(window.localStorage.getItem("noor-progress-v1")).toBeNull();
+    expect(JSON.parse(window.localStorage.getItem("iqra-progress-v1") ?? "null")).toEqual(old);
+    expect(loadProgress()).toEqual(old);
+  });
+  it("never replaces progress already saved under the new key", () => {
+    const fresh = recordLesson(emptyProgress(), "namaz", 5, 2, "2026-12-20");
+    saveProgress(fresh);
+    window.localStorage.setItem("noor-progress-v1", JSON.stringify(old));
+    expect(loadProgress()).toEqual(fresh);
+  });
+});
+
+describe("old app names", () => {
+  const OLD_NAMES =
+    /little-wudu-stars|little wudu stars|wudu-stars|little wudu|নূরের পাঠশালা|noorer pathshala|noor-pathshala|pathshala|noorer/i;
+  const files = (dir: string): string[] =>
+    readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
+      entry.isDirectory() ? files(join(dir, entry.name)) : [join(dir, entry.name)],
+    );
+  const sources = files("src").filter((file) => /\.(ts|tsx|css|json|md)$/.test(file));
+  it("are gone from src/ (the character is still নূর)", () => {
+    const self = join("src", "test", "iqra-nouka.test.tsx");
+    const hits = sources.filter(
+      (file) => file !== self && OLD_NAMES.test(readFileSync(file, "utf8")),
+    );
+    expect(sources.length).toBeGreaterThan(50);
+    expect(hits).toEqual([]);
+  });
+  it("and the app name is written only in src/lib/site.ts", () => {
+    const hits = sources.filter(
+      (file) =>
+        /^src[\\/](routes|components)[\\/]/.test(file) &&
+        /ইকরা নৌকা|Iqra Nouka/.test(readFileSync(file, "utf8")),
+    );
+    expect(hits).toEqual([]);
   });
 });
 

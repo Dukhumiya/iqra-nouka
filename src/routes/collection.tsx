@@ -7,9 +7,10 @@ import { GAMES } from "@/games/registry";
 import { useProgress } from "@/hooks/use-progress";
 import { toBn } from "@/lib/bangla";
 import { collectionOf } from "@/lib/collection";
+import { pageTitle } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-const TITLE = "আমার ঝুলি — ইকরা নৌকা";
+const TITLE = pageTitle("আমার ঝুলি");
 const DESCRIPTION = "প্রতিটি খেলা শেষ করলে একটি স্টিকার আর তারা জমে নৌকার ঝুলিতে।";
 
 export const Route = createFileRoute("/collection")({

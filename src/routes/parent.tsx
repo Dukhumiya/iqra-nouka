@@ -12,9 +12,10 @@ import { collectionOf } from "@/lib/collection";
 import { stopNarration } from "@/lib/narration";
 import { DAILY_LESSON_LIMIT, lessonsDoneToday } from "@/lib/progress";
 import { useSettings } from "@/lib/settings";
+import { pageTitle } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-const TITLE = "অভিভাবক — ইকরা নৌকা";
+const TITLE = pageTitle("অভিভাবক");
 const DESCRIPTION =
   "অভিভাবকের পাতা: শিশুর অগ্রগতি, শব্দ ও নড়াচড়ার পছন্দ, আর অ্যাপ ইনস্টল করার নিয়ম।";
 

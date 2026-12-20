@@ -3,7 +3,9 @@
 /** How many lessons a child may finish in one day (anti-addiction rule). */
 export const DAILY_LESSON_LIMIT = 3;
 
-const STORAGE_KEY = "noor-progress-v1";
+const STORAGE_KEY = "iqra-progress-v1";
+/** The key used before the app was renamed; its data is moved to STORAGE_KEY once. */
+const LEGACY_STORAGE_KEY = "noor-progress-v1";
 
 export type GameRecord = {
   bestStars: number;
@@ -72,7 +74,13 @@ export function recordLesson(
 
 export function loadProgress(): Progress {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    let raw = window.localStorage.getItem(STORAGE_KEY);
+    const legacy = window.localStorage.getItem(LEGACY_STORAGE_KEY);
+    if (!raw && legacy) {
+      window.localStorage.setItem(STORAGE_KEY, legacy);
+      window.localStorage.removeItem(LEGACY_STORAGE_KEY);
+      raw = legacy;
+    }
     if (!raw) return emptyProgress();
     const parsed = JSON.parse(raw) as Partial<Progress>;
     return {

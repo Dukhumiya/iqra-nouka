@@ -6,9 +6,10 @@ import { GAMES } from "@/games/registry";
 import { useProgress } from "@/hooks/use-progress";
 import { storyGames } from "@/lib/collection";
 import { canPlayToday } from "@/lib/progress";
+import { pageTitle } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-const TITLE = "গল্প শুনি — ইকরা নৌকা";
+const TITLE = pageTitle("গল্প শুনি");
 const DESCRIPTION = "শান্ত সন্ধ্যায় বাংলায় গল্প শোনার খেলা। শুধু কণ্ঠ, কোনো বাদ্যযন্ত্র নেই।";
 
 export const Route = createFileRoute("/listen")({

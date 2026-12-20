@@ -3,6 +3,7 @@ import { GAMES } from "@/games/registry";
 import { useProgress } from "@/hooks/use-progress";
 import { toBn } from "@/lib/bangla";
 import { collectionOf } from "@/lib/collection";
+import { SITE } from "@/lib/site";
 import { LogoMark, StarIcon } from "./Icons";
 import { SoundToggle } from "./SoundToggle";
 
@@ -18,7 +19,7 @@ export function AppHeader() {
           className="flex min-h-16 min-w-0 items-center gap-2 rounded-button focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-ring/40"
         >
           <LogoMark className="size-11 shrink-0" />
-          <span className="truncate text-xl font-bold text-river-deep">ইকরা নৌকা</span>
+          <span className="truncate text-xl font-bold text-river-deep">{SITE.nameBn}</span>
         </Link>
         <p
           className="flex items-center gap-1 rounded-chip bg-dawn-light px-3 py-1.5 text-xl font-bold text-dawn-ink"
