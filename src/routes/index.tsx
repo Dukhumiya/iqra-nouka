@@ -38,6 +38,9 @@ function Index() {
   const lessonContent = lesson && lessonFor(lesson, playsById[lesson.id] ?? 0);
   const done = lessonsDoneToday(progress, today);
   const restTime = ready && !canPlayToday(progress, today);
+  // Games without a group stay under "সব খেলা"; each group gets its own heading below.
+  const groups = [...new Set(GAMES.flatMap((game) => (game.group ? [game.group] : [])))];
+  const sections = [{ title: "সব খেলা", games: GAMES.filter((game) => !game.group) }, ...groups.map((title) => ({ title, games: GAMES.filter((game) => game.group === title) }))];
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-6 px-4 pb-12 pt-6">
@@ -79,42 +82,44 @@ function Index() {
         )}
       </section>
 
-      <section aria-labelledby="games" className="flex flex-col gap-3">
-        <h2 id="games" className="text-2xl font-extrabold">
-          সব খেলা
-        </h2>
-        <ul className="grid grid-cols-2 gap-3">
-          {GAMES.map((game) => {
-            const open = !restTime;
-            const stars = progress.games[game.id]?.bestStars ?? 0;
-            const body = (
-              <>
-                <span className="text-5xl" aria-hidden>
-                  {game.emoji}
-                </span>
-                <span className="text-xl font-extrabold leading-tight">{game.title}</span>
-                <Stars count={stars} size="sm" />
-              </>
-            );
-            const tile = cn("flex h-full min-h-40 flex-col items-center justify-center gap-2 rounded-[2rem] p-3 text-center", game.tile);
-            return (
-              <li key={game.id}>
-                {open ? (
-                  <Link
-                    to="/games/$gameId"
-                    params={{ gameId: game.id }}
-                    className={cn(tile, "shadow-soft transition-transform active:scale-95 focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-ring/40")}
-                  >
-                    {body}
-                  </Link>
-                ) : (
-                  <div className={tile}>{body}</div>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-      </section>
+      {sections.map((section, i) => (
+        <section key={section.title} aria-labelledby={`games-${i}`} className="flex flex-col gap-3">
+          <h2 id={`games-${i}`} className="text-2xl font-extrabold">
+            {section.title}
+          </h2>
+          <ul className="grid grid-cols-2 gap-3">
+            {section.games.map((game) => {
+              const open = !restTime;
+              const stars = progress.games[game.id]?.bestStars ?? 0;
+              const body = (
+                <>
+                  <span className="text-5xl" aria-hidden>
+                    {game.emoji}
+                  </span>
+                  <span className="text-xl font-extrabold leading-tight">{game.title}</span>
+                  <Stars count={stars} size="sm" />
+                </>
+              );
+              const tile = cn("flex h-full min-h-40 flex-col items-center justify-center gap-2 rounded-[2rem] p-3 text-center", game.tile);
+              return (
+                <li key={game.id}>
+                  {open ? (
+                    <Link
+                      to="/games/$gameId"
+                      params={{ gameId: game.id }}
+                      className={cn(tile, "shadow-soft transition-transform active:scale-95 focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-ring/40")}
+                    >
+                      {body}
+                    </Link>
+                  ) : (
+                    <div className={tile}>{body}</div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
 
       <InstallApp />
       <footer className="text-center text-sm text-muted-foreground">বিজ্ঞাপন নেই · বাদ্যযন্ত্র নেই · স্কোর শুধু এই ডিভাইসে থাকে</footer>

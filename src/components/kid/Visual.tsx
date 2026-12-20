@@ -22,8 +22,16 @@ export function Visual({ visual, alt = "", size }: { visual: VisualData; alt?: s
   );
   if (visual.glyph && size === "lg" && hasStrokes(visual.glyph)) return <WriteGlyph glyph={visual.glyph} label={alt} />;
   if (visual.glyph) {
+    // Only a bare single letter fills the box; a letter with marks, a pair or a whole word is drawn smaller so nothing is cut off.
+    const letters = visual.glyph.replace(/[\u064B-\u0652\u0640]/g, "").length;
+    const fit = letters >= 3 ? "word" : letters === 2 || /[\u064B-\u0652]/.test(visual.glyph) ? "marked" : "letter";
+    const text = {
+      letter: { lg: "pb-6 text-[6.5rem]", md: "pb-3 text-6xl", sm: "pb-2 text-4xl" },
+      marked: { lg: "pb-2 text-[5.5rem]", md: "text-5xl", sm: "pb-1 text-3xl" },
+      word: { lg: "pb-2 text-7xl", md: "text-4xl", sm: "text-2xl" },
+    }[fit][size];
     return (
-      <span lang="ar" dir="rtl" className={cn(box, "font-arabic leading-none", size === "lg" ? "pb-6 text-[6.5rem]" : size === "md" ? "pb-3 text-6xl" : "pb-2 text-4xl")}>
+      <span lang="ar" dir="rtl" className={cn(box, "font-arabic leading-none", text)}>
         {visual.glyph}
       </span>
     );

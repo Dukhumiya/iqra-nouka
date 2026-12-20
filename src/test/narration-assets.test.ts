@@ -8,6 +8,8 @@ import fixed from "../../scripts/narration.json";
 
 type Clip = { id: string; voice: string; sha256: string; duration: number };
 type Manifest = { expected: number; completed: number; voice: string; clips: Clip[] };
+// The Arabic-preparation games have no recorded narration yet; their listen buttons stay silent.
+const VOICED = GAMES.filter((game) => game.verified !== false);
 const manifest = () => JSON.parse(readFileSync(resolve("scripts/male-narration-manifest.json"), "utf8")) as Manifest;
 
 describe("bundled male Bangla narration", () => {
@@ -36,12 +38,13 @@ describe("bundled male Bangla narration", () => {
         else check(item);
       }
     }
-    check(GAMES);
+    expect(VOICED).toHaveLength(10);
+    check(VOICED);
   });
 
   it("plays the complete Islamic teaching explanation for every correct answer", () => {
     const available = new Set(manifest().clips.map((clip) => clip.id));
-    for (const game of GAMES) for (const lesson of game.lessons) {
+    for (const game of VOICED) for (const lesson of game.lessons) {
       const explanations = lesson.quiz.map((question) => question.explain);
       for (const round of lesson.rounds) {
         if (round.type === "pick") explanations.push(round.explain);

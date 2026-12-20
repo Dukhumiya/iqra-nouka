@@ -9,6 +9,16 @@ import { adabLessons } from "./adab";
 import { duaLessons } from "./dua";
 import { qiblaLessons } from "./qibla";
 import { sadaqahLessons } from "./sadaqah";
+import { harakatLessons } from "./harakat";
+import { joiningLessons } from "./joining";
+import { sukunShaddaLessons } from "./sukun-shadda";
+import { firstWordsLessons } from "./first-words";
+import { makhrajLessons } from "./makhraj";
+import { quranWordsLessons } from "./quran-words";
+import { arabicNumbersLessons } from "./arabic-numbers";
+
+export const ARABIC_PREP = "আরবি ও কুরআন পাঠের প্রস্তুতি";
+const prep = { group: ARABIC_PREP, verified: false } as const;
 
 export const GAMES: GameMeta[] = [
   { id: "wudu", title: "ওযু শিখি", tagline: "ধাপে ধাপে ওযু", emoji: "💧", tile: "bg-sky text-sky-foreground", lessons: [wuduContent] },
@@ -21,6 +31,13 @@ export const GAMES: GameMeta[] = [
   { id: "dua", title: "দোয়ার দিন", tagline: "সারা দিনের দোয়া", emoji: "🤲", tile: "bg-coral text-coral-foreground", lessons: duaLessons },
   { id: "qibla", title: "কিবলা খোঁজো", tagline: "কিবলার দিক", emoji: "🧭", tile: "bg-sky text-sky-foreground", lessons: qiblaLessons },
   { id: "sadaqah", title: "সদকার বাক্স", tagline: "দান করি", emoji: "🎁", tile: "bg-leaf text-leaf-foreground", lessons: sadaqahLessons },
+  { id: "harakat", title: "হরকতের বাগান", tagline: "যবর, যের, পেশ", emoji: "🌱", tile: "bg-sky text-sky-foreground", ...prep, lessons: harakatLessons },
+  { id: "joining", title: "হরফ জোড়ার সেতু", tagline: "হরফ জোড়া লাগাই", emoji: "🌉", tile: "bg-leaf text-leaf-foreground", ...prep, lessons: joiningLessons },
+  { id: "sukun-shadda", title: "সুকুন ও তাশদীদের দরজা", tagline: "থামা আর দ্বিগুণ", emoji: "🚪", tile: "bg-coral text-coral-foreground", ...prep, lessons: sukunShaddaLessons },
+  { id: "first-words", title: "ছোট শব্দ পড়ি", tagline: "আমার প্রথম আরবি শব্দ", emoji: "📖", tile: "bg-sun text-sun-foreground", ...prep, lessons: firstWordsLessons },
+  { id: "makhraj", title: "আওয়াজ কোথা থেকে", tagline: "গলা, ঠোঁট, জিহ্বা", emoji: "🔔", tile: "bg-sky text-sky-foreground", ...prep, lessons: makhrajLessons },
+  { id: "quran-words", title: "কুরআনের চেনা শব্দ", tagline: "কুরআনে যে শব্দ আছে", emoji: "🌙", tile: "bg-leaf text-leaf-foreground", ...prep, lessons: quranWordsLessons },
+  { id: "arabic-numbers", title: "আরবি সংখ্যা", tagline: "এক থেকে দশ", emoji: "🔢", tile: "bg-coral text-coral-foreground", ...prep, lessons: arabicNumbersLessons },
 ];
 
 export function findGame(id: string): GameMeta | undefined {

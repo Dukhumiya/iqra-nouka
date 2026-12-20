@@ -1,6 +1,6 @@
 # Roadmap
 
-All ten games are built and playable. Current work and review items:
+All ten games and the seven Arabic-preparation games are built and playable. Current work and review items:
 
 - [x] Added home-screen installation metadata, local app icons and parent instructions. Browser-checked manifest/icon loading, mobile layout, simulated install events and absence of service workers; all 30 tests pass. Actual phone installation awaits publishing and an Android/iOS device check.
 
@@ -23,4 +23,5 @@ All ten games are built and playable. Current work and review items:
 - [x] Owner listened to the alternative voice samples and explicitly chose this voice for the app; preserve the approved gentle teaching delivery
 - [x] Owner approved the full batch from their ElevenLabs account (estimated 9,250 provider credits; safe budget 24,000 before retries)
 - Earlier ElevenLabs replacement request is superseded by the approved standard Bengali male voice plan; no paid ElevenLabs account or clone is needed.
+- [x] Added the "আরবি ও কুরআন পাঠের প্রস্তুতি" category: seven games (harakat, joining, sukun-shadda, first-words, makhraj, quran-words, arabic-numbers) from the owner's brief. All seven played start to finish at 390px in the browser; 39 tests pass. No narration clips exist for them by the owner's instruction (listen buttons are silent); all are `verified: false` pending alem/qari review. `eslint .` still reports the project's older prettier formatting errors; the new files lint clean.
 - [ ] Next phases from the owner's plan: parent area with their own Supabase and Cloudflare publishing

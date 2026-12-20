@@ -87,6 +87,10 @@ export type GameMeta = {
   emoji: string;
   /** Shows the letter garden, where a flower opens for each step learnt. */
   garden?: boolean;
+  /** Home-screen section; games without one are listed under "সব খেলা". */
+  group?: string;
+  /** `false` until an alem/qari has reviewed the content. */
+  verified?: boolean;
   /** Tile colour token classes. */
   tile: string;
   /** One or more lessons; the child gets the next one each time a lesson is finished. */
