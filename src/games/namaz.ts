@@ -8,6 +8,12 @@ import stand from "@/assets/namaz/stand.webp";
 import sajdah from "@/assets/namaz/sajdah.webp";
 import sit from "@/assets/namaz/sit.webp";
 import salam from "@/assets/namaz/salam.webp";
+// In-between pictures, used only to show the movement from one posture to the next.
+import takbirMid from "@/assets/namaz/takbir-mid.webp";
+import rukuMid from "@/assets/namaz/ruku-mid.webp";
+import sajdahMid from "@/assets/namaz/sajdah-mid.webp";
+import salamCenter from "@/assets/namaz/salam-center.webp";
+import salamLeft from "@/assets/namaz/salam-left.webp";
 import { defineLesson } from "./define";
 
 export const namazLessons = [
@@ -31,6 +37,7 @@ export const namazLessons = [
         text: "দুই হাত কান পর্যন্ত তুলে বলি: আল্লাহু আকবার। মানে, আল্লাহ সবচেয়ে বড়।",
         note: "«আল্লাহু আকবার» বলে নামাজ শুরু করা ফরজ, হাত তোলা সুন্নত।",
         image: takbir,
+        frames: [niyyah, takbirMid, takbir],
       },
       {
         id: "qiyam",
@@ -39,6 +46,7 @@ export const namazLessons = [
         text: "হাত বেঁধে দাঁড়াই। প্রথমে সানা, তারপর সূরা ফাতিহা, তারপর আরেকটি ছোট সূরা পড়ি।",
         note: "দাঁড়ানো ও কুরআন পড়া ফরজ। সূরা ফাতিহা পড়া ওয়াজিব, সানা পড়া সুন্নত।",
         image: qiyam,
+        frames: [takbir, takbirMid, qiyam],
       },
       {
         id: "ruku",
@@ -47,6 +55,7 @@ export const namazLessons = [
         text: "আল্লাহু আকবার বলে ঝুঁকে দুই হাঁটু ধরি, পিঠ সোজা রাখি। ৩ বার বলি: সুবহানা রাব্বিয়াল আযীম।",
         note: "রুকু করা ফরজ, তাসবিহ পড়া সুন্নত।",
         image: ruku,
+        frames: [stand, rukuMid, ruku],
       },
       {
         id: "qawmah",
@@ -54,6 +63,7 @@ export const namazLessons = [
         kind: "ওয়াজিব",
         text: "রুকু থেকে উঠতে উঠতে বলি: সামিআল্লাহু লিমান হামিদাহ। সোজা হয়ে বলি: রাব্বানা লাকাল হামদ।",
         image: stand,
+        frames: [ruku, rukuMid, stand],
       },
       {
         id: "sajdah",
@@ -62,6 +72,7 @@ export const namazLessons = [
         text: "আল্লাহু আকবার বলে কপাল ও নাক মাটিতে রাখি। ৩ বার বলি: সুবহানা রাব্বিয়াল আ'লা।",
         note: "সিজদা করা ফরজ, তাসবিহ পড়া সুন্নত।",
         image: sajdah,
+        frames: [stand, sajdahMid, sajdah],
       },
       {
         id: "jalsa",
@@ -69,6 +80,7 @@ export const namazLessons = [
         kind: "ওয়াজিব",
         text: "আল্লাহু আকবার বলে উঠে সোজা হয়ে একটু বসি।",
         image: sit,
+        frames: [sajdah, sajdahMid, sit],
       },
       {
         id: "sajdah2",
@@ -76,6 +88,7 @@ export const namazLessons = [
         kind: "ফরজ",
         text: "আবার সিজদা করি। প্রতি রাকাতে দুটি সিজদা। তারপর দাঁড়িয়ে দ্বিতীয় রাকাত একইভাবে পড়ি।",
         image: sajdah,
+        frames: [sit, sajdahMid, sajdah],
       },
       {
         id: "qadah",
@@ -84,6 +97,7 @@ export const namazLessons = [
         text: "শেষ রাকাতের দুই সিজদার পরে বসি। আত্তাহিয়্যাতু, তারপর দরুদ, তারপর দোয়া পড়ি।",
         note: "শেষ বৈঠকে বসা ফরজ, আত্তাহিয়্যাতু পড়া ওয়াজিব।",
         image: sit,
+        frames: [sajdah, sajdahMid, sit],
       },
       {
         id: "salam",
@@ -91,6 +105,7 @@ export const namazLessons = [
         kind: "ওয়াজিব",
         text: "প্রথমে ডানে, তারপর বামে মুখ ফিরিয়ে বলি: আসসালামু আলাইকুম ওয়া রাহমাতুল্লাহ।",
         image: salam,
+        frames: [salamCenter, salam, salamCenter, salamLeft],
       },
     ],
     extras: [

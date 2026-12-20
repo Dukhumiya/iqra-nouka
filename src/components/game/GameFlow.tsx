@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 import { BigButton, bigButtonClass } from "@/components/kid/BigButton";
 import { ListenButton } from "@/components/kid/ListenButton";
 import { Noor } from "@/components/kid/Noor";
+import { Scene } from "@/components/kid/Scene";
 import { Stars } from "@/components/kid/Stars";
 import { Learn } from "./Learn";
 import { SortRound } from "./SortRound";
@@ -82,7 +83,7 @@ export function GameFlow({ game }: { game: GameMeta }) {
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-4 px-4 pb-10 pt-4">
-      <header className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3">
+      <header className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2">
         <Link
           to="/"
           onClick={() => stopNarration()}
@@ -91,7 +92,11 @@ export function GameFlow({ game }: { game: GameMeta }) {
         >
           <Home className="size-6" aria-hidden />
         </Link>
-        <ol className="flex min-w-0 items-center gap-1" aria-label="পাঠের ধাপ">
+        <p className="min-w-0 truncate text-xl font-extrabold">
+          {game.title} <span aria-hidden>{game.emoji}</span>
+        </p>
+        {stage === "real" ? <span /> : <Noor className="w-12" />}
+        <ol className="col-span-3 flex min-w-0 items-center gap-1" aria-label="পাঠের ধাপ">
           {STAGES.map((s, i) => (
             <li
               key={s}
@@ -109,7 +114,9 @@ export function GameFlow({ game }: { game: GameMeta }) {
 
       {stage === "start" && (
         <section className="flex flex-1 flex-col items-center gap-4 text-center">
-          <img src={content.intro.image} alt="" width={640} height={640} fetchPriority="high" className="aspect-square w-full max-w-64 rounded-[2rem] object-cover shadow-soft" />
+          <Scene game={game.id} className="w-full max-w-64 rounded-[2rem] shadow-soft">
+            <img src={content.intro.image} alt="" width={640} height={640} fetchPriority="high" className="aspect-square w-full object-cover" />
+          </Scene>
           <h1 className="text-4xl font-extrabold">
             {game.title} <span aria-hidden>{game.emoji}</span>
           </h1>
@@ -126,7 +133,7 @@ export function GameFlow({ game }: { game: GameMeta }) {
         </section>
       )}
 
-      {stage === "learn" && <Learn steps={content.steps} extras={content.extras} onDone={() => goTo("play")} />}
+      {stage === "learn" && <Learn steps={content.steps} extras={content.extras} garden={game.garden === true} onDone={() => goTo("play")} />}
 
       {stage === "play" && round && (
         <section className="flex flex-col gap-3">

@@ -8,8 +8,10 @@ import { BigButton } from "@/components/kid/BigButton";
 import { ListenButton } from "@/components/kid/ListenButton";
 import { CitationCard } from "@/components/kid/CitationCard";
 import { Visual } from "@/components/kid/Visual";
+import { PoseAnimation } from "@/components/kid/PoseAnimation";
+import { Garden } from "@/components/kid/Garden";
 
-export function Learn({ steps, extras, onDone }: { steps: LessonStep[]; extras: ExtraCard[]; onDone: () => void }) {
+export function Learn({ steps, extras, garden = false, onDone }: { steps: LessonStep[]; extras: ExtraCard[]; garden?: boolean; onDone: () => void }) {
   const total = steps.length + extras.length;
   const [index, setIndex] = useState(0);
   const step = steps[index];
@@ -34,9 +36,11 @@ export function Learn({ steps, extras, onDone }: { steps: LessonStep[]; extras: 
         ))}
       </div>
 
+      {garden && <Garden bloomed={Math.min(index + 1, steps.length)} total={steps.length} />}
+
       {step && (
         <article className="flex flex-col items-center gap-3 rounded-[2rem] bg-card p-4 text-center shadow-soft">
-          <Visual visual={step} alt={step.title} size="lg" />
+          {step.frames ? <PoseAnimation key={step.id} frames={step.frames} alt={step.title} /> : <Visual key={step.id} visual={step} alt={step.title} size="lg" />}
           <div className="flex items-center gap-2">
             <span className="rounded-full bg-secondary px-3 py-1 text-base font-bold text-secondary-foreground">ধাপ {toBn(index + 1)}</span>
             {step.kind && (

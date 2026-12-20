@@ -15,7 +15,7 @@ export const GAMES: GameMeta[] = [
   { id: "namaz", title: "আমার নামাজ", tagline: "সালাত শিখি", emoji: "🕌", tile: "bg-leaf text-leaf-foreground", lessons: namazLessons },
   { id: "food", title: "খাওয়ার সাথী", tagline: "খাওয়ার আদব ও গল্প", emoji: "🍽️", tile: "bg-coral text-coral-foreground", lessons: foodLessons },
   { id: "prophets", title: "নবীদের গল্পের পথ", tagline: "গল্পে গল্পে শিখি", emoji: "🗺️", tile: "bg-sun text-sun-foreground", lessons: prophetsLessons },
-  { id: "letters", title: "হরফ বাগান", tagline: "আরবি হরফ চিনি", emoji: "🌷", tile: "bg-leaf text-leaf-foreground", lessons: lettersLessons },
+  { id: "letters", title: "হরফ বাগান", tagline: "আরবি হরফ চিনি", emoji: "🌷", tile: "bg-leaf text-leaf-foreground", garden: true, lessons: lettersLessons },
   { id: "surah", title: "ছোট সূরা মুখস্থ", tagline: "ছোট ছোট সূরা", emoji: "📖", tile: "bg-sky text-sky-foreground", lessons: surahLessons },
   { id: "adab", title: "আদবের শহর", tagline: "সুন্দর ব্যবহার", emoji: "🏡", tile: "bg-sun text-sun-foreground", lessons: adabLessons },
   { id: "dua", title: "দোয়ার দিন", tagline: "সারা দিনের দোয়া", emoji: "🤲", tile: "bg-coral text-coral-foreground", lessons: duaLessons },

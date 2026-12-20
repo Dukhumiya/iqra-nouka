@@ -1,9 +1,39 @@
 import { describe, expect, it } from "vitest";
 import { GAMES, findGame, lessonIndexFor, todaysGame } from "@/games/registry";
 import { LETTERS } from "@/games/letters";
+import letterStrokes from "@/games/letter-strokes.json";
 import { facesTarget } from "@/lib/scoring";
 
 const lessons = GAMES.flatMap((game) => game.lessons.map((lesson) => ({ game: game.id, lesson })));
+
+describe("movement and writing", () => {
+  it("has pen strokes for all 28 letters, so every letter can write itself", () => {
+    for (const letter of LETTERS) {
+      const strokes = (letterStrokes as Record<string, { s: unknown[] }>)[letter.glyph];
+      expect(strokes?.s.length ?? 0, letter.name).toBeGreaterThan(0);
+    }
+  });
+
+  it("shows a movement as at least two pictures", () => {
+    for (const { game, lesson } of lessons) {
+      for (const step of lesson.steps) if (step.frames) expect(step.frames.length, `${game} ${step.id}`).toBeGreaterThanOrEqual(2);
+    }
+  });
+
+  it("wipes the head and the ears once in wudu, and washes three times", () => {
+    const wudu = findGame("wudu")?.lessons[0];
+    const repeats = (id: string) => {
+      const frames = wudu?.steps.find((s) => s.id === id)?.frames ?? [];
+      return frames.filter((f) => f === frames[0]).length;
+    };
+    const ids = wudu?.steps.filter((s) => s.frames).map((s) => s.id) ?? [];
+    expect(ids).toHaveLength(8);
+    const [hands, mouth, nose, face, arms, head, ears, feet] = ids;
+    for (const id of [hands, mouth, nose, face, arms, feet]) expect(repeats(id ?? ""), id).toBe(3);
+    expect(wudu?.steps.find((s) => s.id === head)?.frames).toHaveLength(3);
+    expect(wudu?.steps.find((s) => s.id === ears)?.frames).toHaveLength(2);
+  });
+});
 
 describe("all ten games", () => {
   it("are all playable: every game has at least one lesson", () => {

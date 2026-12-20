@@ -12,6 +12,50 @@ function notify(id: string | null) {
   for (const listener of listeners) listener(id);
 }
 
+// Noor's light follows the loudness of the voice. Measured on the device; a clip is only wired
+// to the meter when the meter is already running, so a clip is never silenced by it.
+let context: AudioContext | null = null;
+let analyser: AnalyserNode | null = null;
+let samples: Uint8Array<ArrayBuffer> | null = null;
+let metered: HTMLAudioElement | null = null;
+
+function meter(audio: HTMLAudioElement): void {
+  try {
+    if (typeof window === "undefined" || !("AudioContext" in window)) return;
+    if (!context) {
+      context = new AudioContext();
+      analyser = context.createAnalyser();
+      analyser.fftSize = 256;
+      analyser.connect(context.destination);
+      samples = new Uint8Array(analyser.fftSize);
+    }
+    if (context.state !== "running") {
+      void context.resume();
+      return;
+    }
+    if (analyser) {
+      context.createMediaElementSource(audio).connect(analyser);
+      metered = audio;
+    }
+  } catch {
+    // No meter on this device: Noor's light pulses gently instead.
+  }
+}
+
+/** How loud the voice is right now, 0 to 1; `null` when it cannot be measured. */
+export function voiceLevel(): number | null {
+  if (!analyser || !samples || !current || metered !== current) return null;
+  analyser.getByteTimeDomainData(samples);
+  let sum = 0;
+  for (const sample of samples) sum += ((sample - 128) / 128) ** 2;
+  return Math.min(1, Math.sqrt(sum / samples.length) * 5);
+}
+
+/** The Bangla narrator is speaking (a qari's recitation is not Noor's voice). */
+export function isNarratorClip(id: string | null): boolean {
+  return id !== null && !id.startsWith("qari/");
+}
+
 export function stopNarration(): void {
   if (current) {
     current.pause();
@@ -25,6 +69,7 @@ export function playNarration(id: string, onEnded?: () => void): void {
   stopNarration();
   const audio = new Audio(`/audio/${id}.mp3`);
   current = audio;
+  meter(audio);
   notify(id);
   const done = () => {
     if (current === audio) {

@@ -10,7 +10,20 @@ import step7 from "@/assets/wudu/step-7.webp";
 import step8 from "@/assets/wudu/step-8.webp";
 import step9 from "@/assets/wudu/step-9.webp";
 import step10 from "@/assets/wudu/step-10.webp";
+// Second pictures of the same step, used only to show the movement.
+import step3b from "@/assets/wudu/step-3b.webp";
+import step4b from "@/assets/wudu/step-4b.webp";
+import step5b from "@/assets/wudu/step-5b.webp";
+import step6b from "@/assets/wudu/step-6b.webp";
+import step7b from "@/assets/wudu/step-7b.webp";
+import step8b from "@/assets/wudu/step-8b.webp";
+import step9b from "@/assets/wudu/step-9b.webp";
+import step10b from "@/assets/wudu/step-10b.webp";
 import type { GameContent } from "./types";
+
+/** Washing is shown three times; wiping (masah) of the head and ears only once. */
+const thrice = (a: string, b: string) => [a, b, a, b, a, b];
+
 
 export const wuduContent: GameContent = {
   intro: {
@@ -41,6 +54,7 @@ export const wuduContent: GameContent = {
       kind: "সুন্নত",
       text: "৩ বার ধুই। আঙুলের ফাঁকেও পানি পৌঁছাই।",
       image: step3,
+      frames: thrice(step3b, step3),
       audio: "wudu-step-3",
     },
     {
@@ -49,6 +63,7 @@ export const wuduContent: GameContent = {
       kind: "সুন্নত",
       text: "ডান হাতে পানি নিয়ে ৩ বার কুলি করি।",
       image: step4,
+      frames: thrice(step4b, step4),
       audio: "wudu-step-4",
     },
     {
@@ -57,6 +72,7 @@ export const wuduContent: GameContent = {
       kind: "সুন্নত",
       text: "ডান হাতে নাকে পানি দিই, বাম হাতে নাক পরিষ্কার করি। ৩ বার।",
       image: step5,
+      frames: thrice(step5b, step5),
       audio: "wudu-step-5",
     },
     {
@@ -66,6 +82,7 @@ export const wuduContent: GameContent = {
       text: "কপাল থেকে থুতনি পর্যন্ত, আর এক কান থেকে অন্য কান পর্যন্ত ধুই।",
       note: "একবার ধোয়া ফরজ, ৩ বার ধোয়া সুন্নত।",
       image: step6,
+      frames: thrice(step6b, step6),
       audio: "wudu-step-6",
     },
     {
@@ -75,6 +92,7 @@ export const wuduContent: GameContent = {
       text: "আগে ডান হাত, তারপর বাম হাত। কনুই যেন ভিজে যায়।",
       note: "একবার ধোয়া ফরজ, ৩ বার ধোয়া সুন্নত।",
       image: step7,
+      frames: thrice(step7, step7b),
       audio: "wudu-step-7",
     },
     {
@@ -84,6 +102,7 @@ export const wuduContent: GameContent = {
       text: "ভেজা হাতে মাথা মুছি, ১ বার।",
       note: "মাথার চার ভাগের এক ভাগ মাসেহ করা ফরজ, পুরো মাথা মাসেহ করা সুন্নত।",
       image: step8,
+      frames: [step8, step8b, step8],
       audio: "wudu-step-8",
     },
     {
@@ -92,6 +111,7 @@ export const wuduContent: GameContent = {
       kind: "সুন্নত",
       text: "ভেজা আঙুল দিয়ে দুই কানের ভেতরে আর পেছনে মুছি।",
       image: step9,
+      frames: [step9b, step9],
       audio: "wudu-step-9",
     },
     {
@@ -101,6 +121,7 @@ export const wuduContent: GameContent = {
       text: "আগে ডান পা, তারপর বাম পা। আঙুলের ফাঁকেও পানি পৌঁছাই।",
       note: "একবার ধোয়া ফরজ, ৩ বার ধোয়া সুন্নত।",
       image: step10,
+      frames: thrice(step10, step10b),
       audio: "wudu-step-10",
     },
   ],

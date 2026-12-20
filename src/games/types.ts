@@ -18,6 +18,8 @@ export type LessonStep = Visual & {
   kind?: StepKind;
   text: string;
   note?: string;
+  /** Pictures shown one after another to show the movement; the last one is the finished pose. */
+  frames?: string[];
   /** Bangla narration clip id. */
   audio: string;
   /** Narration wording when it differs from title + text. */
@@ -83,6 +85,8 @@ export type GameMeta = {
   title: string;
   tagline: string;
   emoji: string;
+  /** Shows the letter garden, where a flower opens for each step learnt. */
+  garden?: boolean;
   /** Tile colour token classes. */
   tile: string;
   /** One or more lessons; the child gets the next one each time a lesson is finished. */
