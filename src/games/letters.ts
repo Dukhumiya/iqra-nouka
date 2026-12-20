@@ -68,7 +68,7 @@ function lesson(index: number): GameContent {
       say: `${target.name} কোনটি? খুঁজে বের করো।`,
       options: options.map((l) => ({ label: l.name, glyph: l.glyph })),
       answerIndex,
-      explain: `এটিই ${target.name}। ${target.hint}`,
+      explain: `এটি ${target.name}। ${target.hint}`,
     };
   });
   return defineLesson("letters", {

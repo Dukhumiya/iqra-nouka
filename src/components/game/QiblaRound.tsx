@@ -3,6 +3,7 @@ import { Check, RotateCcw, RotateCw } from "lucide-react";
 import type { PlayRound } from "@/games/types";
 import { MAX_SORT_TRIES, QIBLA_STEP, facesTarget } from "@/lib/scoring";
 import { playNarration } from "@/lib/narration";
+import { correctFeedback, correctFeedbackAudio } from "@/lib/feedback";
 import { BigButton } from "@/components/kid/BigButton";
 import { ListenButton } from "@/components/kid/ListenButton";
 
@@ -70,7 +71,7 @@ export function QiblaRound({ round, isLast, onDone }: { round: Qibla; isLast: bo
   function check() {
     if (facesTarget(angle, round.target)) {
       setStatus("correct");
-      playNarration("play-right");
+      playNarration(correctFeedbackAudio("জায়নামাজ এখন কিবলার দিকে।", "play-right"));
       return;
     }
     tries.current += 1;
@@ -127,7 +128,7 @@ export function QiblaRound({ round, isLast, onDone }: { round: Qibla; isLast: bo
 
       <div aria-live="polite" className="min-h-8 text-center text-lg font-semibold">
         {status === "retry" && <p className="rounded-2xl bg-sun/60 px-4 py-3 text-sun-foreground">প্রায় হয়ে গেছে! জায়নামাজ আরেকটু ঘোরাও।</p>}
-        {status === "correct" && <p className="rounded-2xl bg-leaf px-4 py-3 text-leaf-foreground">মাশাআল্লাহ! জায়নামাজ এখন কিবলার দিকে। 🌟</p>}
+        {status === "correct" && <p className="rounded-2xl bg-leaf px-4 py-3 text-leaf-foreground">{correctFeedback("জায়নামাজ এখন কিবলার দিকে।").text}</p>}
         {status === "shown" && <p className="rounded-2xl bg-sky px-4 py-3 text-sky-foreground">চলো একসাথে দেখি, কিবলা এই দিকে। তুমি খুব ভালো চেষ্টা করেছ!</p>}
       </div>
 

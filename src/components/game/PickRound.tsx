@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { PlayRound } from "@/games/types";
 import { playNarration } from "@/lib/narration";
+import { correctFeedback, correctFeedbackAudio } from "@/lib/feedback";
 import { cn } from "@/lib/utils";
 import { BigButton } from "@/components/kid/BigButton";
 import { ListenButton } from "@/components/kid/ListenButton";
@@ -17,7 +18,7 @@ export function PickRound({ round, isLast, onDone }: { round: Pick; isLast: bool
     if (solved || wrong.includes(index)) return;
     if (index === round.answerIndex) {
       setSolved(true);
-      playNarration("play-right");
+      playNarration(correctFeedbackAudio(round.explain, "play-right"));
     } else {
       setWrong((w) => [...w, index]);
       playNarration("pick-retry");
@@ -62,7 +63,7 @@ export function PickRound({ round, isLast, onDone }: { round: Pick; isLast: bool
       </ul>
       <div aria-live="polite" className="min-h-8 text-center text-lg font-semibold">
         {!solved && wrong.length > 0 && <p className="rounded-2xl bg-sun/60 px-4 py-3 text-sun-foreground">কোনো সমস্যা নেই। আরেকবার ভেবে দেখো।</p>}
-        {solved && <p className="rounded-2xl bg-leaf px-4 py-3 text-leaf-foreground">মাশাআল্লাহ! একদম ঠিক হয়েছে। 🌟 {round.explain}</p>}
+        {solved && <p className="rounded-2xl bg-leaf px-4 py-3 text-leaf-foreground">{correctFeedback(round.explain).text}</p>}
       </div>
       {solved && <BigButton onClick={() => onDone(wrong.length === 0)}>{isLast ? "কুইজে যাই" : "পরের খেলা"}</BigButton>}
     </div>

@@ -3,6 +3,7 @@
 // Qur'an recitation is never generated: those clips are a qari's recordings in public/audio/qari.
 import fixed from "./narration.json";
 import { GAMES } from "../src/games/registry";
+import { CORRECT_PRAISE, correctFeedback } from "../src/lib/feedback";
 
 const WORDS: Record<string, string> = { "০": "শূন্য", "১": "এক", "২": "দুই", "৩": "তিন", "৪": "চার", "৫": "পাঁচ", "৬": "ছয়", "৭": "সাত", "৮": "আট", "৯": "নয়" };
 const clean = (text: string) =>
@@ -17,11 +18,25 @@ const choices = (options: string[]) =>
   options.length < 2 ? options.join("") : `${options.slice(0, -1).join(", ")}, নাকি ${options[options.length - 1] ?? ""}?`;
 
 const lines: Record<string, string> = { ...fixed };
+lines["play-right"] = CORRECT_PRAISE;
+lines["quiz-right"] = CORRECT_PRAISE;
 const add = (id: string, text: string) => {
   if (!(id in lines)) lines[id] = clean(text);
 };
 
 for (const game of GAMES) {
+  for (const lesson of game.lessons) {
+    for (const round of lesson.rounds) {
+      if (round.type === "pick" || round.type === "qibla") {
+        const feedback = correctFeedback(round.type === "pick" ? round.explain : "জায়নামাজ এখন কিবলার দিকে।");
+        add(feedback.audio, feedback.text);
+      }
+    }
+    for (const question of lesson.quiz) {
+      const feedback = correctFeedback(question.explain);
+      add(feedback.audio, feedback.text);
+    }
+  }
   if (game.id === "wudu") continue; // written by hand in narration.json
   for (const lesson of game.lessons) {
     add(lesson.intro.audio, lesson.intro.say ?? lesson.intro.text);

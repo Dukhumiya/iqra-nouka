@@ -2,6 +2,9 @@
 
 All ten games are built and playable. Open items wait on the owner or an alem:
 
+- [x] Unified Islamic correct-answer praise and letter explanations; tested all pick rounds and quizzes in the first letters/adab lessons, including a wrong letter and the exact Alif teaching explanation
+- [ ] Generate and activate 86 new explanation recordings after the ElevenLabs paid-account blocker is resolved. Expanded batch: 319 clips, 31,202 characters including gentle cues; exceeds the earlier 24,000-character safe budget, so obtain revised spending approval before generation. Missing explanation recordings safely use existing generic Islamic praise until ready.
+
 - [ ] Alem review of all religious wording, transliterations, meanings and citations in `src/games/` before publishing
 - [ ] Owner to confirm permission/licence for the bundled Al-Husary recitation clips (from everyayah.com), or supply their own qari recordings
 - [x] Connect the owner's ElevenLabs account and confirm the supplied clone is accessible

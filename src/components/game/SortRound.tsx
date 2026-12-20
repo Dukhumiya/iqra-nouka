@@ -21,6 +21,7 @@ import { ArrowDown, ArrowUp, Check, GripVertical } from "lucide-react";
 import type { LessonStep } from "@/games/types";
 import { MAX_SORT_TRIES, misplaced } from "@/lib/scoring";
 import { playNarration } from "@/lib/narration";
+import { CORRECT_PRAISE } from "@/lib/feedback";
 import { toBn } from "@/lib/bangla";
 import { cn } from "@/lib/utils";
 import { BigButton } from "@/components/kid/BigButton";
@@ -226,7 +227,7 @@ export function SortRound({
             প্রায় হয়ে গেছে! হলুদ ছবিগুলো আরেকবার সাজিয়ে দেখো। {hint}
           </p>
         )}
-        {status === "correct" && <p className="rounded-2xl bg-leaf px-4 py-3 text-leaf-foreground">মাশাআল্লাহ! একদম ঠিক হয়েছে। 🌟</p>}
+        {status === "correct" && <p className="rounded-2xl bg-leaf px-4 py-3 text-leaf-foreground">{CORRECT_PRAISE}</p>}
         {status === "shown" && (
           <p className="rounded-2xl bg-sky px-4 py-3 text-sky-foreground">চলো একসাথে দেখি, ঠিক ক্রম এটা। তুমি খুব ভালো চেষ্টা করেছ!</p>
         )}
