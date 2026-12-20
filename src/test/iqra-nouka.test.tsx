@@ -140,6 +140,8 @@ describe("parent gate", () => {
     }
   });
   it("stays closed after a wrong answer and asks again; opens after the right one", () => {
+    // Make the replacement sum deterministic: random may otherwise repeat the original.
+    vi.spyOn(Math, "random").mockReturnValue(0.2);
     const onOpen = vi.fn();
     render(<ParentGate onOpen={onOpen} firstQuestion={{ text: "৭ + ৫ = ?", answer: 12 }} />);
     expect(screen.getByText("৭ + ৫ = ?")).toBeInTheDocument();

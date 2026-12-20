@@ -19,6 +19,8 @@ import { buttonClass } from "../components/kid/Button";
 import { startBreakClock } from "../lib/break";
 import { useSettings } from "../lib/settings";
 import { SITE } from "../lib/site";
+import { startOffline } from "../lib/offline";
+import { UpdateNotice } from "../components/kid/UpdateNotice";
 
 function NotFoundComponent() {
   return (
@@ -129,10 +131,11 @@ function RootComponent() {
   useSettings();
   // Minutes of play are counted for the gentle break reminder, only while the app is on screen.
   useEffect(() => startBreakClock(), []);
+  useEffect(() => startOffline(), []);
 
   return (
     <QueryClientProvider client={queryClient}>
-      {!inGame && <AppHeader />}
+      {!inGame && <><AppHeader /><UpdateNotice /></>}
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
       {!inGame && <TabBar />}

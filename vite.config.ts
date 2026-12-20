@@ -8,11 +8,74 @@
 // hosting already compresses at the edge.
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import { VitePWA } from "vite-plugin-pwa";
+import { audioRangeResponse } from "./src/lib/offline-range";
 
 export default defineConfig({
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+  },
+  vite: {
+    plugins: [VitePWA({
+      strategies: "generateSW",
+      outDir: "dist/client",
+      filename: "sw.js",
+      injectRegister: null,
+      registerType: "autoUpdate",
+      manifest: false,
+      devOptions: { enabled: false },
+      integration: {
+        // The plugin sets this to true for autoUpdate even if workbox says false.
+        // Its documented pre-generation hook restores the owner's no-mid-game rule.
+        beforeBuildServiceWorker(options) { options.workbox.skipWaiting = false; },
+      },
+      workbox: {
+        // autoUpdate normally enables skipWaiting: explicitly keep family-controlled updates.
+        skipWaiting: false,
+        clientsClaim: true,
+        cleanupOutdatedCaches: true,
+        navigateFallback: null,
+        globPatterns: ["**/*.{js,css,woff2,webp}", "icons/*.png", "favicon.{ico,png}", "manifest.webmanifest", "offline.html"],
+        globIgnores: ["audio/**", "og-image.png"],
+        maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
+        runtimeCaching: [
+          {
+            urlPattern: ({ request, url, sameOrigin }) => sameOrigin && request.mode === "navigate" &&
+              !/^\/(?:~oauth|_serverFn|api|__l5e)(?:\/|$)/.test(url.pathname),
+            handler: "NetworkFirst",
+            options: {
+              networkTimeoutSeconds: 4,
+              precacheFallback: { fallbackURL: "/offline.html" },
+              plugins: [{
+                cacheKeyWillBeUsed: async ({ request }) => new URL(request.url).origin + new URL(request.url).pathname,
+                cacheWillUpdate: async ({ response }) => response.status === 200 &&
+                  response.headers.get("content-type")?.includes("text/html") ? response : null,
+              }],
+            },
+          },
+          {
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && /^\/audio\/.+\.mp3$/.test(url.pathname),
+            handler: "CacheFirst",
+            options: {
+              cacheName: "iqra-audio-v1",
+              cacheableResponse: { statuses: [200] },
+              rangeRequests: true,
+              plugins: [{
+                requestWillFetch: async ({ request }) => new Request(request.url, { credentials: "same-origin" }),
+                handlerDidError: async () => new Response("", { status: 504 }),
+                handlerWillRespond: audioRangeResponse,
+              }],
+            },
+          },
+          {
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && /^\/assets\/.+[-.][a-zA-Z0-9_-]{8,}\.(?:js|css|webp|png|svg)$/.test(url.pathname),
+            handler: "CacheFirst",
+            options: { cacheName: "iqra-assets-v1", cacheableResponse: { statuses: [200] } },
+          },
+        ],
+      },
+    })],
   },
 });

@@ -14,6 +14,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as CollectionRouteImport } from './routes/collection'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ListenRouteImport } from './routes/listen'
+import { Route as OfflineRoutesDotjsonRouteImport } from './routes/offline-routes[.]json'
 import { Route as ParentRouteImport } from './routes/parent'
 import { Route as ParentsNoteRouteImport } from './routes/parents-note'
 import { Route as PrivacyRouteImport } from './routes/privacy'
@@ -44,6 +45,11 @@ const ContactRoute = ContactRouteImport.update({
 const ListenRoute = ListenRouteImport.update({
   id: '/listen',
   path: '/listen',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OfflineRoutesDotjsonRoute = OfflineRoutesDotjsonRouteImport.update({
+  id: '/offline-routes.json',
+  path: '/offline-routes.json',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ParentRoute = ParentRouteImport.update({
@@ -83,6 +89,7 @@ export interface FileRoutesByFullPath {
   '/collection': typeof CollectionRoute
   '/contact': typeof ContactRoute
   '/listen': typeof ListenRoute
+  '/offline-routes.json': typeof OfflineRoutesDotjsonRoute
   '/parent': typeof ParentRoute
   '/parents-note': typeof ParentsNoteRoute
   '/privacy': typeof PrivacyRoute
@@ -96,6 +103,7 @@ export interface FileRoutesByTo {
   '/collection': typeof CollectionRoute
   '/contact': typeof ContactRoute
   '/listen': typeof ListenRoute
+  '/offline-routes.json': typeof OfflineRoutesDotjsonRoute
   '/parent': typeof ParentRoute
   '/parents-note': typeof ParentsNoteRoute
   '/privacy': typeof PrivacyRoute
@@ -110,6 +118,7 @@ export interface FileRoutesById {
   '/collection': typeof CollectionRoute
   '/contact': typeof ContactRoute
   '/listen': typeof ListenRoute
+  '/offline-routes.json': typeof OfflineRoutesDotjsonRoute
   '/parent': typeof ParentRoute
   '/parents-note': typeof ParentsNoteRoute
   '/privacy': typeof PrivacyRoute
@@ -125,6 +134,7 @@ export interface FileRouteTypes {
     | '/collection'
     | '/contact'
     | '/listen'
+    | '/offline-routes.json'
     | '/parent'
     | '/parents-note'
     | '/privacy'
@@ -138,6 +148,7 @@ export interface FileRouteTypes {
     | '/collection'
     | '/contact'
     | '/listen'
+    | '/offline-routes.json'
     | '/parent'
     | '/parents-note'
     | '/privacy'
@@ -151,6 +162,7 @@ export interface FileRouteTypes {
     | '/collection'
     | '/contact'
     | '/listen'
+    | '/offline-routes.json'
     | '/parent'
     | '/parents-note'
     | '/privacy'
@@ -165,6 +177,7 @@ export interface RootRouteChildren {
   CollectionRoute: typeof CollectionRoute
   ContactRoute: typeof ContactRoute
   ListenRoute: typeof ListenRoute
+  OfflineRoutesDotjsonRoute: typeof OfflineRoutesDotjsonRoute
   ParentRoute: typeof ParentRoute
   ParentsNoteRoute: typeof ParentsNoteRoute
   PrivacyRoute: typeof PrivacyRoute
@@ -208,6 +221,13 @@ declare module '@tanstack/react-router' {
       path: '/listen'
       fullPath: '/listen'
       preLoaderRoute: typeof ListenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/offline-routes.json': {
+      id: '/offline-routes.json'
+      path: '/offline-routes.json'
+      fullPath: '/offline-routes.json'
+      preLoaderRoute: typeof OfflineRoutesDotjsonRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/parent': {
@@ -261,6 +281,7 @@ const rootRouteChildren: RootRouteChildren = {
   CollectionRoute: CollectionRoute,
   ContactRoute: ContactRoute,
   ListenRoute: ListenRoute,
+  OfflineRoutesDotjsonRoute: OfflineRoutesDotjsonRoute,
   ParentRoute: ParentRoute,
   ParentsNoteRoute: ParentsNoteRoute,
   PrivacyRoute: PrivacyRoute,

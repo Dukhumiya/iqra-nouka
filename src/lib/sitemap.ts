@@ -23,3 +23,8 @@ ${sitemapPaths(games)
 </urlset>
 `;
 }
+
+/** Offline HTML includes the parent gate, but search engines must not list it. */
+export function offlinePaths(games: GameMeta[]): string[] {
+  return [...sitemapPaths(games), "/parent"];
+}

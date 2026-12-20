@@ -1,5 +1,10 @@
 # Roadmap
 
+- [x] Part A: vite-plugin-pwa generateSW emits dist/client/sw.js (7,186 bytes), with 78 precached files (2,139,990 bytes / 2.041 MiB; audio excluded). Saves all 46 exact-route HTML pages, on-demand audio with first/cached range responses, own offline page, waiting updates and session repair switch. 146 tests pass, build OK; generated-worker checks pass. Browser-tested local production output: dev has no worker, all pages saved, previously unopened wudu starts offline, fallback page at desktop/360px, updates wait during games and only deliberate tap reloads its tab, repair clears app caches without immediate reinstall. Published-site phone test remains open below.
+- [ ] Alem review: offline page ayah (সূরা আল-বাকারা ২:১৫৩, إِنَّ اللَّهَ مَعَ الصَّابِرِينَ, উচ্চারণ ও অর্থ), verified:false.
+- [ ] Owner test: offline checklist in airplane mode (first open, second open, update); requires publishing and a phone.
+- [ ] Part B: offline voice packs and parent controls; waits for Part A live and owner phone test, then its own plan approval.
+
 All ten games and the seven Arabic-preparation games are built and playable. Current work and review items:
 
 - [x] Added home-screen installation metadata, local app icons and parent instructions. Browser-checked manifest/icon loading, mobile layout, simulated install events and absence of service workers; all 30 tests pass. Actual phone installation awaits publishing and an Android/iOS device check.

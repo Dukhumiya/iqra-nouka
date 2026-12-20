@@ -30,8 +30,10 @@ export function InstallApp() {
   const [prompt, setPrompt] = useState<InstallPrompt | null>(null);
   const [installed, setInstalled] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [hasSW, setHasSW] = useState(false);
 
   useEffect(() => {
+    setHasSW("serviceWorker" in navigator);
     const standalone = window.matchMedia("(display-mode: standalone)");
     const sync = () =>
       setInstalled(
@@ -82,8 +84,9 @@ export function InstallApp() {
     >
       <h2 className="text-xl font-bold">অভিভাবকের জন্য: মোবাইলে রাখুন</h2>
       <p className="type-body text-soft-ink">
-        হোম স্ক্রিনে "{SITE.nameBn}" আইকন থেকে খুলতে পারবেন। ইন্টারনেট লাগবে।
+        হোম স্ক্রিনে "{SITE.nameBn}" আইকন থেকে খুলতে পারবেন। {hasSW ? "একবার ইন্টারনেটে খুললে পরে ইন্টারনেট ছাড়াও চলবে।" : "ইন্টারনেট লাগবে।"}
       </p>
+      {hasSW && <p className="type-small text-soft-ink">আইফোনে: হোম স্ক্রিনের আইকন থেকে প্রথমবার ইন্টারনেট চালু রেখে খুলুন।</p>}
       {prompt ? (
         <Button onClick={install} disabled={busy}>
           {busy ? "ইনস্টল খুলছে…" : "ফোনে অ্যাপটি রাখুন"}

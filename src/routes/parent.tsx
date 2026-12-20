@@ -22,6 +22,7 @@ import { OG_IMAGE, seo } from "@/lib/seo";
 import { useSettings } from "@/lib/settings";
 import { pageTitle } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { useOfflineReady } from "@/lib/offline";
 
 const TITLE = pageTitle("অভিভাবক");
 const DESCRIPTION =
@@ -91,6 +92,7 @@ function ParentPage() {
   const [open, setOpen] = useState(false);
   const { progress, ready, clearAll } = useProgress();
   const { settings, update } = useSettings();
+  const offlineReady = useOfflineReady();
   const { stickers, totalStars, maxStars } = collectionOf(GAMES, progress);
   const played = stickers.filter((sticker) => sticker.plays > 0).length;
   // Deleting asks once more before anything is removed.
@@ -219,6 +221,9 @@ function ParentPage() {
       </Card>
 
       <InstallApp />
+      <p className="type-small text-soft-ink" role="status">
+        {offlineReady ? "এই ফোনে অ্যাপটি ইন্টারনেট ছাড়া খোলার জন্য তৈরি।" : "ইন্টারনেট ছাড়া চালাতে একবার ইন্টারনেট চালু রেখে অ্যাপটি খুলুন।"}
+      </p>
 
       <Card
         tone="river-light"
