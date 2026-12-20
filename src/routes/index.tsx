@@ -3,6 +3,7 @@ import { GoodbyeCard } from "@/components/game/Goodbye";
 import { bigButtonClass } from "@/components/kid/BigButton";
 import { ListenButton } from "@/components/kid/ListenButton";
 import { Noor } from "@/components/kid/Noor";
+import { InstallApp } from "@/components/kid/InstallApp";
 import { Stars } from "@/components/kid/Stars";
 import { GAMES, lessonFor, todaysGame } from "@/games/registry";
 import { useProgress } from "@/hooks/use-progress";
@@ -115,6 +116,7 @@ function Index() {
         </ul>
       </section>
 
+      <InstallApp />
       <footer className="text-center text-sm text-muted-foreground">বিজ্ঞাপন নেই · বাদ্যযন্ত্র নেই · স্কোর শুধু এই ডিভাইসে থাকে</footer>
     </main>
   );

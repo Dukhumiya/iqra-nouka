@@ -2,6 +2,8 @@
 
 All ten games are built and playable. Open items wait on the owner or an alem:
 
+- [x] Added home-screen installation metadata, local app icons and parent instructions. Browser-checked manifest/icon loading, mobile layout, simulated install events and absence of service workers; all 30 tests pass. Actual phone installation awaits publishing and an Android/iOS device check.
+
 - [x] Updated all 17 human-character illustrations with white Islamic caps; the head-wiping demonstration keeps the cap removed beside the child. Inspected all source illustrations across ten games and all edited pictures; browser-checked all 20 illustrated wudu/namaz lesson displays. No female human figures are currently present.
 
 - [x] Unified Islamic correct-answer praise and letter explanations; tested all pick rounds and quizzes in the first letters/adab lessons, including a wrong letter and the exact Alif teaching explanation
@@ -21,4 +23,4 @@ All ten games are built and playable. Open items wait on the owner or an alem:
 - [x] Owner listened to the alternative voice samples and explicitly chose this voice for the app; preserve the approved gentle teaching delivery
 - [x] Owner approved the full batch from their ElevenLabs account (estimated 9,250 provider credits; safe budget 24,000 before retries)
 - [ ] Generate, decode-check and replace all 233 Bangla narration clips with the approved voice; blocked because the currently linked ElevenLabs account returned `paid_plan_required` for this library voice. Owner must upgrade that account or link an eligible paid account. No clips were generated or replaced; qari recordings remain unchanged. Resume with `scripts/generate-narration.py` after account eligibility is resolved.
-- [ ] Next phases from the owner's plan: parent area with their own Supabase, then PWA and Cloudflare publishing
+- [ ] Next phases from the owner's plan: parent area with their own Supabase and Cloudflare publishing

@@ -1,0 +1,18 @@
+{
+  "id": "/",
+  "name": "নূরের পাঠশালা",
+  "short_name": "নূরের পাঠশালা",
+  "description": "ছোটদের জন্য বাংলায় ইসলামিক শেখার খেলা।",
+  "lang": "bn",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#197D70",
+  "background_color": "#FFF9EB",
+  "icons": [
+    { "src": "/icons/app-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/app-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
