@@ -7,7 +7,7 @@ All ten games are built and playable. Current work and review items:
 - [x] Updated all 17 human-character illustrations with white Islamic caps; the head-wiping demonstration keeps the cap removed beside the child. Inspected all source illustrations across ten games and all edited pictures; browser-checked all 20 illustrated wudu/namaz lesson displays. No female human figures are currently present.
 
 - [x] Unified Islamic correct-answer praise and letter explanations; tested all pick rounds and quizzes in the first letters/adab lessons, including a wrong letter and the exact Alif teaching explanation
-- [ ] Replace all 319 Bangla narration and explanation clips with the approved standard South Asian Bengali male voice via Google speech (no clone or ElevenLabs). Stage and decode-check every clip, then activate explanation audio and browser-check playback. Estimated 3–4.8 Lovable credits; stop before exceeding 4.8.
+- [x] Replaced all 319 Bangla narration and explanation clips with the standard South Asian Bengali male voice (no clone or ElevenLabs). All decoded and hash-checked; 86 teaching explanations activated; 33 tests pass. Browser playback verified on home and all ten games, letters answers/quiz and unchanged qari recitation. Full batch cost: 2.732 Lovable credits (samples/transcription extra). Exact Bangladeshi accent and every spoken word still need owner listening review.
 
 - [x] Movement: letters write themselves (28), letter garden blooms, Noor's light follows the voice, namaz and wudu steps move, calm motion on every game cover. Browser-checked letters, namaz, wudu and home.
 - [ ] Qari/teacher to confirm the pen-stroke order of the 28 letters (`scripts/letter-strokes.py`), and an alem the in-between namaz/wudu pictures

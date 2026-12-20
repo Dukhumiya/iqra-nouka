@@ -27,7 +27,7 @@ describe("answer-specific teaching audio", () => {
     expect(correctFeedbackAudio("এটি আলিফ।", "play-right", [alif, jim])).toBe(alif);
     expect(correctFeedbackAudio("এটি জীম।", "quiz-right", [alif, jim])).toBe(jim);
   });
-  it("does not praise a wrong letter; a correct letter uses safe existing audio", () => {
+  it("does not praise a wrong letter; a correct letter plays its teaching explanation", () => {
     const round = findGame("letters")?.lessons[0]?.rounds.find((r) => r.type === "pick");
     if (!round || round.type !== "pick") throw new Error("Missing letters round");
     render(<PickRound round={round} isLast={false} onDone={vi.fn()} />);
@@ -38,7 +38,7 @@ describe("answer-specific teaching audio", () => {
     fireEvent.click(wrong);
     expect(playNarration).toHaveBeenLastCalledWith("pick-retry");
     fireEvent.click(right);
-    expect(playNarration).toHaveBeenLastCalledWith("play-right");
+    expect(playNarration).toHaveBeenLastCalledWith(correctFeedback(round.explain).audio);
   });
   it("keeps quiz corrections gentle instead of playing correct-answer praise", () => {
     const questions = findGame("letters")?.lessons[0]?.quiz;
