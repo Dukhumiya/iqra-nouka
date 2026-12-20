@@ -1,5 +1,5 @@
 import type { GameMeta } from "./types";
-import { GAMES } from "./registry";
+import { GAMES, HABITS_ADAB } from "./registry";
 
 export const CATEGORY_THEMES = ["daily", "arabic", "iman", "stories", "adab", "learning"] as const;
 export type CategoryTheme = (typeof CATEGORY_THEMES)[number];
@@ -11,7 +11,7 @@ const DEFINITIONS: Category[] = [
   { title: "আরবি ও কুরআন পাঠের প্রস্তুতি", description: "হরফ থেকে পড়ার পথে", theme: "arabic" },
   { title: "ঈমানের মৌলিক বিষয়", description: "বিশ্বাসের ভিত গড়ি", theme: "iman" },
   { title: "কুরআনের গল্প", description: "গল্পে গল্পে ভালো কাজ শিখি", theme: "stories" },
-  { title: "আদব ও আখলাক", description: "সুন্দর ব্যবহার শিখি", theme: "adab" },
+  { title: HABITS_ADAB, description: "প্রতিদিনের সুন্নত, সুন্দর ব্যবহার", theme: "adab" },
   { title: "বাংলা, গণিত ও সাধারণ জ্ঞান", description: "নতুন কিছু জানতে শিখি", theme: "learning" },
 ];
 

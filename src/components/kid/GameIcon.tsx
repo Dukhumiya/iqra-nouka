@@ -32,7 +32,127 @@ function Glyph({
 
 const STAR = "M0-7l2 4.3 4.7.6-3.4 3.3.8 4.7L0 3.6l-4.1 2.3.8-4.7-3.4-3.3 4.7-.6Z";
 
+const SPARKLE = "M0-7l1.8 5.2L7 0 1.8 1.8 0 7l-1.8-5.2L-7 0l5.2-1.8Z";
+
 const ICONS: Record<string, { tone: string; art: ReactNode }> = {
+  miswak: {
+    tone: "bg-sky-light",
+    art: (
+      <>
+        <g transform="rotate(-35 32 34)">
+          <rect x="6" y="29" width="42" height="10" rx="5" className="fill-dawn-deep" />
+          <rect x="42" y="27" width="17" height="14" rx="4" className="fill-card" />
+          <path
+            d="M47 30v8M51 30v8M55 30v8"
+            className="stroke-dawn"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+          />
+        </g>
+        <path d={SPARKLE} transform="translate(15 14)" className="fill-dawn" />
+        <path d={SPARKLE} transform="translate(50 50) scale(.75)" className="fill-dawn" />
+      </>
+    ),
+  },
+  bedtime: {
+    tone: "bg-river-light",
+    art: (
+      <>
+        <path d="M37 5a15 15 0 1 0 15 21A12.5 12.5 0 0 1 37 5Z" className="fill-dawn" />
+        <rect x="6" y="38" width="52" height="19" rx="9.5" className="fill-river" />
+        <rect x="13" y="43" width="26" height="4" rx="2" className="fill-card" opacity=".75" />
+        <path d={SPARKLE} transform="translate(13 15) scale(.6)" className="fill-card" />
+      </>
+    ),
+  },
+  truth: {
+    tone: "bg-paddy-light",
+    art: (
+      <>
+        <rect x="3" y="50" width="58" height="9" rx="4.5" className="fill-sky" />
+        <path d="M4 37h56v8h-5a23 13 0 0 0-46 0H4Z" className="fill-dawn-deep" />
+        <rect x="6" y="37" width="6" height="18" rx="2" className="fill-dawn-deep" />
+        <rect x="52" y="37" width="6" height="18" rx="2" className="fill-dawn-deep" />
+        <circle cx="32" cy="17" r="12" className="fill-paddy" />
+        <path
+          d="M26 17.5l4.3 4.3L38.5 13"
+          fill="none"
+          className="stroke-card"
+          strokeWidth="3.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </>
+    ),
+  },
+  "animal-kindness": {
+    tone: "bg-dawn-light",
+    art: (
+      <>
+        <path
+          d="M24 5c5 6.2 7.5 9.8 7.5 13.5a7.5 7.5 0 0 1-15 0C16.5 14.8 19 11.2 24 5Z"
+          className="fill-sky"
+        />
+        <path d="M6 38h36a18 18 0 0 1-36 0Z" className="fill-river" />
+        <rect x="3" y="33" width="42" height="7" rx="3.5" className="fill-river-deep" />
+        <g className="fill-dawn-deep">
+          <ellipse cx="52" cy="50" rx="6.5" ry="5.5" />
+          <circle cx="45" cy="41" r="2.8" />
+          <circle cx="52" cy="37.5" r="2.8" />
+          <circle cx="59" cy="41" r="2.8" />
+        </g>
+      </>
+    ),
+  },
+  "save-water": {
+    tone: "bg-paddy-light",
+    art: (
+      <>
+        <path d="M5 24h34a9 9 0 0 1 9 9v7H37v-5H5Z" className="fill-river" />
+        <rect x="18" y="14" width="7" height="12" className="fill-river-deep" />
+        <rect x="9" y="9" width="25" height="7" rx="3.5" className="fill-dawn" />
+        <rect x="35" y="39" width="15" height="4" rx="2" className="fill-river-deep" />
+        <path
+          d="M42.5 46c4 5 6 7.8 6 10.5a6 6 0 0 1-12 0c0-2.7 2-5.5 6-10.5Z"
+          className="fill-sky"
+        />
+      </>
+    ),
+  },
+  jumuah: {
+    tone: "bg-lotus-light",
+    art: (
+      <>
+        <circle cx="24" cy="8" r="3" className="fill-dawn" />
+        <path d="M6 42a18 18 0 0 1 36 0Z" transform="translate(0 -1)" className="fill-paddy" />
+        <rect x="4" y="40" width="40" height="17" rx="4" className="fill-paddy-deep" />
+        <rect x="32" y="27" width="28" height="31" rx="5" className="fill-card" />
+        <path d="M32 37v-5a5 5 0 0 1 5-5h18a5 5 0 0 1 5 5v5Z" className="fill-lotus" />
+        <g transform="translate(46 48) scale(1.05)">
+          <path d={STAR} className="fill-dawn" />
+        </g>
+      </>
+    ),
+  },
+  "adhan-answer": {
+    tone: "bg-sand-deep",
+    art: (
+      <>
+        <circle cx="19" cy="6" r="2.5" className="fill-dawn" />
+        <path d="M12 22v-5a7 7 0 0 1 14 0v5Z" className="fill-dawn" />
+        <rect x="8" y="21" width="22" height="6" rx="3" className="fill-river-deep" />
+        <rect x="12" y="26" width="14" height="33" rx="2" className="fill-river" />
+        <path d="M15.5 59v-8a3.5 3.5 0 0 1 7 0v8Z" className="fill-card" />
+        <path
+          d="M36 20a8 8 0 0 1 0 13M42 14a17 17 0 0 1 0 25M48 8a26 26 0 0 1 0 37"
+          fill="none"
+          className="stroke-lotus"
+          strokeWidth="3.6"
+          strokeLinecap="round"
+        />
+      </>
+    ),
+  },
   kalima: {
     tone: "bg-dawn-light",
     art: (
@@ -395,6 +515,11 @@ const FALLBACK = {
 };
 
 /** The background colour class that goes behind a game's icon. */
+/** True when the game has a picture of its own rather than the shared fallback. */
+export function hasGameIcon(id: string): boolean {
+  return id in ICONS;
+}
+
 export function gameTone(id: string): string {
   return (ICONS[id] ?? FALLBACK).tone;
 }

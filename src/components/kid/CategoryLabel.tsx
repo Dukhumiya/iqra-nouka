@@ -7,7 +7,7 @@ const CATEGORY_ICON: Record<CategoryTheme, string> = {
   arabic: "surah",
   iman: "asma",
   stories: "prophets",
-  adab: "body-gift",
+  adab: "truth",
   learning: "arabic-numbers",
 };
 export function CategoryIcon({ theme, className }: { theme: CategoryTheme; className?: string }) {

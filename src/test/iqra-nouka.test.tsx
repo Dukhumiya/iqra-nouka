@@ -199,13 +199,19 @@ describe("আমার তারা", () => {
       "দৈনন্দিন আমল",
       "আরবি ও কুরআন পাঠের প্রস্তুতি",
       "ঈমানের মৌলিক বিষয়",
+      "ভালো অভ্যাস ও আদব",
     ]);
-    expect(islands.map((island) => island.games.length)).toEqual([10, 7, 6]);
+    expect(islands.map((island) => island.games.length)).toEqual([10, 7, 6, 7]);
     const extra = islandsOf([...GAMES, { ...GAMES[0]!, id: "new", group: "নতুন দ্বীপ" }]);
     expect(extra.at(-1)).toMatchObject({ title: "নতুন দ্বীপ" });
   });
   it("lists the listening and story games under গল্প শুনি", () => {
-    expect(storyGames(GAMES).map((game) => game.id)).toEqual(["food", "prophets"]);
+    expect(storyGames(GAMES).map((game) => game.id)).toEqual([
+      "food",
+      "prophets",
+      "bedtime",
+      "adhan-answer",
+    ]);
   });
 });
 

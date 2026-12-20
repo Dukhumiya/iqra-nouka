@@ -10,8 +10,8 @@ import { MoonIcon, SpeakerIcon, StopIcon } from "@/components/kid/Icons";
 type Listen = Extract<PlayRound, { type: "listen" }>;
 
 /**
- * Screen-off audio story: one tap starts it, the screen goes dark so the child looks at the food,
- * not the phone, and the story ends by itself. Nothing else plays afterwards.
+ * Screen-off audio story: one tap starts it, the screen goes dark so the child looks away from the phone
+ * (at the food, or with eyes closed), and the story ends by itself. Nothing else plays afterwards.
  */
 export function ListenRound({
   round,
@@ -91,7 +91,7 @@ export function ListenRound({
           <p className="type-body">
             গল্প চলছে · {toBn(part + 1)} / {toBn(round.parts.length)}
           </p>
-          <p className="type-title">পর্দায় নয়, খাবারের দিকে তাকাও</p>
+          <p className="type-title">{round.darkLine ?? "পর্দায় নয়, খাবারের দিকে তাকাও"}</p>
           <button
             type="button"
             onClick={stop}

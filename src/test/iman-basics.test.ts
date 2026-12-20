@@ -16,7 +16,7 @@ const lessons = iman.flatMap((game) => game.lessons.map((lesson) => ({ game: gam
 describe("ঈমানের মৌলিক বিষয়", () => {
   it("is six games after the Arabic-preparation games, all waiting for an alem's review", () => {
     expect(iman.map((game) => game.id)).toEqual(IDS);
-    expect(GAMES.slice(17)).toEqual(iman);
+    expect(GAMES.slice(17, 23)).toEqual(iman);
     for (const game of iman) expect(game.verified, game.id).toBe(false);
     expect(iman.map((game) => game.lessons.length)).toEqual([1, 2, 1, 1, 1, 1]);
   });

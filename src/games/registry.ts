@@ -22,12 +22,22 @@ import { imanHouseLessons } from "./iman-house";
 import { pillarsLessons } from "./pillars";
 import { shukrLessons } from "./shukr";
 import { bodyGiftLessons } from "./body-gift";
+import { miswakLessons } from "./miswak";
+import { bedtimeLessons } from "./bedtime";
+import { truthLessons } from "./truth";
+import { animalKindnessLessons } from "./animal-kindness";
+import { saveWaterLessons } from "./save-water";
+import { jumuahLessons } from "./jumuah";
+import { adhanAnswerLessons } from "./adhan-answer";
 
 export const ARABIC_PREP = "আরবি ও কুরআন পাঠের প্রস্তুতি";
 const prep = { group: ARABIC_PREP, verified: false } as const;
 
 export const IMAN_BASICS = "ঈমানের মৌলিক বিষয়";
 const iman = { group: IMAN_BASICS, verified: false } as const;
+
+export const HABITS_ADAB = "ভালো অভ্যাস ও আদব";
+const habits = { group: HABITS_ADAB, verified: false } as const;
 
 export const GAMES: GameMeta[] = [
   { id: "wudu", title: "ওযু শিখি", tagline: "ধাপে ধাপে ওযু", emoji: "💧", tile: "bg-sky text-sky-foreground", lessons: [wuduContent] },
@@ -53,6 +63,13 @@ export const GAMES: GameMeta[] = [
   { id: "pillars", title: "ইসলামের পাঁচ দরজা", tagline: "ইসলামের পাঁচ স্তম্ভ", emoji: "🚪", tile: "bg-coral text-coral-foreground", ...iman, lessons: pillarsLessons },
   { id: "shukr", title: "শুকরিয়ার বোতল", tagline: "আলহামদুলিল্লাহ বলি", emoji: "🫙", tile: "bg-sun text-sun-foreground", ...iman, lessons: shukrLessons },
   { id: "body-gift", title: "আমার শরীর আল্লাহর দান", tagline: "শরীর দিয়ে ভালো কাজ", emoji: "👐", tile: "bg-sky text-sky-foreground", ...iman, lessons: bodyGiftLessons },
+  { id: "miswak", title: "মিসওয়াক ও দাঁতের যত্ন", tagline: "ঝকঝকে দাঁত, সুন্নতের হাসি", emoji: "🪥", tile: "bg-sky text-sky-foreground", ...habits, lessons: miswakLessons },
+  { id: "bedtime", title: "ঘুমের আগের রুটিন", tagline: "সুন্নত মেনে ঘুমাই", emoji: "🌙", tile: "bg-leaf text-leaf-foreground", ...habits, lessons: bedtimeLessons },
+  { id: "truth", title: "সত্য বলার সাঁকো", tagline: "সত্য বলি, সাহসী হই", emoji: "🌉", tile: "bg-coral text-coral-foreground", ...habits, lessons: truthLessons },
+  { id: "animal-kindness", title: "পশুপাখির প্রতি দয়া", tagline: "সব প্রাণীর প্রতি দয়া", emoji: "🐾", tile: "bg-sun text-sun-foreground", ...habits, lessons: animalKindnessLessons },
+  { id: "save-water", title: "পানি বাঁচাই", tagline: "পানি আল্লাহর নিয়ামত", emoji: "🚰", tile: "bg-sky text-sky-foreground", ...habits, lessons: saveWaterLessons },
+  { id: "jumuah", title: "জুমার দিন", tagline: "সপ্তাহের সেরা দিন", emoji: "🕌", tile: "bg-leaf text-leaf-foreground", ...habits, lessons: jumuahLessons },
+  { id: "adhan-answer", title: "আজানের জবাব", tagline: "আজান শুনি, জবাব দিই", emoji: "📢", tile: "bg-coral text-coral-foreground", ...habits, lessons: adhanAnswerLessons },
 ];
 
 export function findGame(id: string): GameMeta | undefined {

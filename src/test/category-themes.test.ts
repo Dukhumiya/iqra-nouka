@@ -10,7 +10,7 @@ describe("category presentation themes", () => {
       "আরবি ও কুরআন পাঠের প্রস্তুতি",
       "ঈমানের মৌলিক বিষয়",
       "কুরআনের গল্প",
-      "আদব ও আখলাক",
+      "ভালো অভ্যাস ও আদব",
       "বাংলা, গণিত ও সাধারণ জ্ঞান",
     ];
     expect(
@@ -26,11 +26,13 @@ describe("category presentation themes", () => {
       "daily",
       "arabic",
       "iman",
-      "stories",
+      "adab",
+      // five unseen groups follow at positions 4 to 8: they rotate by position and wrap after six
       "adab",
       "learning",
       "daily",
       "arabic",
+      "iman",
     ]);
   });
 });

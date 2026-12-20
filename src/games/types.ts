@@ -49,7 +49,15 @@ export type PlayRound =
   /** Tap the one right card. */
   | { type: "pick"; id: string; prompt: string; audio: string; say?: string; options: PickOption[]; answerIndex: number; explain: string }
   /** Screen-off audio story: the screen dims and only the voice plays. */
-  | { type: "listen"; id: string; title: string; text: string; parts: { audio: string; say: string }[] }
+  | {
+      type: "listen";
+      id: string;
+      title: string;
+      text: string;
+      /** The one dim line on the dark screen; defaults to the mealtime line. */
+      darkLine?: string;
+      parts: { audio: string; say: string }[];
+    }
   /** Turn the prayer mat toward the landmark (degrees clockwise from the top of the scene). */
   | { type: "qibla"; id: string; title: string; hint: string; audio: string; say?: string; target: number; landmark: "kaaba" | "sunset" };
 
