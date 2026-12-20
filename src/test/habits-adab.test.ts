@@ -28,7 +28,7 @@ const lessons = habits.flatMap((game) => game.lessons.map((lesson) => ({ game: g
 describe("ভালো অভ্যাস ও আদব", () => {
   it("is seven games after the iman games, all waiting for an alem's review", () => {
     expect(habits.map((game) => game.id)).toEqual(IDS);
-    expect(GAMES.slice(23)).toEqual(habits);
+    expect(GAMES.slice(23, 30)).toEqual(habits);
     for (const game of habits) expect(game.verified, game.id).toBe(false);
     expect(habits.map((game) => game.lessons.length)).toEqual([1, 1, 1, 1, 1, 1, 1]);
   });

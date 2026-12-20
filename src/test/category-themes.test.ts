@@ -27,12 +27,13 @@ describe("category presentation themes", () => {
       "arabic",
       "iman",
       "adab",
-      // five unseen groups follow at positions 4 to 8: they rotate by position and wrap after six
-      "adab",
+      "learning",
+      // five unseen groups follow at positions 5 to 9: they rotate by position and wrap after six
       "learning",
       "daily",
       "arabic",
       "iman",
+      "stories",
     ]);
   });
 });

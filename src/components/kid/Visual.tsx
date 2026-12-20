@@ -1,4 +1,5 @@
 import type { Visual as VisualData } from "@/games/types";
+import { banglaFit, hasArabic } from "@/lib/bangla";
 import { cn } from "@/lib/utils";
 import { WriteGlyph, hasStrokes } from "./WriteGlyph";
 
@@ -39,6 +40,35 @@ export function Visual({
         ? "size-24 rounded-button"
         : "size-16 rounded-2xl",
   );
+  if (visual.glyph && !hasArabic(visual.glyph)) {
+    // Bangla letters, digits and sums: left to right in the Bangla font, never the Arabic pen strokes.
+    const fit = banglaFit(visual.glyph);
+    const digits = /^[০-৯]+$/.test(visual.glyph);
+    const text = {
+      letter: { lg: "text-[6.5rem]", md: "text-6xl", sm: "text-4xl" },
+      // Two or three digits are narrow; a short word such as "কাঁঠাল" needs smaller writing to stay inside.
+      marked: digits
+        ? { lg: "text-[5.5rem]", md: "text-5xl", sm: "text-3xl" }
+        : { lg: "text-5xl", md: "text-[1.75rem]", sm: "text-lg" },
+      word: { lg: "text-[2.5rem]", md: "text-[1.375rem]", sm: "text-sm" },
+      // A sum such as "৫ × ১০ = ৫০" stays on one line in a wider box.
+      phrase: {
+        lg: "h-auto min-h-44 w-full max-w-72 px-3 text-5xl whitespace-nowrap",
+        md: "text-lg whitespace-nowrap",
+        sm: "text-[0.6875rem] whitespace-nowrap",
+      },
+    }[fit][size];
+    return (
+      <span
+        lang="bn"
+        dir="ltr"
+        className={cn(box, "font-sans font-bold leading-none", text)}
+        data-glyph-fit={fit}
+      >
+        {visual.glyph}
+      </span>
+    );
+  }
   if (visual.glyph && size === "lg" && hasStrokes(visual.glyph))
     return <WriteGlyph glyph={visual.glyph} label={alt} />;
   if (visual.glyph) {

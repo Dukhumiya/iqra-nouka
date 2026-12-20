@@ -8,7 +8,7 @@ const CATEGORY_ICON: Record<CategoryTheme, string> = {
   iman: "asma",
   stories: "prophets",
   adab: "truth",
-  learning: "arabic-numbers",
+  learning: "bangla-vowels",
 };
 export function CategoryIcon({ theme, className }: { theme: CategoryTheme; className?: string }) {
   return <GameIcon id={CATEGORY_ICON[theme]} {...(className ? { className } : {})} />;

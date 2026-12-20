@@ -9,11 +9,14 @@ function Glyph({
   size = 34,
   x = 32,
   y = 43,
+  bangla = false,
 }: {
   children: string;
   size?: number;
   x?: number;
   y?: number;
+  /** A Bangla letter: drawn in the Bangla font, left to right. */
+  bangla?: boolean;
 }) {
   return (
     <text
@@ -21,9 +24,9 @@ function Glyph({
       y={y}
       textAnchor="middle"
       fontSize={size}
-      className="font-arabic fill-river-deep"
-      lang="ar"
-      direction="rtl"
+      className={cn("fill-river-deep", bangla ? "font-sans font-bold" : "font-arabic")}
+      lang={bangla ? "bn" : "ar"}
+      {...(bangla ? {} : { direction: "rtl" })}
     >
       {children}
     </text>
@@ -35,6 +38,166 @@ const STAR = "M0-7l2 4.3 4.7.6-3.4 3.3.8 4.7L0 3.6l-4.1 2.3.8-4.7-3.4-3.3 4.7-.6
 const SPARKLE = "M0-7l1.8 5.2L7 0 1.8 1.8 0 7l-1.8-5.2L-7 0l5.2-1.8Z";
 
 const ICONS: Record<string, { tone: string; art: ReactNode }> = {
+  "bangla-vowels": {
+    tone: "bg-paddy-light",
+    art: (
+      <>
+        <path d="M30 59C15 59 5 48 5 33 5 15 18 5 59 5c0 39-10 54-29 54Z" className="fill-paddy" />
+        <path
+          d="M52 12C40 22 30 33 22 48"
+          fill="none"
+          className="stroke-paddy-deep"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          opacity=".5"
+        />
+        <circle cx="29" cy="35" r="18" className="fill-card" />
+        <Glyph bangla size={28} x={29} y={45}>
+          অ
+        </Glyph>
+      </>
+    ),
+  },
+  "bangla-consonants": {
+    tone: "bg-sky-light",
+    art: (
+      <>
+        <path d="M34 4C49 10 56 23 57 40H34Z" className="fill-card" />
+        <path d="M29 12L11 40h18Z" className="fill-dawn" />
+        <rect x="30" y="4" width="3.5" height="40" rx="1.75" className="fill-river-deep" />
+        <path d="M6 43h52l-8 13H14Z" className="fill-dawn-deep" />
+        <path d="M2 57q7.5-5 15 0t15 0 15 0 15 0v5H2Z" className="fill-sky" />
+        <Glyph bangla size={17} x={44} y={35}>
+          ক
+        </Glyph>
+      </>
+    ),
+  },
+  dharapat: {
+    tone: "bg-lotus-light",
+    art: (
+      <>
+        <path
+          d="M8 16h48M8 32h48M8 48h48"
+          className="stroke-river-deep"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+        />
+        <rect x="3" y="5" width="6" height="54" rx="3" className="fill-dawn-deep" />
+        <rect x="55" y="5" width="6" height="54" rx="3" className="fill-dawn-deep" />
+        <circle cx="18" cy="16" r="6.5" className="fill-dawn" />
+        <g className="fill-lotus">
+          <circle cx="18" cy="32" r="6.5" />
+          <circle cx="32" cy="32" r="6.5" />
+        </g>
+        <g className="fill-river">
+          <circle cx="18" cy="48" r="6.5" />
+          <circle cx="32" cy="48" r="6.5" />
+          <circle cx="46" cy="48" r="6.5" />
+        </g>
+      </>
+    ),
+  },
+  "date-maths": {
+    tone: "bg-dawn-light",
+    art: (
+      <>
+        <rect x="24" y="24" width="6" height="35" rx="3" className="fill-dawn-deep" />
+        <g className="fill-paddy">
+          {[-80, -42, 0, 42, 80].map((angle) => (
+            <ellipse
+              key={angle}
+              cx="27"
+              cy="11"
+              rx="4.5"
+              ry="13"
+              transform={`rotate(${angle} 27 24)`}
+            />
+          ))}
+        </g>
+        <g className="fill-dawn-ink">
+          <circle cx="18" cy="29" r="3" />
+          <circle cx="15.5" cy="34" r="3" />
+          <circle cx="20.5" cy="34" r="3" />
+          <circle cx="18" cy="39" r="3" />
+          <circle cx="36" cy="29" r="3" />
+          <circle cx="33.5" cy="34" r="3" />
+          <circle cx="38.5" cy="34" r="3" />
+          <circle cx="36" cy="39" r="3" />
+        </g>
+        <path
+          d="M51 43v14M44 50h14"
+          className="stroke-river"
+          strokeWidth="4.5"
+          strokeLinecap="round"
+        />
+      </>
+    ),
+  },
+  "two-calendars": {
+    tone: "bg-sky-light",
+    art: (
+      <>
+        <g transform="rotate(-8 22 26)">
+          <rect x="5" y="6" width="34" height="38" rx="6" className="fill-card" />
+          <path d="M5 16v-4a6 6 0 0 1 6-6h22a6 6 0 0 1 6 6v4Z" className="fill-river" />
+          <circle cx="22" cy="29" r="8.5" className="fill-dawn" />
+          <circle cx="26" cy="26.5" r="7.5" className="fill-card" />
+        </g>
+        <rect x="24" y="21" width="35" height="38" rx="6" className="fill-card" />
+        <path d="M24 31v-4a6 6 0 0 1 6-6h23a6 6 0 0 1 6 6v4Z" className="fill-lotus" />
+        <g className="fill-dawn">
+          {[0, 45, 90, 135, 180, 225, 270, 315].map((angle) => (
+            <rect
+              key={angle}
+              x="40.5"
+              y="34"
+              width="2"
+              height="4.5"
+              rx="1"
+              transform={`rotate(${angle} 41.5 45)`}
+            />
+          ))}
+          <circle cx="41.5" cy="45" r="5.5" />
+        </g>
+      </>
+    ),
+  },
+  "desh-nature": {
+    tone: "bg-river-light",
+    art: (
+      <>
+        <path d="M17 16c9-1 15 7 14 19S24 56 15 55 2 46 4 34 9 17 17 16Z" className="fill-dawn" />
+        <path d="M17 16c1-6 5-10 12-10-1 7-5 10-12 10Z" className="fill-paddy" />
+        <circle cx="44" cy="41" r="18" className="fill-paddy" />
+        <g className="fill-card">
+          {[0, 45, 90, 135, 180, 225, 270, 315].map((angle) => (
+            <ellipse
+              key={angle}
+              cx="44"
+              cy="31"
+              rx="4"
+              ry="10"
+              transform={`rotate(${angle} 44 41)`}
+            />
+          ))}
+        </g>
+        <circle cx="44" cy="41" r="4.5" className="fill-dawn" />
+      </>
+    ),
+  },
+  "shapes-colours": {
+    tone: "bg-paddy-light",
+    art: (
+      <>
+        <path d="M11 34a14 14 0 0 1 28 0Z" className="fill-dawn" />
+        <rect x="8" y="34" width="34" height="25" className="fill-river" />
+        <rect x="46" y="22" width="10" height="37" className="fill-lotus" />
+        <path d="M44 22l7-14 7 14Z" className="fill-dawn-deep" />
+        <rect x="21" y="45" width="8" height="14" className="fill-card" />
+      </>
+    ),
+  },
   miswak: {
     tone: "bg-sky-light",
     art: (

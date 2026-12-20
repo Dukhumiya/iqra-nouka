@@ -1,5 +1,5 @@
 import type { GameMeta } from "./types";
-import { GAMES, HABITS_ADAB } from "./registry";
+import { GAMES, HABITS_ADAB, LEARNING } from "./registry";
 
 export const CATEGORY_THEMES = ["daily", "arabic", "iman", "stories", "adab", "learning"] as const;
 export type CategoryTheme = (typeof CATEGORY_THEMES)[number];
@@ -12,7 +12,7 @@ const DEFINITIONS: Category[] = [
   { title: "ঈমানের মৌলিক বিষয়", description: "বিশ্বাসের ভিত গড়ি", theme: "iman" },
   { title: "কুরআনের গল্প", description: "গল্পে গল্পে ভালো কাজ শিখি", theme: "stories" },
   { title: HABITS_ADAB, description: "প্রতিদিনের সুন্নত, সুন্দর ব্যবহার", theme: "adab" },
-  { title: "বাংলা, গণিত ও সাধারণ জ্ঞান", description: "নতুন কিছু জানতে শিখি", theme: "learning" },
+  { title: LEARNING, description: "নতুন কিছু জানতে শিখি", theme: "learning" },
 ];
 
 /** Existing groups stay untouched; unseen categories rotate through six visual themes. */

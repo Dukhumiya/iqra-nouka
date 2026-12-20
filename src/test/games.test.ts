@@ -37,7 +37,7 @@ describe("movement and writing", () => {
 
 describe("all games", () => {
   it("are all playable: every game has at least one lesson", () => {
-    expect(GAMES.map((g) => g.id)).toEqual(["wudu", "namaz", "food", "prophets", "letters", "surah", "adab", "dua", "qibla", "sadaqah", "harakat", "joining", "sukun-shadda", "first-words", "makhraj", "quran-words", "arabic-numbers", "kalima", "asma", "iman-house", "pillars", "shukr", "body-gift", "miswak", "bedtime", "truth", "animal-kindness", "save-water", "jumuah", "adhan-answer"]);
+    expect(GAMES.map((g) => g.id)).toEqual(["wudu", "namaz", "food", "prophets", "letters", "surah", "adab", "dua", "qibla", "sadaqah", "harakat", "joining", "sukun-shadda", "first-words", "makhraj", "quran-words", "arabic-numbers", "kalima", "asma", "iman-house", "pillars", "shukr", "body-gift", "miswak", "bedtime", "truth", "animal-kindness", "save-water", "jumuah", "adhan-answer", "bangla-vowels", "bangla-consonants", "dharapat", "date-maths", "two-calendars", "desh-nature", "shapes-colours"]);
     for (const game of GAMES) expect(game.lessons.length, game.id).toBeGreaterThan(0);
   });
 

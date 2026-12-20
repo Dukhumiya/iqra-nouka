@@ -200,8 +200,9 @@ describe("আমার তারা", () => {
       "আরবি ও কুরআন পাঠের প্রস্তুতি",
       "ঈমানের মৌলিক বিষয়",
       "ভালো অভ্যাস ও আদব",
+      "বাংলা, গণিত ও সাধারণ জ্ঞান",
     ]);
-    expect(islands.map((island) => island.games.length)).toEqual([10, 7, 6, 7]);
+    expect(islands.map((island) => island.games.length)).toEqual([10, 7, 6, 7, 7]);
     const extra = islandsOf([...GAMES, { ...GAMES[0]!, id: "new", group: "নতুন দ্বীপ" }]);
     expect(extra.at(-1)).toMatchObject({ title: "নতুন দ্বীপ" });
   });

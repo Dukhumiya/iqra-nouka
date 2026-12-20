@@ -29,6 +29,13 @@ import { animalKindnessLessons } from "./animal-kindness";
 import { saveWaterLessons } from "./save-water";
 import { jumuahLessons } from "./jumuah";
 import { adhanAnswerLessons } from "./adhan-answer";
+import { banglaVowelsLessons } from "./bangla-vowels";
+import { banglaConsonantsLessons } from "./bangla-consonants";
+import { dharapatLessons } from "./dharapat";
+import { dateMathsLessons } from "./date-maths";
+import { twoCalendarsLessons } from "./two-calendars";
+import { deshNatureLessons } from "./desh-nature";
+import { shapesColoursLessons } from "./shapes-colours";
 
 export const ARABIC_PREP = "আরবি ও কুরআন পাঠের প্রস্তুতি";
 const prep = { group: ARABIC_PREP, verified: false } as const;
@@ -38,6 +45,9 @@ const iman = { group: IMAN_BASICS, verified: false } as const;
 
 export const HABITS_ADAB = "ভালো অভ্যাস ও আদব";
 const habits = { group: HABITS_ADAB, verified: false } as const;
+
+export const LEARNING = "বাংলা, গণিত ও সাধারণ জ্ঞান";
+const learning = { group: LEARNING, verified: false } as const;
 
 export const GAMES: GameMeta[] = [
   { id: "wudu", title: "ওযু শিখি", tagline: "ধাপে ধাপে ওযু", emoji: "💧", tile: "bg-sky text-sky-foreground", lessons: [wuduContent] },
@@ -70,6 +80,13 @@ export const GAMES: GameMeta[] = [
   { id: "save-water", title: "পানি বাঁচাই", tagline: "পানি আল্লাহর নিয়ামত", emoji: "🚰", tile: "bg-sky text-sky-foreground", ...habits, lessons: saveWaterLessons },
   { id: "jumuah", title: "জুমার দিন", tagline: "সপ্তাহের সেরা দিন", emoji: "🕌", tile: "bg-leaf text-leaf-foreground", ...habits, lessons: jumuahLessons },
   { id: "adhan-answer", title: "আজানের জবাব", tagline: "আজান শুনি, জবাব দিই", emoji: "📢", tile: "bg-coral text-coral-foreground", ...habits, lessons: adhanAnswerLessons },
+  { id: "bangla-vowels", title: "স্বরবর্ণের ঘাট", tagline: "অ থেকে ঔ", emoji: "🔤", tile: "bg-sky text-sky-foreground", ...learning, lessons: banglaVowelsLessons },
+  { id: "bangla-consonants", title: "ব্যঞ্জনবর্ণের নৌকা", tagline: "ক থেকে চন্দ্রবিন্দু", emoji: "⛵", tile: "bg-leaf text-leaf-foreground", ...learning, lessons: banglaConsonantsLessons },
+  { id: "dharapat", title: "ধারাপাত ও গণনা", tagline: "এক থেকে একশো, নামতা", emoji: "🔢", tile: "bg-coral text-coral-foreground", ...learning, lessons: dharapatLessons },
+  { id: "date-maths", title: "খেজুর বাগানের হিসাব", tagline: "খেজুর গুনে যোগ-বিয়োগ", emoji: "🌴", tile: "bg-sun text-sun-foreground", ...learning, lessons: dateMathsLessons },
+  { id: "two-calendars", title: "বাংলা ও হিজরি মাস", tagline: "বারো মাস, ছয় ঋতু", emoji: "📅", tile: "bg-sky text-sky-foreground", ...learning, lessons: twoCalendarsLessons },
+  { id: "desh-nature", title: "আমাদের দেশের ফল ও ফুল", tagline: "দেশ চিনি, নিয়ামত চিনি", emoji: "🥭", tile: "bg-leaf text-leaf-foreground", ...learning, lessons: deshNatureLessons },
+  { id: "shapes-colours", title: "রং ও আকারের মসজিদ", tagline: "বৃত্ত, ত্রিভুজ, নানা রং", emoji: "🔺", tile: "bg-coral text-coral-foreground", ...learning, lessons: shapesColoursLessons },
 ];
 
 export function findGame(id: string): GameMeta | undefined {

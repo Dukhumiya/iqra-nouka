@@ -52,4 +52,5 @@ use the editor.
 - Policy page bodies are components in `src/components/policy/` (route files only wire head and component); their links come from `POLICY_LINKS` in `SiteFooter.tsx`. Why: pages stay testable and the footer and parent page list the same links.
 - A button the narration names by colour keeps that colour (the "মিলিয়ে দেখি" check button is river green). Why: voice and screen never drift apart.
 
+- A card's `glyph` is drawn as Arabic (Amiri, right to left, pen strokes) only when it holds Arabic script; any other glyph is Bangla writing sized by `banglaFit` (`src/lib/bangla.ts`). Why: Bangla letters, digits and sums share the same cards.
 - Category presentation data (`src/games/categories.ts`) supplies a rotating `theme`; shared CSS and category labels consume it without changing game groups or progress. Why: one colour family per category everywhere.

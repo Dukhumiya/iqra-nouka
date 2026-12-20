@@ -7,7 +7,7 @@ import {
   gentleFeedback,
   gentleFeedbackAudio,
 } from "@/lib/feedback";
-import { toBn } from "@/lib/bangla";
+import { banglaFit, hasArabic, toBn } from "@/lib/bangla";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/kid/Button";
 import { Card } from "@/components/kid/Card";
@@ -62,15 +62,27 @@ export function Quiz({
         প্রশ্ন {toBn(index + 1)} / {toBn(questions.length)}
       </Chip>
       <Card className="text-center">
-        {question.glyph && (
-          <p
-            lang="ar"
-            dir="rtl"
-            className="font-arabic pb-6 text-[6rem] leading-none text-river-deep"
-          >
-            {question.glyph}
-          </p>
-        )}
+        {question.glyph &&
+          (hasArabic(question.glyph) ? (
+            <p
+              lang="ar"
+              dir="rtl"
+              className="font-arabic pb-6 text-[6rem] leading-none text-river-deep"
+            >
+              {question.glyph}
+            </p>
+          ) : (
+            <p
+              lang="bn"
+              dir="ltr"
+              className={cn(
+                "pb-4 font-sans font-bold leading-none text-river-deep",
+                banglaFit(question.glyph) === "letter" ? "text-[6rem]" : "text-6xl",
+              )}
+            >
+              {question.glyph}
+            </p>
+          ))}
         <h2 className="type-title leading-snug">{question.question}</h2>
         <ListenButton audio={question.audio} label="প্রশ্ন শুনি" className="mt-4" />
       </Card>
