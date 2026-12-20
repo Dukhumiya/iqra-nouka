@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import type { GameMeta } from "@/games/types";
+import { categoryFor } from "@/games/categories";
+import { CategoryLabel } from "@/components/kid/CategoryLabel";
 import { lessonIndexFor } from "@/games/registry";
 import { useProgress } from "@/hooks/use-progress";
 import { breakDue } from "@/lib/break";
@@ -113,6 +115,13 @@ export function GameFlow({ game }: { game: GameMeta }) {
         />
         <SoundToggle />
       </header>
+
+      <div
+        data-category-theme={categoryFor(game).theme}
+        className="category-divider border-b-2 pb-2 text-center"
+      >
+        <CategoryLabel category={categoryFor(game)} />
+      </div>
 
       {stage === "start" && (
         <section className="flex flex-1 flex-col items-center gap-4 text-center">

@@ -51,3 +51,5 @@ use the editor.
 - Every route builds its head with `seo()` (`src/lib/seo.ts`): own title and description, canonical and og:url from `SITE.url`, the share image passed explicitly; `/parent` is noindex and absent from `src/lib/sitemap.ts`. Why: one place for search and share tags.
 - Policy page bodies are components in `src/components/policy/` (route files only wire head and component); their links come from `POLICY_LINKS` in `SiteFooter.tsx`. Why: pages stay testable and the footer and parent page list the same links.
 - A button the narration names by colour keeps that colour (the "মিলিয়ে দেখি" check button is river green). Why: voice and screen never drift apart.
+
+- Category presentation data (`src/games/categories.ts`) supplies a rotating `theme`; shared CSS and category labels consume it without changing game groups or progress. Why: one colour family per category everywhere.

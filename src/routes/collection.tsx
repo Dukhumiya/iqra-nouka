@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Card } from "@/components/kid/Card";
+import { CategoryLabel } from "@/components/kid/CategoryLabel";
+import { categoryFor } from "@/games/categories";
 import { GameIcon, gameTone } from "@/components/kid/GameIcon";
 import { StarIcon } from "@/components/kid/Icons";
 import { Stars } from "@/components/kid/Stars";
@@ -76,10 +78,22 @@ function CollectionPage() {
       </Card>
 
       <ul className="grid grid-cols-2 gap-4">
-        {stickers.map(({ game, stars }) => (
-          <li key={game.id}>
+        {stickers.map(({ game, stars }, index) => (
+          <li key={game.id} className="contents">
+            {(index === 0 ||
+              categoryFor(stickers[index - 1]!.game).title !== categoryFor(game).title) && (
+              <div
+                data-category-theme={categoryFor(game).theme}
+                className="category-divider col-span-2 border-b-2 pb-2 pt-2"
+              >
+                <h2>
+                  <CategoryLabel category={categoryFor(game)} />
+                </h2>
+              </div>
+            )}
             <Card
-              className="flex h-full flex-col items-center gap-2 p-4 text-center"
+              data-category-theme={categoryFor(game).theme}
+              className="category-card-line flex h-full flex-col items-center gap-2 p-4 text-center"
               data-testid="sticker"
               data-earned={stars > 0}
             >
@@ -93,7 +107,7 @@ function CollectionPage() {
               >
                 <GameIcon id={game.id} className={cn("size-16", stars === 0 && "opacity-40")} />
               </span>
-              <h2 className="type-body font-bold leading-snug">{game.title}</h2>
+              <h3 className="type-body font-bold leading-snug">{game.title}</h3>
               {stars > 0 ? (
                 <Stars count={stars} size="sm" />
               ) : (

@@ -2,9 +2,9 @@ import { Link } from "@tanstack/react-router";
 import noor from "@/assets/noor.webp";
 import type { GameMeta } from "@/games/types";
 import type { Progress } from "@/lib/progress";
-import { toBn } from "@/lib/bangla";
+import { categoryFor, type Category } from "@/games/categories";
 import { cn } from "@/lib/utils";
-import { Chip } from "./Chip";
+import { CategoryIcon } from "./CategoryLabel";
 import { GameIcon, gameTone } from "./GameIcon";
 import { Stars } from "./Stars";
 
@@ -78,24 +78,67 @@ export function Island({
   games,
   progress,
   todayId,
+  category,
 }: {
   title: string;
   games: GameMeta[];
   progress: Progress;
   todayId: string | undefined;
+  category?: Category;
 }) {
   const headingId = `island-${games[0]?.id ?? "x"}`;
+  const appearance =
+    category ??
+    (games[0]
+      ? categoryFor(games[0])
+      : { title, description: "খেলতে খেলতে শিখি", theme: "daily" as const });
   return (
     <section
       aria-labelledby={headingId}
-      className="relative overflow-hidden rounded-[40px] border-2 border-paddy-light bg-[color-mix(in_oklab,var(--paddy-light)_60%,var(--sand))] pb-6 pt-5"
+      data-category-theme={appearance.theme}
+      className="category-island relative rounded-[40px] border-2 pb-6 pt-4"
     >
-      <h2 id={headingId} className="relative z-10 px-4 text-center">
-        <Chip tone="river" className="px-5 py-2 text-lg leading-snug">
-          {title}
-        </Chip>
-      </h2>
-      <div className="relative mt-2" style={{ height: games.length * ROW }}>
+      {["top-0 h-36", "bottom-0 h-8"].map((position) => (
+        <svg
+          key={position}
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          aria-hidden
+          className={cn("pointer-events-none absolute inset-x-0 w-full", position)}
+        >
+          <path
+            d="M50 0V100"
+            fill="none"
+            className="stroke-sky"
+            strokeWidth="46"
+            vectorEffect="non-scaling-stroke"
+            opacity=".55"
+          />
+          <path
+            d="M50 0V100"
+            fill="none"
+            className="stroke-card"
+            strokeWidth="3"
+            vectorEffect="non-scaling-stroke"
+            opacity=".9"
+          />
+        </svg>
+      ))}
+      <div className="category-banner relative z-10 mx-3 -mt-8 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-card px-4 py-4">
+        <div className="min-w-0">
+          <h2 id={headingId} className="text-[1.4rem] font-bold leading-snug">
+            {title}
+          </h2>
+          <p className="mt-1 type-small font-semibold leading-snug">{appearance.description}</p>
+        </div>
+        <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-card">
+          <CategoryIcon theme={appearance.theme} className="size-11" />
+        </span>
+      </div>
+      <div
+        className="relative mt-2 overflow-hidden rounded-b-[38px]"
+        style={{ height: games.length * ROW }}
+      >
         <svg
           viewBox={`0 0 100 ${games.length * ROW}`}
           preserveAspectRatio="none"
@@ -133,7 +176,7 @@ export function Island({
                     "flex size-[88px] shrink-0 items-center justify-center rounded-full border-4",
                     gameTone(game.id),
                     stars > 0 ? "border-dawn" : "border-card",
-                    "chunky [--ledge:var(--river-deep)]",
+                    "chunky category-landing",
                     today && "animate-ghat-glow",
                   )}
                   style={
@@ -145,7 +188,7 @@ export function Island({
                 >
                   <GameIcon id={game.id} className="size-14" />
                 </span>
-                <span className="flex min-w-0 flex-1 flex-col items-center gap-1 rounded-button bg-card px-2 py-2 text-center shadow-soft">
+                <span className="category-card-line flex min-w-0 flex-1 flex-col items-center gap-1 rounded-button bg-card px-2 py-2 text-center shadow-soft">
                   <span className="type-body font-bold leading-snug text-ink">{game.title}</span>
                   <Stars count={stars} size="sm" />
                 </span>
@@ -171,5 +214,54 @@ export function Island({
         </ul>
       </div>
     </section>
+  );
+}
+
+/** Ends align with island rivers; the connector bends gently without rectangular cut edges. */
+export function RiverJoin({ final = false }: { final?: boolean }) {
+  return (
+    <div aria-hidden data-testid="river-run" className="relative h-24 shrink-0">
+      <svg
+        viewBox="0 0 100 96"
+        preserveAspectRatio="none"
+        className="absolute inset-0 size-full overflow-visible"
+      >
+        <path
+          d="M50 -24 C50 6 65 12 65 28 C65 56 35 42 35 66 C35 84 50 84 50 120"
+          fill="none"
+          className="stroke-sky"
+          strokeWidth="46"
+          vectorEffect="non-scaling-stroke"
+          strokeLinecap="round"
+          opacity=".55"
+        />
+        <path
+          d="M50 -24 C50 6 65 12 65 28 C65 56 35 42 35 66 C35 84 50 84 50 120"
+          fill="none"
+          className="stroke-card"
+          strokeWidth="3"
+          vectorEffect="non-scaling-stroke"
+          strokeLinecap="round"
+          opacity=".9"
+        />
+      </svg>
+      {!final && (
+        <svg viewBox="0 0 48 64" className="absolute left-[65%] top-3 w-9">
+          <path
+            d="M24 6v51M13 59h22"
+            className="stroke-river-deep"
+            fill="none"
+            strokeWidth="4"
+            strokeLinecap="round"
+          />
+          <path
+            d="M24 7h19l-5 9 5 9H24Z"
+            className="fill-dawn stroke-dawn-deep"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+        </svg>
+      )}
+    </div>
   );
 }

@@ -33,6 +33,86 @@ function Glyph({
 const STAR = "M0-7l2 4.3 4.7.6-3.4 3.3.8 4.7L0 3.6l-4.1 2.3.8-4.7-3.4-3.3 4.7-.6Z";
 
 const ICONS: Record<string, { tone: string; art: ReactNode }> = {
+  kalima: {
+    tone: "bg-dawn-light",
+    art: (
+      <>
+        <circle cx="22" cy="23" r="15" className="fill-dawn" />
+        <circle cx="22" cy="23" r="7" className="fill-card" />
+        <path d="M30 31L52 53l7-7-6-6-5 5-5-5 5-5-10-10Z" className="fill-dawn-deep" />
+      </>
+    ),
+  },
+  asma: {
+    tone: "bg-sky-light",
+    art: (
+      <>
+        <g transform="translate(32 31) scale(3.1)">
+          <path d={STAR} className="fill-dawn" />
+        </g>
+        <path
+          d="M9 11v8M5 15h8M53 42v8M49 46h8"
+          className="stroke-sky"
+          strokeWidth="3"
+          strokeLinecap="round"
+        />
+      </>
+    ),
+  },
+  "iman-house": {
+    tone: "bg-river-light",
+    art: (
+      <>
+        <rect x="12" y="27" width="40" height="30" rx="5" className="fill-river" />
+        <path d="M7 29L32 7l25 22Z" className="fill-dawn" strokeLinejoin="round" />
+        <path d="M26 57V43a6 6 0 0 1 12 0v14Z" className="fill-card" />
+        <rect x="17" y="34" width="7" height="8" rx="2" className="fill-river-light" />
+        <rect x="40" y="34" width="7" height="8" rx="2" className="fill-river-light" />
+      </>
+    ),
+  },
+  pillars: {
+    tone: "bg-lotus-light",
+    art: (
+      <>
+        <path d="M11 58V27a21 21 0 0 1 42 0v31Z" className="fill-lotus" />
+        <path d="M17 58V28a15 15 0 0 1 30 0v30Z" className="fill-card" />
+        <path d="M21 58V29l19-5v34Z" className="fill-river" />
+        <circle cx="35" cy="42" r="2.5" className="fill-dawn" />
+        <path d="M8 59h48" className="stroke-lotus-deep" strokeWidth="4" strokeLinecap="round" />
+      </>
+    ),
+  },
+  shukr: {
+    tone: "bg-dawn-light",
+    art: (
+      <>
+        <rect x="14" y="19" width="36" height="39" rx="11" className="fill-sky" />
+        <rect x="18" y="9" width="28" height="12" rx="4" className="fill-river" />
+        <rect x="19" y="26" width="26" height="24" rx="7" className="fill-card" />
+        <g transform="translate(32 39) scale(1.4)">
+          <path d={STAR} className="fill-dawn" />
+        </g>
+      </>
+    ),
+  },
+  "body-gift": {
+    tone: "bg-lotus-light",
+    art: (
+      <>
+        <path
+          d="M32 30L17 16C4 2-4 27 32 44 68 27 60 2 47 16Z"
+          className="fill-lotus"
+          transform="translate(5 -1) scale(.85)"
+        />
+        <path
+          d="M7 45l11-7c5-3 10-1 14 2l10 1c7 1 6 8 0 8H27l-2 2h19l12-8c5-3 9 3 4 7L44 60H23L7 54Z"
+          className="fill-dawn"
+        />
+        <rect x="3" y="43" width="10" height="16" rx="3" className="fill-river" />
+      </>
+    ),
+  },
   wudu: {
     tone: "bg-sky-light",
     art: (

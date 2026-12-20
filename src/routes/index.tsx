@@ -3,7 +3,7 @@ import { buttonClass } from "@/components/kid/Button";
 import { Card } from "@/components/kid/Card";
 import { ListenButton } from "@/components/kid/ListenButton";
 import { Noor } from "@/components/kid/Noor";
-import { Island } from "@/components/kid/RiverMap";
+import { Island, RiverJoin } from "@/components/kid/RiverMap";
 import { PolicyLinks } from "@/components/kid/SiteFooter";
 import { GAMES, lessonFor, todaysGame } from "@/games/registry";
 import { useProgress } from "@/hooks/use-progress";
@@ -121,21 +121,20 @@ function Index() {
         </section>
 
         {/* The river runs on between the islands and down into the water at the foot of the page. */}
-        <div className="relative flex flex-col gap-6 pb-10">
-          <span
-            aria-hidden
-            data-testid="river-run"
-            className="absolute bottom-6 left-1/2 top-10 w-[46px] -translate-x-1/2 bg-sky/55"
-          />
-          {islandsOf(GAMES).map((island) => (
-            <Island
-              key={island.title}
-              title={island.title}
-              games={island.games}
-              progress={progress}
-              todayId={lesson?.id}
-            />
+        <div className="relative flex flex-col pt-6">
+          {islandsOf(GAMES).map((island, index) => (
+            <div key={island.title}>
+              {index > 0 && <RiverJoin />}
+              <Island
+                title={island.title}
+                category={island}
+                games={island.games}
+                progress={progress}
+                todayId={lesson?.id}
+              />
+            </div>
           ))}
+          <RiverJoin final />
         </div>
 
         <footer

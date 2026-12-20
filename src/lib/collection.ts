@@ -1,3 +1,4 @@
+import { categoriesOf, DAILY_CATEGORY, type Category } from "@/games/categories";
 import type { GameMeta } from "@/games/types";
 import type { Progress } from "@/lib/progress";
 
@@ -35,11 +36,10 @@ export function storyGames(games: GameMeta[]): GameMeta[] {
 }
 
 /** Home islands: games without a group form the first island; every group gets its own. */
-export const DAILY_ISLAND = "দৈনন্দিন আমল";
-export function islandsOf(games: GameMeta[]): { title: string; games: GameMeta[] }[] {
-  const groups = [...new Set(games.flatMap((game) => (game.group ? [game.group] : [])))];
-  return [
-    { title: DAILY_ISLAND, games: games.filter((game) => !game.group) },
-    ...groups.map((title) => ({ title, games: games.filter((game) => game.group === title) })),
-  ].filter((island) => island.games.length > 0);
+export const DAILY_ISLAND = DAILY_CATEGORY;
+export function islandsOf(games: GameMeta[]): (Category & { games: GameMeta[] })[] {
+  return categoriesOf(games).map((category) => ({
+    ...category,
+    games: games.filter((game) => (game.group || DAILY_CATEGORY) === category.title),
+  }));
 }

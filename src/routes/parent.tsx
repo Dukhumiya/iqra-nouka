@@ -3,6 +3,8 @@ import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Button } from "@/components/kid/Button";
 import { Card } from "@/components/kid/Card";
+import { CategoryLabel } from "@/components/kid/CategoryLabel";
+import { categoryFor } from "@/games/categories";
 import { GameIcon, gameTone } from "@/components/kid/GameIcon";
 import { InstallApp } from "@/components/kid/InstallApp";
 import { ParentGate } from "@/components/kid/ParentGate";
@@ -181,12 +183,19 @@ function ParentPage() {
           প্রতিটি খেলার অগ্রগতি
         </h2>
         <ul className="flex flex-col divide-y-2 divide-sand">
-          {stickers.map(({ game, stars, plays, lastDay }) => (
+          {stickers.map(({ game, stars, plays, lastDay }, index) => (
             <li
               key={game.id}
-              className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 py-3"
+              data-category-theme={categoryFor(game).theme}
+              className="category-divider grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 border-b py-3 text-ink"
               data-testid="parent-game"
             >
+              {(index === 0 ||
+                categoryFor(stickers[index - 1]!.game).title !== categoryFor(game).title) && (
+                <h3 className="col-span-3 pb-2">
+                  <CategoryLabel category={categoryFor(game)} />
+                </h3>
+              )}
               <span
                 className={cn(
                   "flex size-12 items-center justify-center rounded-full",

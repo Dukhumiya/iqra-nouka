@@ -467,3 +467,44 @@
 .calm-motion .write-stroke {
   stroke-dashoffset: 0;
 }
+
+/* Shared category families: colours live here, never in game content. */
+[data-category-theme="daily"] {
+  --category-banner: oklch(0.523714768 0.085975866 179.141700457); /* #1F7A6B */
+  --category-tint: oklch(0.957615561 0.017138761 174.057038286); /* #E6F5F0 */
+  --category-heading: oklch(0.523714768 0.085975866 179.141700457); /* #1F7A6B: white-text contrast >= 4.5 */
+}
+[data-category-theme="arabic"] {
+  --category-banner: oklch(0.498098566 0.143517718 260.695085179); /* #2F5FB3 */
+  --category-tint: oklch(0.950352320 0.017822674 261.337584667); /* #E8EFFB */
+  --category-heading: oklch(0.498098566 0.143517718 260.695085179); /* #2F5FB3: white-text contrast >= 4.5 */
+}
+[data-category-theme="iman"] {
+  --category-banner: oklch(0.626350327 0.124794050 70.449793537); /* #B7791F */
+  --category-tint: oklch(0.965935721 0.032035095 87.288933578); /* #FDF3DC */
+  --category-heading: oklch(0.572476125 0.114469333 69.229450947); /* #A36A1B: white-text contrast >= 4.5 */
+}
+[data-category-theme="stories"] {
+  --category-banner: oklch(0.524043682 0.156743812 300.543576568); /* #7A4FB5 */
+  --category-tint: oklch(0.947161027 0.022541927 305.598820893); /* #F1EAFA */
+  --category-heading: oklch(0.524043682 0.156743812 300.543576568); /* #7A4FB5: white-text contrast >= 4.5 */
+}
+[data-category-theme="adab"] {
+  --category-banner: oklch(0.579567490 0.164225056 357.844690560); /* #C2477A */
+  --category-tint: oklch(0.950600621 0.022110860 348.747485426); /* #FBE9F1 */
+  --category-heading: oklch(0.579567490 0.164225056 357.844690560); /* #C2477A: white-text contrast >= 4.5 */
+}
+[data-category-theme="learning"] {
+  --category-banner: oklch(0.579084060 0.143051697 130.475127128); /* #5C8A1E */
+  --category-tint: oklch(0.960487321 0.033957154 121.496640418); /* #EEF6DD */
+  --category-heading: oklch(0.542481959 0.133468777 130.376754485); /* #547E1B: white-text contrast >= 4.5 */
+}
+[data-category-theme] {
+  --category-line: color-mix(in oklab, var(--category-banner) 65%, var(--category-tint));
+}
+.category-island { background: var(--category-tint); border-color: var(--category-line); }
+.category-banner { background: var(--category-heading); color: var(--primary-foreground); box-shadow: 0 10px 22px -10px color-mix(in oklab, var(--category-banner) 55%, transparent); }
+.category-landing { border-color: var(--category-line); --ledge: var(--category-banner); }
+.category-card-line { border: 1px solid var(--category-line); }
+.category-label { background: var(--category-tint); color: var(--category-heading); border: 1px solid var(--category-line); }
+.category-divider { border-color: var(--category-line); }
