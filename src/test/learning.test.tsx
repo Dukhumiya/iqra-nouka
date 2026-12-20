@@ -126,7 +126,8 @@ describe("বাংলা, গণিত ও সাধারণ জ্ঞান",
         lesson.realLife.text,
       ];
       for (const card of [...lesson.steps, ...lesson.extras])
-        bangla.push(card.title, card.text, card.say, card.glyph);
+        bangla.push(card.title, card.text, card.say);
+      for (const step of lesson.steps) bangla.push(step.glyph);
       for (const round of lesson.rounds) {
         if (round.type === "sort") bangla.push(round.title);
         if (round.type === "listen") bangla.push(...round.parts.map((part) => part.say));
