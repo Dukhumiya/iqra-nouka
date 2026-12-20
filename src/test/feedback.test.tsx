@@ -48,6 +48,8 @@ describe("answer-specific teaching audio", () => {
     if (!wrong) throw new Error("Missing wrong option");
     render(<Quiz questions={questions} onDone={vi.fn()} />);
     fireEvent.click(screen.getByRole("button", { name: new RegExp(`^${wrong}$`) }));
+    expect(playNarration).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "যাচাই করি" }));
     expect(playNarration).toHaveBeenLastCalledWith("quiz-gentle");
   });
   it("explains a wrong answer in an Arabic-preparation quiz with its own kind recording", () => {
@@ -58,6 +60,7 @@ describe("answer-specific teaching audio", () => {
     if (!wrong) throw new Error("Missing wrong option");
     render(<Quiz questions={questions} onDone={vi.fn()} />);
     fireEvent.click(screen.getByRole("button", { name: new RegExp(`^${wrong}$`) }));
+    fireEvent.click(screen.getByRole("button", { name: "যাচাই করি" }));
     expect(playNarration).toHaveBeenLastCalledWith(gentleFeedback(question.explain).audio);
     expect(screen.getByText(`কোনো সমস্যা নেই, চলো জেনে নিই। ${question.explain}`)).toBeTruthy();
   });

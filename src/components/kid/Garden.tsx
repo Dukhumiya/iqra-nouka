@@ -1,15 +1,15 @@
 import { toBn } from "@/lib/bangla";
 
-const PETALS = ["fill-coral", "fill-sun", "fill-primary", "fill-coral", "fill-sun", "fill-primary", "fill-coral"];
+const PETALS = ["fill-lotus", "fill-dawn", "fill-primary", "fill-lotus", "fill-dawn", "fill-primary", "fill-lotus"];
 
 /** The letter garden: the sun comes up, clouds drift, and one flower opens for each letter learnt. */
 export function Garden({ bloomed, total }: { bloomed: number; total: number }) {
   const gap = total > 1 ? 240 / (total - 1) : 0;
   return (
-    <svg viewBox="0 0 320 112" role="img" aria-label={`বাগানে ${toBn(bloomed)}টি ফুল ফুটেছে`} data-testid="garden" className="kid-motion w-full rounded-3xl bg-sky/50">
+    <svg viewBox="0 0 320 112" role="img" aria-label={`বাগানে ${toBn(bloomed)}টি ফুল ফুটেছে`} data-testid="garden" className="kid-motion w-full rounded-card bg-sky-light">
       <g className="garden-sun">
-        <circle cx="276" cy="30" r="24" className="fill-sun opacity-30" />
-        <circle cx="276" cy="30" r="15" className="fill-sun" />
+        <circle cx="276" cy="30" r="24" className="fill-dawn opacity-30" />
+        <circle cx="276" cy="30" r="15" className="fill-dawn" />
       </g>
       <g className="scene-cloud fill-card">
         <ellipse cx="70" cy="24" rx="22" ry="9" />
@@ -19,7 +19,7 @@ export function Garden({ bloomed, total }: { bloomed: number; total: number }) {
         <ellipse cx="180" cy="34" rx="18" ry="7" />
         <ellipse cx="168" cy="29" rx="11" ry="7" />
       </g>
-      <rect x="0" y="96" width="320" height="16" className="fill-leaf" />
+      <rect x="0" y="96" width="320" height="16" className="fill-paddy" />
       {Array.from({ length: total }, (_, i) => {
         const x = 40 + i * gap;
         const open = i < bloomed;

@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Home } from "lucide-react";
 import type { GameMeta } from "@/games/types";
 import { lessonIndexFor } from "@/games/registry";
 import { useProgress } from "@/hooks/use-progress";
@@ -9,10 +8,16 @@ import { maxScore, roundPoints } from "@/lib/scoring";
 import { stopNarration } from "@/lib/narration";
 import { toBn } from "@/lib/bangla";
 import { cn } from "@/lib/utils";
-import { BigButton, bigButtonClass } from "@/components/kid/BigButton";
+import { Button, buttonClass } from "@/components/kid/Button";
+import { Card } from "@/components/kid/Card";
+import { Chip } from "@/components/kid/Chip";
+import { GameIcon, gameTone } from "@/components/kid/GameIcon";
+import { CloseIcon } from "@/components/kid/Icons";
 import { ListenButton } from "@/components/kid/ListenButton";
 import { Noor } from "@/components/kid/Noor";
+import { ProgressBeads } from "@/components/kid/ProgressBeads";
 import { Scene } from "@/components/kid/Scene";
+import { SoundToggle } from "@/components/kid/SoundToggle";
 import { Stars } from "@/components/kid/Stars";
 import { Learn } from "./Learn";
 import { SortRound } from "./SortRound";
@@ -50,6 +55,8 @@ export function GameFlow({ game }: { game: GameMeta }) {
   const [roundIndex, setRoundIndex] = useState(0);
   const [playPoints, setPlayPoints] = useState(0);
   const [result, setResult] = useState<{ score: number; stars: number } | null>(null);
+  // "আব্বু-আম্মুকে দেখাব" was tapped on the last screen.
+  const [showing, setShowing] = useState(false);
 
   const content = game.lessons[lessonIndex];
   if (!content) return null;
@@ -79,73 +86,49 @@ export function GameFlow({ game }: { game: GameMeta }) {
   }
 
   const round = content.rounds[roundIndex];
-  const stageIndex = STAGES.indexOf(stage);
 
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-4 px-4 pb-10 pt-4">
-      <header className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2">
-        <Link
-          to="/"
-          onClick={() => stopNarration()}
-          aria-label="হোমে ফিরি"
-          className="flex size-12 items-center justify-center rounded-2xl border-2 border-border bg-card text-primary-deep"
-        >
-          <Home className="size-6" aria-hidden />
+    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-5 px-4 pb-10 pt-3">
+      <header className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3">
+        <Link to="/" onClick={() => stopNarration()} aria-label="বন্ধ করি, নদীতে ফিরি" className={buttonClass("icon")}>
+          <CloseIcon className="size-7" />
         </Link>
-        <p className="min-w-0 truncate text-xl font-extrabold">
-          {game.title} <span aria-hidden>{game.emoji}</span>
-        </p>
-        {stage === "real" ? <span /> : <Noor className="w-12" />}
-        <ol className="col-span-3 flex min-w-0 items-center gap-1" aria-label="পাঠের ধাপ">
-          {STAGES.map((s, i) => (
-            <li
-              key={s}
-              aria-current={s === stage ? "step" : undefined}
-              className={cn(
-                "min-w-0 flex-1 truncate rounded-full px-1 py-1.5 text-center text-sm font-bold",
-                i === stageIndex ? "bg-primary text-primary-foreground" : i < stageIndex ? "bg-secondary text-secondary-foreground" : "bg-muted text-muted-foreground",
-              )}
-            >
-              {STAGE_LABELS[s]}
-            </li>
-          ))}
-        </ol>
+        <ProgressBeads steps={STAGES.map((s) => STAGE_LABELS[s])} current={STAGES.indexOf(stage)} label="পাঠের ধাপ" />
+        <SoundToggle />
       </header>
 
       {stage === "start" && (
         <section className="flex flex-1 flex-col items-center gap-4 text-center">
-          <Scene game={game.id} className="w-full max-w-64 rounded-[2rem] shadow-soft">
+          <Scene game={game.id} className="w-full max-w-64 rounded-card shadow-soft">
             <img src={content.intro.image} alt="" width={640} height={640} fetchPriority="high" className="aspect-square w-full object-cover" />
           </Scene>
-          <h1 className="text-4xl font-extrabold">
-            {game.title} <span aria-hidden>{game.emoji}</span>
-          </h1>
+          <h1 className="type-display leading-snug">{game.title}</h1>
           {game.lessons.length > 1 && content.lessonTitle && (
-            <p className="rounded-full bg-secondary px-4 py-1 text-lg font-bold text-secondary-foreground">
+            <Chip className="type-body font-bold">
               পাঠ {toBn(lessonIndex + 1)} / {toBn(game.lessons.length)}: {content.lessonTitle}
-            </p>
+            </Chip>
           )}
-          <p className="text-xl">{content.intro.text}</p>
-          <ListenButton audio={content.intro.audio} />
-          <BigButton onClick={() => goTo("learn")} className="mt-auto">
+          <p className="type-body text-xl">{content.intro.text}</p>
+          <ListenButton audio={content.intro.audio} label="শুনি" />
+          <Button onClick={() => goTo("learn")} className="mt-auto">
             শুরু করি
-          </BigButton>
+          </Button>
         </section>
       )}
 
       {stage === "learn" && <Learn steps={content.steps} extras={content.extras} garden={game.garden === true} onDone={() => goTo("play")} />}
 
       {stage === "play" && round && (
-        <section className="flex flex-col gap-3">
-          <div className="flex flex-col items-center gap-2 rounded-3xl bg-secondary p-4 text-center text-secondary-foreground">
-            <p className="text-base font-bold">
+        <section className="flex flex-col gap-4">
+          <Card tone="river-light" className="flex flex-col items-center gap-2 p-4 text-center shadow-none">
+            <Chip tone="card">
               খেলা {toBn(roundIndex + 1)} / {toBn(content.rounds.length)}
-            </p>
-            <p className="text-lg font-semibold">{content.playIntro.text}</p>
-            <ListenButton audio={content.playIntro.audio} />
-          </div>
+            </Chip>
+            <p className="type-body font-semibold">{content.playIntro.text}</p>
+            <ListenButton audio={content.playIntro.audio} label="শুনি" tone="card" />
+          </Card>
           {content.reward && (
-            <p className="rounded-3xl bg-card px-4 py-3 text-center text-xl font-bold shadow-soft" data-testid="reward">
+            <p className="rounded-card bg-card px-4 py-3 text-center text-xl font-bold shadow-soft" data-testid="reward">
               {content.reward.label}: <span aria-hidden>{roundIndex === 0 ? "…" : content.reward.emoji.repeat(roundIndex)}</span>
               <span className="sr-only">{toBn(roundIndex)}টি</span>
             </p>
@@ -178,30 +161,44 @@ export function GameFlow({ game }: { game: GameMeta }) {
         />
       )}
 
+      {/* The reward: stars light up one by one and the lantern glows. Soft light, nothing flashes. */}
       {stage === "score" && result && (
         <section className="flex flex-1 flex-col items-center gap-4 text-center">
           <Stars count={result.stars} size="lg" animate />
-          <h1 className="text-4xl font-extrabold">আলহামদুলিল্লাহ!</h1>
-          <p className="text-2xl font-bold">তুমি খুব সুন্দর শিখেছ।</p>
-          <p className="rounded-3xl bg-card px-6 py-4 text-xl font-semibold shadow-soft">
-            তোমার স্কোর: <span className="text-3xl font-extrabold text-primary-deep">{toBn(result.score)}</span> / {toBn(total)}
-          </p>
-          <ListenButton audio="score" />
-          <BigButton onClick={() => goTo("real")} className="mt-auto">
-            এরপর কী?
-          </BigButton>
+          <div className="relative">
+            <span aria-hidden className="animate-lantern-light absolute inset-0 rounded-full bg-dawn blur-xl" />
+            <Noor className="relative w-32" />
+          </div>
+          <h1 className="type-display leading-snug">মাশাআল্লাহ! তুমি পারলে।</h1>
+          <p className="type-title text-river-deep">আলহামদুলিল্লাহ! তুমি খুব সুন্দর শিখেছ।</p>
+          <Card className="px-6 py-4 text-xl font-semibold">
+            তোমার স্কোর: <span className="type-display text-river-deep">{toBn(result.score)}</span> / {toBn(total)}
+          </Card>
+          <ListenButton audio="score" label="শুনি" />
+          <Button onClick={() => goTo("real")} className="mt-auto">
+            এরপর
+          </Button>
         </section>
       )}
 
       {stage === "real" && (
-        <section className="flex flex-1 flex-col items-center gap-4 text-center">
-          <Noor className="w-36" />
-          <h1 className="text-3xl font-extrabold">এখন বাস্তবে করো</h1>
-          <p className="rounded-[2rem] bg-sun px-6 py-5 text-2xl font-bold text-sun-foreground">{content.realLife.text}</p>
-          <ListenButton audio={content.realLife.audio} />
-          <Link to="/" onClick={() => stopNarration()} className={bigButtonClass("primary", "mt-auto")}>
-            হোমে ফিরি
-          </Link>
+        <section className="flex flex-1 flex-col gap-4">
+          <Card tone="dawn-light" className="flex flex-1 flex-col items-center justify-center gap-5 px-6 py-8 text-center">
+            <span className={cn("flex size-36 items-center justify-center rounded-full border-4 border-card", gameTone(game.id))}>
+              <GameIcon id={game.id} className="size-24" />
+            </span>
+            <h1 className="type-title">এখন বাস্তবে করো</h1>
+            <p className="type-title leading-relaxed text-ink">{content.realLife.text}</p>
+            <ListenButton audio={content.realLife.audio} label="শুনি" tone="card" />
+            <div aria-live="polite">{showing && <p className="type-body font-semibold">মাশাআল্লাহ! এবার ফোনটা রেখে আব্বু-আম্মুকে করে দেখাও।</p>}</div>
+          </Card>
+          {showing ? (
+            <Link to="/" onClick={() => stopNarration()} className={buttonClass("primary")}>
+              নদীতে ফিরি
+            </Link>
+          ) : (
+            <Button onClick={() => setShowing(true)}>আব্বু-আম্মুকে দেখাব</Button>
+          )}
         </section>
       )}
     </main>

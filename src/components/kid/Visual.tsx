@@ -12,13 +12,13 @@ export function Visual({ visual, alt = "", size }: { visual: VisualData; alt?: s
         width={640}
         height={640}
         draggable={false}
-        className={cn("shrink-0 object-cover", size === "lg" ? "aspect-square w-full max-w-72 rounded-3xl" : size === "md" ? "size-24 rounded-3xl" : "size-16 rounded-2xl")}
+        className={cn("shrink-0 object-cover", size === "lg" ? "aspect-square w-full max-w-72 rounded-card" : size === "md" ? "size-24 rounded-button" : "size-16 rounded-2xl")}
       />
     );
   }
   const box = cn(
-    "flex shrink-0 items-center justify-center bg-secondary text-secondary-foreground",
-    size === "lg" ? "size-44 rounded-[2.5rem]" : size === "md" ? "size-24 rounded-3xl" : "size-16 rounded-2xl",
+    "flex shrink-0 items-center justify-center bg-river-light text-river-deep",
+    size === "lg" ? "size-44 rounded-[2.5rem]" : size === "md" ? "size-24 rounded-button" : "size-16 rounded-2xl",
   );
   if (visual.glyph && size === "lg" && hasStrokes(visual.glyph)) return <WriteGlyph glyph={visual.glyph} label={alt} />;
   if (visual.glyph) {

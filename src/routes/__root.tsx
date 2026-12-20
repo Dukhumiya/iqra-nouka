@@ -3,6 +3,7 @@ import {
   Outlet,
   Link,
   createRootRouteWithContext,
+  useLocation,
   useRouter,
   HeadContent,
   Scripts,
@@ -12,22 +13,20 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { AppHeader } from "../components/kid/AppHeader";
+import { TabBar } from "../components/kid/TabBar";
+import { buttonClass } from "../components/kid/Button";
+import { useSettings } from "../lib/settings";
 
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">এই পাতাটি খুঁজে পাইনি</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          চলো হোমে ফিরে যাই।
-        </p>
+        <h1 className="type-display text-ink">এই পাতাটি খুঁজে পাইনি</h1>
+        <p className="mt-2 type-body text-soft-ink">চলো নদীতে ফিরে যাই।</p>
         <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            হোমে ফিরি
+          <Link to="/" className={buttonClass("primary")}>
+            নদীতে ফিরি
           </Link>
         </div>
       </div>
@@ -45,27 +44,20 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          পাতাটি খুলতে পারিনি
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          একটু সমস্যা হয়েছে। আবার চেষ্টা করো, অথবা হোমে ফিরে যাও।
-        </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
+        <h1 className="type-title text-ink">পাতাটি খুলতে পারিনি</h1>
+        <p className="mt-2 type-body text-soft-ink">একটু সমস্যা হয়েছে। আবার চেষ্টা করো, অথবা নদীতে ফিরে যাও।</p>
+        <div className="mt-6 flex flex-col gap-4">
           <button
             onClick={() => {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className={buttonClass("primary")}
           >
             আবার চেষ্টা করি
           </button>
-          <a
-            href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-          >
-            হোমে ফিরি
+          <a href="/" className={buttonClass("ghost")}>
+            নদীতে ফিরি
           </a>
         </div>
       </div>
@@ -81,14 +73,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { name: "theme-color", content: "#197D70" },
+      { name: "theme-color", content: "#0F766E" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
-      { name: "apple-mobile-web-app-title", content: "নূরের পাঠশালা" },
+      { name: "apple-mobile-web-app-title", content: "ইকরা নৌকা" },
       { name: "apple-mobile-web-app-status-bar-style", content: "default" },
-      { title: "নূরের পাঠশালা" },
-      { name: "description", content: "ছোটদের জন্য বাংলায় ইসলামিক শেখার খেলা।" },
-            { property: "og:title", content: "নূরের পাঠশালা" },
-      { property: "og:description", content: "ছোটদের জন্য বাংলায় ইসলামিক শেখার খেলা।" },
+      { title: "ইকরা নৌকা" },
+      { name: "description", content: "ছোটদের জন্য বাংলায় ইসলামি শেখার খেলা। শুধু কণ্ঠ, কোনো বাদ্যযন্ত্র নেই।" },
+      { property: "og:title", content: "ইকরা নৌকা" },
+      { property: "og:description", content: "ছোটদের জন্য বাংলায় ইসলামি শেখার খেলা। শুধু কণ্ঠ, কোনো বাদ্যযন্ত্র নেই।" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -124,11 +116,17 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  // A game fills the whole screen: the top bar and the tabs stay out of the child's way.
+  const inGame = useLocation({ select: (location) => location.pathname.startsWith("/games/") });
+  // Reads the family's sound and motion choices once, so "নড়াচড়া কমাও" holds on every page.
+  useSettings();
 
   return (
     <QueryClientProvider client={queryClient}>
+      {!inGame && <AppHeader />}
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      {!inGame && <TabBar />}
     </QueryClientProvider>
   );
 }

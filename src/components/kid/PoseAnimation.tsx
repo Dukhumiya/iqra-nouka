@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { RotateCcw } from "lucide-react";
+import { prefersCalm } from "@/lib/settings";
 import { cn } from "@/lib/utils";
 
 const FRAME_MS = 950;
@@ -11,7 +12,7 @@ export function PoseAnimation({ frames, alt }: { frames: string[]; alt: string }
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (prefersCalm()) {
       setIndex(last);
       return;
     }
@@ -28,7 +29,7 @@ export function PoseAnimation({ frames, alt }: { frames: string[]; alt: string }
   const shown = frames[Math.min(index, last)];
   return (
     <div className="flex w-full flex-col items-center gap-2">
-      <div role="img" aria-label={alt} data-testid="pose" data-frame={index} className="relative aspect-square w-full max-w-72 overflow-hidden rounded-3xl">
+      <div role="img" aria-label={alt} data-testid="pose" data-frame={index} className="relative aspect-square w-full max-w-72 overflow-hidden rounded-card">
         {[...new Set(frames)].map((src) => (
           <img
             key={src}
@@ -45,7 +46,7 @@ export function PoseAnimation({ frames, alt }: { frames: string[]; alt: string }
         type="button"
         onClick={() => setRun((n) => n + 1)}
         disabled={index < last}
-        className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-border bg-card px-4 text-base font-bold text-primary-deep active:scale-95 disabled:opacity-40 focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-ring/40"
+        className="inline-flex min-h-16 items-center gap-2 rounded-chip border-2 border-sand-deep bg-card px-5 type-body font-bold text-river-deep disabled:opacity-40 focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-ring/40"
       >
         <RotateCcw className="size-5" aria-hidden /> আবার দেখো
       </button>

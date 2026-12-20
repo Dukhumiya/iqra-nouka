@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import noor from "@/assets/noor.webp";
 import { isNarratorClip, useNarration, voiceLevel } from "@/lib/narration";
+import { prefersCalm } from "@/lib/settings";
 import { cn } from "@/lib/utils";
 
 /** নূর — the faceless lantern friend who guides the child. Its light glows with the narrator's voice. */
@@ -12,7 +13,7 @@ export function Noor({ className, priority = false }: { className?: string; prio
   useEffect(() => {
     const light = glow.current;
     if (!speaking || !light) return;
-    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const calm = prefersCalm();
     let frame = 0;
     let level = 0;
     const tick = (time: number) => {
@@ -34,7 +35,7 @@ export function Noor({ className, priority = false }: { className?: string; prio
       <span
         ref={glow}
         aria-hidden
-        className="absolute inset-[6%] rounded-full bg-sun blur-lg transition-opacity"
+        className="absolute inset-[6%] rounded-full bg-dawn blur-lg transition-opacity"
         style={{ opacity: "calc(var(--voice, 0) * 0.9)", transform: "scale(calc(0.85 + var(--voice, 0) * 0.45))" }}
       />
       <img

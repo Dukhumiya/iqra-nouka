@@ -1,16 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { GameFlow } from "@/components/game/GameFlow";
-import { bigButtonClass } from "@/components/kid/BigButton";
+import { buttonClass } from "@/components/kid/Button";
 import { Noor } from "@/components/kid/Noor";
 import { findGame } from "@/games/registry";
 
 export const Route = createFileRoute("/games/$gameId")({
   head: ({ params }) => {
     const game = findGame(params.gameId);
-    const title = game ? `${game.title} — নূরের পাঠশালা` : "নূরের পাঠশালা";
+    const title = game ? `${game.title} — ইকরা নৌকা` : "ইকরা নৌকা";
     const description = game
       ? `${game.title}: ${game.tagline}। ছোটদের জন্য বাংলায় শেখা, খেলা আর কুইজ।`
-      : "ছোটদের জন্য বাংলায় ইসলামিক শেখার খেলা।";
+      : "ছোটদের জন্য বাংলায় ইসলামি শেখার খেলা। শুধু কণ্ঠ, কোনো বাদ্যযন্ত্র নেই।";
     return {
       meta: [
         { title },
@@ -36,10 +36,10 @@ function GamePage() {
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col items-center justify-center gap-5 px-4 py-10 text-center">
       <Noor className="w-40" priority />
-      <h1 className="text-3xl font-extrabold">{game ? game.title : "এই খেলাটি খুঁজে পাইনি"}</h1>
-      <p className="text-xl">{game ? "শীঘ্রই আসছে, ইনশাআল্লাহ!" : "চলো হোমে ফিরে অন্য খেলা দেখি।"}</p>
-      <Link to="/" className={bigButtonClass("primary")}>
-        হোমে ফিরি
+      <h1 className="type-display">{game ? game.title : "এই খেলাটি খুঁজে পাইনি"}</h1>
+      <p className="type-body">{game ? "শীঘ্রই আসছে, ইনশাআল্লাহ!" : "চলো নদীতে ফিরে অন্য খেলা দেখি।"}</p>
+      <Link to="/" className={buttonClass("primary")}>
+        নদীতে ফিরি
       </Link>
     </main>
   );

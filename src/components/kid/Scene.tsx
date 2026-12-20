@@ -33,7 +33,7 @@ export function Scene({ game, className, children }: { game: string; className?:
     <div className={cn("kid-motion relative overflow-hidden", className)} data-testid="scene">
       {children}
       <svg viewBox="0 0 100 100" aria-hidden className="pointer-events-none absolute inset-0 size-full">
-        {has("glow") && <circle cx={gx} cy={gy} r="20" className="scene-glow fill-sun" />}
+        {has("glow") && <circle cx={gx} cy={gy} r="20" className="scene-glow fill-dawn" />}
         {has("clouds") && (
           <>
             <g className="scene-cloud fill-card opacity-90">
@@ -49,7 +49,7 @@ export function Scene({ game, className, children }: { game: string; className?:
         {has("stars") &&
           STARS.map(([x, y, delay]) => (
             <g key={`${x}-${y}`} transform={`translate(${x} ${y}) scale(0.55)`}>
-              <path d={SPARK} className="scene-star fill-sun" style={{ animationDelay: `${delay}s` }} />
+              <path d={SPARK} className="scene-star fill-dawn" style={{ animationDelay: `${delay}s` }} />
             </g>
           ))}
         {has("drops") &&

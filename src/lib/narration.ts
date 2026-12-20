@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { soundOn } from "@/lib/settings";
 
 // Bangla narration clips live in /public/audio/<id>.mp3. Voice only, no instruments.
 // A clip plays only as the direct result of a tap; nothing plays on its own.
@@ -67,6 +68,8 @@ export function stopNarration(): void {
 /** `onEnded` runs only when this clip plays to its end (or cannot load), never when it is stopped. */
 export function playNarration(id: string, onEnded?: () => void): void {
   stopNarration();
+  // Sound switched off by the family: nothing plays, and nothing is reported as heard.
+  if (!soundOn()) return;
   const audio = new Audio(`/audio/${id}.mp3`);
   current = audio;
   meter(audio);

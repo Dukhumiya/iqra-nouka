@@ -1,10 +1,12 @@
 import { useState } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { ExtraCard, LessonStep } from "@/games/types";
 import { stopNarration } from "@/lib/narration";
 import { toBn } from "@/lib/bangla";
 import { cn } from "@/lib/utils";
-import { BigButton } from "@/components/kid/BigButton";
+import { Button } from "@/components/kid/Button";
+import { cardClass } from "@/components/kid/Card";
+import { Chip } from "@/components/kid/Chip";
+import { ArrowIcon } from "@/components/kid/Icons";
 import { ListenButton } from "@/components/kid/ListenButton";
 import { CitationCard } from "@/components/kid/CitationCard";
 import { Visual } from "@/components/kid/Visual";
@@ -29,68 +31,59 @@ export function Learn({ steps, extras, garden = false, onDone }: { steps: Lesson
   }
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex items-center justify-center gap-1.5" role="img" aria-label={`${toBn(total)}টির মধ্যে ${toBn(index + 1)} নম্বর পাতা`}>
+    <div className="flex flex-1 flex-col gap-4">
+      <div className="flex flex-wrap items-center justify-center gap-1.5" role="img" aria-label={`${toBn(total)}টির মধ্যে ${toBn(index + 1)} নম্বর পাতা`}>
         {Array.from({ length: total }, (_, i) => (
-          <span key={i} className={cn("h-2.5 rounded-full transition-all", i === index ? "w-7 bg-primary" : i < index ? "w-2.5 bg-primary/50" : "w-2.5 bg-border")} />
+          <span key={i} className={cn("h-2.5 rounded-full transition-all", i === index ? "w-7 bg-river" : i < index ? "w-2.5 bg-dawn" : "w-2.5 bg-sand-deep")} />
         ))}
       </div>
 
       {garden && <Garden bloomed={Math.min(index + 1, steps.length)} total={steps.length} />}
 
       {step && (
-        <article className="flex flex-col items-center gap-3 rounded-[2rem] bg-card p-4 text-center shadow-soft">
+        <article className={cardClass("card", "flex flex-col items-center gap-3 text-center")}>
           {step.frames ? <PoseAnimation key={step.id} frames={step.frames} alt={step.title} /> : <Visual key={step.id} visual={step} alt={step.title} size="lg" />}
-          <div className="flex items-center gap-2">
-            <span className="rounded-full bg-secondary px-3 py-1 text-base font-bold text-secondary-foreground">ধাপ {toBn(index + 1)}</span>
-            {step.kind && (
-              <span
-                className={cn(
-                  "rounded-full px-3 py-1 text-base font-bold",
-                  step.kind === "ফরজ" ? "bg-coral text-coral-foreground" : step.kind === "ওয়াজিব" ? "bg-sun text-sun-foreground" : "bg-sky text-sky-foreground",
-                )}
-              >
-                {step.kind}
-              </span>
-            )}
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <Chip>ধাপ {toBn(index + 1)}</Chip>
+            {step.kind && <Chip tone={step.kind === "ফরজ" ? "lotus" : step.kind === "ওয়াজিব" ? "dawn-light" : "sky"}>{step.kind}</Chip>}
           </div>
-          <h2 className="text-3xl font-extrabold leading-tight">{step.title}</h2>
-          <p className="text-xl">{step.text}</p>
-          {step.note && <p className="rounded-2xl bg-muted px-4 py-2 text-base font-semibold text-muted-foreground">{step.note}</p>}
-          <ListenButton audio={step.audio} />
+          <h2 className="type-title text-[1.75rem] leading-snug">{step.title}</h2>
+          <p className="type-body text-xl">{step.text}</p>
+          {step.note && <p className="rounded-button bg-sand px-4 py-2 type-body font-semibold text-soft-ink">{step.note}</p>}
+          <ListenButton audio={step.audio} label="শুনি" />
           {step.citation && <CitationCard citation={step.citation} />}
-          {step.recitation && <ListenButton audio={step.recitation} label="তিলাওয়াত শোনো" className="bg-primary text-primary-foreground shadow-[0_5px_0_0_var(--primary-deep)]" />}
+          {step.recitation && <ListenButton audio={step.recitation} label="তিলাওয়াত শোনো" tone="river" />}
         </article>
       )}
 
       {extra && (
-        <article className="flex flex-col items-center gap-3 rounded-[2rem] bg-card p-4 text-center shadow-soft">
-          <span className="text-6xl" aria-hidden>
+        <article className={cardClass("card", "flex flex-col items-center gap-3 text-center")}>
+          <span className="flex size-28 items-center justify-center rounded-full bg-dawn-light text-6xl" aria-hidden>
             {extra.emoji}
           </span>
-          <h2 className="text-3xl font-extrabold leading-tight">{extra.title}</h2>
-          <p className="text-xl">{extra.text}</p>
+          <h2 className="type-title text-[1.75rem] leading-snug">{extra.title}</h2>
+          <p className="type-body text-xl">{extra.text}</p>
           {extra.tips && (
             <ul className="flex w-full flex-col gap-2 text-left">
               {extra.tips.map((tip) => (
-                <li key={tip} className="rounded-2xl bg-sky px-4 py-2 text-lg font-semibold text-sky-foreground">
+                <li key={tip} className="rounded-button bg-sky-light px-4 py-2 type-body font-semibold text-sky-deep">
                   {extra.tipEmoji ?? "🌟"} {tip}
                 </li>
               ))}
             </ul>
           )}
-          <ListenButton audio={extra.audio} />
+          <ListenButton audio={extra.audio} label="শুনি" />
           {extra.citation && <CitationCard citation={extra.citation} />}
         </article>
       )}
 
-      <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-3">
-        <BigButton tone="soft" onClick={() => go(index - 1)} disabled={index === 0} aria-label="আগের পাতা" className="w-20 px-0">
-          <ArrowLeft className="size-7" aria-hidden />
-        </BigButton>
-        <BigButton onClick={() => go(index + 1)}>
-          {isLast ? "এবার খেলি" : "পরের ধাপ"} <ArrowRight className="size-7" aria-hidden />
-        </BigButton>
+      <div className="mt-auto grid grid-cols-[auto_minmax(0,1fr)] gap-3">
+        <Button variant="icon" onClick={() => go(index - 1)} disabled={index === 0} aria-label="আগের পাতা" className="size-[72px]">
+          <ArrowIcon className="size-8 rotate-180" />
+        </Button>
+        <Button onClick={() => go(index + 1)}>
+          {isLast ? "এবার খেলি" : "পরের"} <ArrowIcon className="size-7" />
+        </Button>
       </div>
     </div>
   );

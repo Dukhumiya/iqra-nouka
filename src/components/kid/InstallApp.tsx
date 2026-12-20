@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Download } from "lucide-react";
-import { BigButton } from "./BigButton";
+import { Button } from "./Button";
 
 type InstallPrompt = Event & {
   prompt: () => Promise<void>;
@@ -52,18 +52,18 @@ export function InstallApp() {
   if (installed) return null;
 
   return (
-    <section aria-label="অ্যাপ ইনস্টল" className="rounded-3xl border-2 border-border bg-card p-4">
-      <h2 className="text-xl font-extrabold">অভিভাবকের জন্য: মোবাইলে রাখুন</h2>
-      <p className="mt-1 text-base text-muted-foreground">হোম স্ক্রিনে নূরের আইকন থেকে খুলতে পারবেন। ইন্টারনেট লাগবে।</p>
+    <section aria-label="অ্যাপ ইনস্টল" className="rounded-card bg-card p-5 shadow-soft">
+      <h2 className="text-xl font-bold">অভিভাবকের জন্য: মোবাইলে রাখুন</h2>
+      <p className="mt-1 type-body text-soft-ink">হোম স্ক্রিনে "ইকরা নৌকা" আইকন থেকে খুলতে পারবেন। ইন্টারনেট লাগবে।</p>
       {prompt && (
-        <BigButton tone="soft" className="mt-3 min-h-14 text-xl" onClick={install} disabled={busy}>
+        <Button variant="secondary" className="mt-3" onClick={install} disabled={busy}>
           <Download aria-hidden className="size-5 shrink-0" />
           {busy ? "ইনস্টল খুলছে…" : "অ্যাপ ইনস্টল করুন"}
-        </BigButton>
+        </Button>
       )}
       <details className="mt-3 text-base">
-        <summary className="cursor-pointer rounded-lg py-2 font-bold focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-ring/40">ইনস্টল করার নিয়ম</summary>
-        <div className="mt-2 space-y-3 text-muted-foreground">
+        <summary className="flex min-h-16 cursor-pointer items-center rounded-lg font-bold focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-ring/40">ইনস্টল করার নিয়ম</summary>
+        <div className="mt-2 space-y-3 text-soft-ink">
           <p>অ্যান্ড্রয়েড: Chrome-এ এই সাইট খুলুন। ⋮ মেনু থেকে “অ্যাপ ইনস্টল করুন” অথবা “হোম স্ক্রিনে যোগ করুন” বেছে নিন।</p>
           <p>আইফোন / আইপ্যাড: Safari-তে এই সাইট খুলুন। শেয়ার বোতাম → “হোম স্ক্রিনে যোগ করুন” → “যোগ করুন” চাপুন। “ওয়েব অ্যাপ হিসেবে খুলুন” থাকলে চালু রাখুন।</p>
           <p>এখানকার পূর্বরূপের বদলে প্রকাশিত সাইটটি সরাসরি ব্রাউজারে খুলুন। ব্রাউজারভেদে মেনুর নাম কিছুটা আলাদা হতে পারে।</p>

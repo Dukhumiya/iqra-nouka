@@ -17,14 +17,14 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { ArrowDown, ArrowUp, Check, GripVertical } from "lucide-react";
 import type { LessonStep } from "@/games/types";
 import { MAX_SORT_TRIES, misplaced } from "@/lib/scoring";
 import { playNarration } from "@/lib/narration";
 import { CORRECT_PRAISE } from "@/lib/feedback";
 import { toBn } from "@/lib/bangla";
 import { cn } from "@/lib/utils";
-import { BigButton } from "@/components/kid/BigButton";
+import { Button } from "@/components/kid/Button";
+import { ArrowIcon, CheckIcon, GripIcon } from "@/components/kid/Icons";
 import { Visual } from "@/components/kid/Visual";
 
 type Status = "arranging" | "correct" | "shown";
@@ -71,43 +71,43 @@ function SortCard({
       style={{ transform: CSS.Transform.toString(transform), transition }}
       data-testid="sort-card"
       className={cn(
-        "flex items-center gap-2 rounded-3xl border-2 bg-card p-2 select-none",
-        isDragging ? "z-10 border-primary shadow-soft" : "border-border",
-        wrong && "animate-kid-wiggle border-sun-deep bg-sun/50",
-        locked && "border-primary bg-leaf/50",
+        "flex items-center gap-2 rounded-card border-4 bg-card p-2 select-none",
+        isDragging ? "z-10 border-river shadow-soft" : "border-sand-deep",
+        wrong && "animate-kid-wiggle border-dawn bg-dawn-light",
+        locked && "animate-kid-hop border-paddy bg-paddy-light",
       )}
     >
       <div
         {...attributes}
         {...listeners}
-        className={cn("flex min-w-0 flex-1 items-center gap-3 rounded-2xl", !locked && "cursor-grab active:cursor-grabbing")}
+        className={cn("flex min-h-16 min-w-0 flex-1 items-center gap-3 rounded-button", !locked && "cursor-grab active:cursor-grabbing")}
       >
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-secondary text-lg font-extrabold text-secondary-foreground">
-          {toBn(index + 1)}
+        <span className="relative shrink-0">
+          <Visual visual={step} size="sm" />
+          <span className="absolute -left-2 -top-2 flex size-8 items-center justify-center rounded-full bg-river text-lg font-bold leading-none text-primary-foreground">{toBn(index + 1)}</span>
         </span>
-        <Visual visual={step} size="sm" />
-        <span className="min-w-0 flex-1 text-lg font-bold leading-snug">{step.title}</span>
-        {!locked && <GripVertical className="size-6 shrink-0 text-muted-foreground" aria-hidden />}
+        <span className="min-w-0 flex-1 type-body font-bold leading-snug">{step.title}</span>
+        {locked ? <CheckIcon className="size-8 shrink-0 text-paddy-deep" /> : <GripIcon className="size-6 shrink-0 text-soft-ink" />}
       </div>
       {!locked && (
-        <div className="flex shrink-0 flex-col gap-1">
+        <div className="flex shrink-0 gap-1">
           <button
             type="button"
             onClick={() => onMove(-1)}
             disabled={index === 0}
             aria-label={`${step.title} উপরে নাও`}
-            className="flex size-9 items-center justify-center rounded-xl bg-secondary text-secondary-foreground disabled:opacity-30"
+            className="flex h-16 w-12 items-center justify-center rounded-button bg-river-light text-river-deep disabled:opacity-30"
           >
-            <ArrowUp className="size-5" aria-hidden />
+            <ArrowIcon className="size-6 -rotate-90" />
           </button>
           <button
             type="button"
             onClick={() => onMove(1)}
             disabled={index === total - 1}
             aria-label={`${step.title} নিচে নাও`}
-            className="flex size-9 items-center justify-center rounded-xl bg-secondary text-secondary-foreground disabled:opacity-30"
+            className="flex h-16 w-12 items-center justify-center rounded-button bg-river-light text-river-deep disabled:opacity-30"
           >
-            <ArrowDown className="size-5" aria-hidden />
+            <ArrowIcon className="size-6 rotate-90" />
           </button>
         </div>
       )}
@@ -185,7 +185,7 @@ export function SortRound({
 
   return (
     <div className="flex flex-col gap-4">
-      <h2 className="text-center text-2xl font-extrabold">{title}</h2>
+      <h2 className="text-center type-title">{title}</h2>
       <DndContext
         sensors={sensors}
         collisionDetection={closestCenter}
@@ -201,7 +201,7 @@ export function SortRound({
         }}
       >
         <SortableContext items={order} strategy={verticalListSortingStrategy}>
-          <ol className="flex flex-col gap-2" aria-label={title}>
+          <ol className="flex flex-col gap-3 pl-2" aria-label={title}>
             {order.map((id, index) => {
               const step = byId.get(id);
               if (!step) return null;
@@ -221,24 +221,24 @@ export function SortRound({
         </SortableContext>
       </DndContext>
 
-      <div aria-live="polite" className="min-h-8 text-center text-lg font-semibold">
+      <div aria-live="polite" className="min-h-8 text-center text-xl font-semibold">
         {status === "arranging" && wrongIds.length > 0 && (
-          <p className="rounded-2xl bg-sun/60 px-4 py-3 text-sun-foreground">
+          <p className="rounded-card bg-dawn-light px-4 py-3 text-dawn-ink">
             প্রায় হয়ে গেছে! হলুদ ছবিগুলো আরেকবার সাজিয়ে দেখো। {hint}
           </p>
         )}
-        {status === "correct" && <p className="rounded-2xl bg-leaf px-4 py-3 text-leaf-foreground">{CORRECT_PRAISE}</p>}
+        {status === "correct" && <p className="rounded-card bg-paddy-light px-4 py-3 text-paddy-deep">{CORRECT_PRAISE}</p>}
         {status === "shown" && (
-          <p className="rounded-2xl bg-sky px-4 py-3 text-sky-foreground">চলো একসাথে দেখি, ঠিক ক্রম এটা। তুমি খুব ভালো চেষ্টা করেছ!</p>
+          <p className="rounded-card bg-sky-light px-4 py-3 text-sky-deep">চলো একসাথে দেখি, ঠিক ক্রম এটা। তুমি খুব ভালো চেষ্টা করেছ!</p>
         )}
       </div>
 
       {status === "arranging" ? (
-        <BigButton onClick={check}>
-          <Check className="size-7" aria-hidden /> মিলিয়ে দেখি
-        </BigButton>
+        <Button onClick={check}>
+          <CheckIcon className="size-7" /> মিলিয়ে দেখি
+        </Button>
       ) : (
-        <BigButton onClick={() => onDone(status === "correct" && tries.current === 0)}>{isLast ? "কুইজে যাই" : "পরের খেলা"}</BigButton>
+        <Button variant="secondary" onClick={() => onDone(status === "correct" && tries.current === 0)}>{isLast ? "কুইজে যাই" : "পরের খেলা"}</Button>
       )}
     </div>
   );

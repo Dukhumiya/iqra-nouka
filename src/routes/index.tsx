@@ -1,19 +1,19 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { GoodbyeCard } from "@/components/game/Goodbye";
-import { bigButtonClass } from "@/components/kid/BigButton";
+import { buttonClass } from "@/components/kid/Button";
+import { Card } from "@/components/kid/Card";
+import { Chip } from "@/components/kid/Chip";
 import { ListenButton } from "@/components/kid/ListenButton";
 import { Noor } from "@/components/kid/Noor";
-import { InstallApp } from "@/components/kid/InstallApp";
-import { Stars } from "@/components/kid/Stars";
+import { Island } from "@/components/kid/RiverMap";
 import { GAMES, lessonFor, todaysGame } from "@/games/registry";
 import { useProgress } from "@/hooks/use-progress";
+import { islandsOf } from "@/lib/collection";
 import { DAILY_LESSON_LIMIT, canPlayToday, lessonsDoneToday } from "@/lib/progress";
 import { toBn } from "@/lib/bangla";
-import { cn } from "@/lib/utils";
 
-const TITLE = "নূরের পাঠশালা — ছোটদের ইসলামিক শেখার খেলা";
-const DESCRIPTION =
-  "৪–৮ বছরের বাংলাভাষী মুসলিম শিশুদের জন্য খেলতে খেলতে শেখা: ওযু, নামাজ, সূরা, দোয়া, আদবসহ ১০টি খেলা। বিজ্ঞাপন নেই, বাদ্যযন্ত্র নেই।";
+const TITLE = "ইকরা নৌকা — ছোটদের ইসলামি শেখার খেলা";
+const DESCRIPTION = "ছোটদের জন্য বাংলায় ইসলামি শেখার খেলা: ওযু, নামাজ, সূরা, দোয়া, আদব আর আরবি পড়ার প্রস্তুতি। শুধু কণ্ঠ, কোনো বাদ্যযন্ত্র নেই।";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -38,91 +38,69 @@ function Index() {
   const lessonContent = lesson && lessonFor(lesson, playsById[lesson.id] ?? 0);
   const done = lessonsDoneToday(progress, today);
   const restTime = ready && !canPlayToday(progress, today);
-  // Games without a group stay under "সব খেলা"; each group gets its own heading below.
-  const groups = [...new Set(GAMES.flatMap((game) => (game.group ? [game.group] : [])))];
-  const sections = [{ title: "সব খেলা", games: GAMES.filter((game) => !game.group) }, ...groups.map((title) => ({ title, games: GAMES.filter((game) => game.group === title) }))];
 
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-6 px-4 pb-12 pt-6">
-      <header className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3">
-        <Noor className="w-28" priority />
-        <div className="relative rounded-[2rem] rounded-bl-lg bg-card p-4 shadow-soft">
-          <h1 className="text-2xl font-extrabold leading-snug">আসসালামু আলাইকুম, বন্ধু!</h1>
-          <p className="text-lg">আমি নূর। চলো, আজ একসাথে শিখি, ইনশাআল্লাহ।</p>
-          <ListenButton audio="home-salam" className="mt-2 min-h-12 px-5 text-lg" />
-        </div>
-      </header>
+    <div className="relative overflow-hidden bg-linear-to-b from-sky-light via-sand to-sand">
+      {/* Morning sky: clouds drift slowly and stand still when motion is reduced. */}
+      <svg viewBox="0 0 400 120" aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-28 w-full fill-card">
+        <g className="scene-cloud">
+          <ellipse cx="70" cy="34" rx="34" ry="12" />
+          <ellipse cx="92" cy="24" rx="20" ry="12" />
+        </g>
+        <g className="scene-cloud" style={{ animationDelay: "-11s" }} opacity=".8">
+          <ellipse cx="300" cy="62" rx="28" ry="10" />
+          <ellipse cx="282" cy="54" rx="16" ry="10" />
+        </g>
+      </svg>
 
-      <section aria-labelledby="today" className="flex flex-col gap-3">
-        <div className="flex items-end justify-between gap-2">
-          <h2 id="today" className="text-2xl font-extrabold">
-            আজকের পাঠ
-          </h2>
-          {ready && (
-            <p className="text-base font-semibold text-muted-foreground">
-              আজ {toBn(DAILY_LESSON_LIMIT)}টির মধ্যে {toBn(Math.min(done, DAILY_LESSON_LIMIT))}টি শেষ
-            </p>
-          )}
-        </div>
-        {restTime ? (
-          <GoodbyeCard />
-        ) : (
-          lesson && lessonContent && (
-            <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 rounded-[2rem] bg-primary p-4 text-primary-foreground shadow-soft">
-              <img src={lessonContent.intro.image} alt="" width={640} height={640} className="size-28 rounded-3xl object-cover" />
-              <div className="flex min-w-0 flex-col gap-2">
-                <h3 className="text-3xl font-extrabold leading-tight">{lesson.title}</h3>
-                <p className="text-lg">{lesson.tagline}</p>
-                <Link to="/games/$gameId" params={{ gameId: lesson.id }} className={bigButtonClass("sun", "min-h-14 text-xl")}>
+      <main className="relative mx-auto flex w-full max-w-md flex-col gap-6 px-4 pb-32 pt-5">
+        <section className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3">
+          <Noor className="w-20" priority />
+          <Card className="rounded-bl-lg p-4">
+            <h1 className="text-xl font-bold leading-snug">আসসালামু আলাইকুম, বন্ধু!</h1>
+            <p className="type-body">আমি নূর। চলো, আজ একসাথে শিখি, ইনশাআল্লাহ।</p>
+            <ListenButton audio="home-salam" className="mt-2" />
+          </Card>
+        </section>
+
+        <section aria-labelledby="today" className="flex flex-col gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 id="today" className="type-title">
+              আজকের পাঠ
+            </h2>
+            {ready && (
+              <Chip tone="card">
+                আজ {toBn(DAILY_LESSON_LIMIT)}টির মধ্যে {toBn(Math.min(done, DAILY_LESSON_LIMIT))}টি শেষ
+              </Chip>
+            )}
+          </div>
+          {restTime ? (
+            <GoodbyeCard />
+          ) : (
+            lesson &&
+            lessonContent && (
+              <Card tone="river" className="flex flex-col gap-4">
+                <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4">
+                  <img src={lessonContent.intro.image} alt="" width={640} height={640} className="size-24 rounded-button object-cover" />
+                  <div className="min-w-0">
+                    <h3 className="type-title leading-snug">{lesson.title}</h3>
+                    <p className="type-body">{lesson.tagline}</p>
+                  </div>
+                </div>
+                <Link to="/games/$gameId" params={{ gameId: lesson.id }} className={buttonClass("primary")}>
                   শুরু করি
                 </Link>
-              </div>
-            </div>
-          )
-        )}
-      </section>
-
-      {sections.map((section, i) => (
-        <section key={section.title} aria-labelledby={`games-${i}`} className="flex flex-col gap-3">
-          <h2 id={`games-${i}`} className="text-2xl font-extrabold">
-            {section.title}
-          </h2>
-          <ul className="grid grid-cols-2 gap-3">
-            {section.games.map((game) => {
-              const open = !restTime;
-              const stars = progress.games[game.id]?.bestStars ?? 0;
-              const body = (
-                <>
-                  <span className="text-5xl" aria-hidden>
-                    {game.emoji}
-                  </span>
-                  <span className="text-xl font-extrabold leading-tight">{game.title}</span>
-                  <Stars count={stars} size="sm" />
-                </>
-              );
-              const tile = cn("flex h-full min-h-40 flex-col items-center justify-center gap-2 rounded-[2rem] p-3 text-center", game.tile);
-              return (
-                <li key={game.id}>
-                  {open ? (
-                    <Link
-                      to="/games/$gameId"
-                      params={{ gameId: game.id }}
-                      className={cn(tile, "shadow-soft transition-transform active:scale-95 focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-ring/40")}
-                    >
-                      {body}
-                    </Link>
-                  ) : (
-                    <div className={tile}>{body}</div>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
+              </Card>
+            )
+          )}
         </section>
-      ))}
 
-      <InstallApp />
-      <footer className="text-center text-sm text-muted-foreground">বিজ্ঞাপন নেই · বাদ্যযন্ত্র নেই · স্কোর শুধু এই ডিভাইসে থাকে</footer>
-    </main>
+        {islandsOf(GAMES).map((island) => (
+          <Island key={island.title} title={island.title} games={island.games} progress={progress} todayId={restTime ? undefined : lesson?.id} open={!restTime} />
+        ))}
+
+        <footer className="text-center type-small text-soft-ink">বিজ্ঞাপন নেই · বাদ্যযন্ত্র নেই · স্কোর শুধু এই ডিভাইসে</footer>
+      </main>
+    </div>
   );
 }

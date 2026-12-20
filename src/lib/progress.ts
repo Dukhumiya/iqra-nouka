@@ -9,6 +9,8 @@ export type GameRecord = {
   bestStars: number;
   bestScore: number;
   plays: number;
+  /** The day this game was last finished; missing for lessons finished before it was recorded. */
+  lastDay?: string;
 };
 
 export type Progress = {
@@ -62,6 +64,7 @@ export function recordLesson(
         bestStars: Math.max(previous?.bestStars ?? 0, stars),
         bestScore: Math.max(previous?.bestScore ?? 0, score),
         plays: (previous?.plays ?? 0) + 1,
+        lastDay: today,
       },
     },
   };

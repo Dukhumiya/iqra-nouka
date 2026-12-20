@@ -29,7 +29,7 @@ export function WriteGlyph({ glyph, label }: { glyph: string; label: string }) {
   });
   return (
     <span className="flex flex-col items-center gap-2">
-      <span className="flex size-52 items-center justify-center rounded-[2.5rem] bg-secondary text-secondary-foreground">
+      <span className="flex size-52 items-center justify-center rounded-[2.5rem] bg-river-light text-river-deep">
         <svg key={run} viewBox={`${x} ${y} ${side} ${side}`} className="size-[88%]" role="img" aria-label={label} data-testid="write-glyph">
           <defs>
             <mask id={id} maskUnits="userSpaceOnUse" x={x} y={y} width={side} height={side}>
@@ -56,7 +56,7 @@ export function WriteGlyph({ glyph, label }: { glyph: string; label: string }) {
       <button
         type="button"
         onClick={() => setRun((n) => n + 1)}
-        className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-border bg-card px-4 text-base font-bold text-primary-deep active:scale-95 focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-ring/40"
+        className="inline-flex min-h-16 items-center gap-2 rounded-chip border-2 border-sand-deep bg-card px-5 type-body font-bold text-river-deep focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-ring/40"
       >
         <PenLine className="size-5" aria-hidden /> আবার লেখো
       </button>
