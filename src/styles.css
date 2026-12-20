@@ -134,6 +134,7 @@
   --shadow-soft: 0 10px 28px -14px color-mix(in oklab, var(--river) 45%, transparent);
   --shadow-sheet: 0 -12px 32px -12px color-mix(in oklab, var(--ink) 30%, transparent);
 
+  --color-water: var(--water);
   --color-river: var(--river);
   --color-river-deep: var(--river-deep);
   --color-river-light: var(--river-light);
@@ -230,6 +231,8 @@
   --sky: oklch(0.754 0.139 232.7); /* #38BDF8 */
   --sky-deep: oklch(0.443 0.1 240.8); /* #075985 */
   --sky-light: oklch(0.951 0.025 236.8); /* #E0F2FE */
+  /* The river on the map: one opaque blue everywhere, so joined pieces show no seam. */
+  --water: color-mix(in oklab, var(--sky) 55%, white);
   --sand: oklch(0.981 0.018 81.3); /* #FFF8EC */
   --sand-deep: oklch(0.906 0.033 85.5); /* #EADFC8 */
   --ink: oklch(0.281 0.029 253); /* #1F2A37 */
@@ -416,6 +419,15 @@
 @utility animate-ghat-glow {
   animation: ghat-glow 2.6s ease-in-out infinite;
 }
+@keyframes lantern-glow {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.9; }
+}
+/* The foot of the home page: the river's water, growing lighter down to the tab bar. */
+.river-mouth { background: linear-gradient(to bottom, var(--water), var(--sky-light) 78%, var(--card)); }
+/* The lantern's light: lit on the open tab and on the collection card, dark otherwise. */
+.lantern-glow { opacity: 0; }
+[aria-current="page"] .lantern-glow, .lantern-lit .lantern-glow { animation: lantern-glow 3.2s ease-in-out infinite; opacity: 0.7; }
 .river-ripple { stroke-dasharray: 10 22; animation: river-ripple 5s linear infinite; }
 
 /* Type scale: a child's screen never goes below body (18px). */

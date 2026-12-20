@@ -170,7 +170,7 @@ describe("parent gate", () => {
   });
 });
 
-describe("আমার ঝুলি", () => {
+describe("আমার তারা", () => {
   it("is counted from the saved progress alone", () => {
     expect(collectionOf(GAMES, emptyProgress())).toMatchObject({
       totalStars: 0,

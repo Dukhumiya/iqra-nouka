@@ -136,25 +136,35 @@ function Index() {
           ))}
           <RiverJoin final />
         </div>
+      </main>
 
-        <footer
-          data-testid="river-mouth"
-          className="relative -mx-4 -mt-6 flex flex-col items-center gap-1 bg-sky/55 px-4 pb-28 pt-3 text-center text-ink"
+      {/* The mouth of the river: one wide water across the page, running down to the tab bar. */}
+      <footer
+        data-testid="river-mouth"
+        className="river-mouth relative px-4 pb-[calc(6.5rem+env(safe-area-inset-bottom))] pt-2 text-center text-ink"
+      >
+        <svg
+          viewBox="0 0 100 32"
+          preserveAspectRatio="none"
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 bottom-full -mb-px h-8 w-full fill-water"
         >
-          <svg
-            viewBox="0 0 100 24"
-            preserveAspectRatio="none"
-            aria-hidden
-            className="absolute inset-x-0 bottom-full h-6 w-full fill-sky opacity-55"
-          >
-            <path d="M0 24V14C22 10 38 0 50 0s28 10 50 14v10Z" />
-          </svg>
+          <path d="M0 32V18C8 10 17 10 25 18S42 26 50 18S67 10 75 18S92 26 100 18V32Z" />
+        </svg>
+        <svg
+          viewBox="0 0 220 36"
+          aria-hidden
+          className="pointer-events-none absolute bottom-full left-1/2 -mb-px h-9 w-[220px] -translate-x-1/2 fill-water"
+        >
+          <path d="M87 0h46c0 20 37 32 87 36H0C50 32 87 20 87 0Z" />
+        </svg>
+        <div className="mx-auto flex w-full max-w-md flex-col items-center gap-2">
           <p className="type-small font-semibold">
             বিজ্ঞাপন নেই · বাদ্যযন্ত্র নেই · স্কোর শুধু এই ডিভাইসে
           </p>
           <PolicyLinks />
-        </footer>
-      </main>
+        </div>
+      </footer>
     </div>
   );
 }

@@ -7,7 +7,7 @@ const STORY_GAME_IDS = ["prophets"];
 
 export type Sticker = { game: GameMeta; stars: number; plays: number; lastDay: string | undefined };
 
-/** "আমার ঝুলি": everything is counted from the saved progress; nothing is stored for it. */
+/** "আমার তারা" (the star collection): everything is counted from the saved progress; nothing is stored for it. */
 export function collectionOf(games: GameMeta[], progress: Progress) {
   const stickers: Sticker[] = games.map((game) => {
     const record = progress.games[game.id];

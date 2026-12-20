@@ -1,11 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { BagIcon, BoatIcon, GuardianIcon, MoonIcon } from "./Icons";
+import { BoatIcon, GuardianIcon, LanternIcon, MoonIcon } from "./Icons";
 
 const TABS: { to: "/" | "/collection" | "/listen" | "/parent"; label: string; icon: ReactNode }[] =
   [
     { to: "/", label: "নদী", icon: <BoatIcon className="size-8" /> },
-    { to: "/collection", label: "আমার ঝুলি", icon: <BagIcon className="size-8" /> },
+    { to: "/collection", label: "আমার তারা", icon: <LanternIcon className="size-8" /> },
     { to: "/listen", label: "গল্প শুনি", icon: <MoonIcon className="size-8" /> },
     { to: "/parent", label: "অভিভাবক", icon: <GuardianIcon className="size-8" /> },
   ];

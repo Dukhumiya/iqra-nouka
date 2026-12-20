@@ -12,27 +12,64 @@ const ROW = 136;
 /** Where the river bends, in percent of the island's width: left bank, then right bank. */
 const BANK = 22;
 
-/** How far the river runs past the landings, so it reaches the island's top and bottom edges. */
-const OVERFLOW = 120;
+/** Room above the first landing, where the river comes out from under the banner. */
+const LEAD = 36;
+/** How far the river starts under the banner and runs past the island's lower edge. */
+const UNDER_BANNER = 16;
+const PAST_EDGE = 27;
+/** The crossing between two islands, and where its bend sits. */
+const JOIN = 112;
+const MOUTH = 104;
 
-function riverPath(count: number): string {
-  const height = count * ROW;
-  const points: [number, number][] = [
-    [50, -OVERFLOW],
-    [50, -ROW / 4],
-    ...Array.from({ length: count }, (_, i): [number, number] => [
-      i % 2 === 0 ? BANK : 100 - BANK,
-      i * ROW + ROW / 2,
-    ]),
-    [50, height + ROW / 4],
-    [50, height + OVERFLOW],
-  ];
+type Point = [number, number];
+
+/** A river through the points, always flowing straight down where two pieces meet. */
+function flow(points: Point[]): string {
   return points.reduce((d, [x, y], i) => {
     const previous = points[i - 1];
     if (!previous) return `M${x} ${y}`;
     const mid = (previous[1] + y) / 2;
     return `${d} C${previous[0]} ${mid} ${x} ${mid} ${x} ${y}`;
   }, "");
+}
+
+/** From under the banner, bank to bank past every landing, out at the middle of the lower edge. */
+function riverPath(count: number): string {
+  return flow([
+    [50, -UNDER_BANNER],
+    ...Array.from({ length: count }, (_, i): Point => [
+      i % 2 === 0 ? BANK : 100 - BANK,
+      LEAD + i * ROW + ROW / 2,
+    ]),
+    [50, LEAD + count * ROW + PAST_EDGE],
+  ]);
+}
+
+/**
+ * The one look of the river everywhere on the map: the same water, width and white ripple line.
+ * The water is an opaque colour, so pieces that overlap where they meet leave no seam.
+ */
+function RiverStroke({ d, ripple = d }: { d: string; ripple?: string }) {
+  return (
+    <>
+      <path
+        d={d}
+        fill="none"
+        className="stroke-water"
+        strokeWidth="46"
+        vectorEffect="non-scaling-stroke"
+      />
+      <path
+        d={ripple}
+        fill="none"
+        className="river-ripple stroke-card"
+        strokeWidth="3"
+        strokeLinecap="round"
+        vectorEffect="non-scaling-stroke"
+        opacity=".9"
+      />
+    </>
+  );
 }
 
 /** The boat with Noor's lantern, floating beside today's landing. */
@@ -70,8 +107,8 @@ function NoorBoat() {
 
 /**
  * One island of the home map. The river winds from bank to bank and every game is a landing
- * ("ঘাট") on it. Nothing is ever locked: every landing opens its game. The river leaves the
- * island at the middle of its top and bottom edges, where the page's own river carries it on.
+ * ("ঘাট") on it. Nothing is ever locked: every landing opens its game. The river comes out from under
+ * the banner and leaves at the middle of the lower edge, where `RiverJoin` carries it on.
  */
 export function Island({
   title,
@@ -98,32 +135,6 @@ export function Island({
       data-category-theme={appearance.theme}
       className="category-island relative rounded-[40px] border-2 pb-6 pt-4"
     >
-      {["top-0 h-36", "bottom-0 h-8"].map((position) => (
-        <svg
-          key={position}
-          viewBox="0 0 100 100"
-          preserveAspectRatio="none"
-          aria-hidden
-          className={cn("pointer-events-none absolute inset-x-0 w-full", position)}
-        >
-          <path
-            d="M50 0V100"
-            fill="none"
-            className="stroke-sky"
-            strokeWidth="46"
-            vectorEffect="non-scaling-stroke"
-            opacity=".55"
-          />
-          <path
-            d="M50 0V100"
-            fill="none"
-            className="stroke-card"
-            strokeWidth="3"
-            vectorEffect="non-scaling-stroke"
-            opacity=".9"
-          />
-        </svg>
-      ))}
       <div className="category-banner relative z-10 mx-3 -mt-8 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-card px-4 py-4">
         <div className="min-w-0">
           <h2 id={headingId} className="text-[1.4rem] font-bold leading-snug">
@@ -135,36 +146,17 @@ export function Island({
           <CategoryIcon theme={appearance.theme} className="size-11" />
         </span>
       </div>
-      <div
-        className="relative mt-2 overflow-hidden rounded-b-[38px]"
-        style={{ height: games.length * ROW }}
-      >
+      <div className="relative" style={{ height: LEAD + games.length * ROW }}>
         <svg
-          viewBox={`0 0 100 ${games.length * ROW}`}
+          viewBox={`0 0 100 ${LEAD + games.length * ROW}`}
           preserveAspectRatio="none"
           aria-hidden
-          className="absolute inset-0 size-full overflow-visible"
+          data-testid="island-river"
+          className="pointer-events-none absolute inset-0 size-full overflow-visible"
         >
-          <path
-            d={riverPath(games.length)}
-            fill="none"
-            className="stroke-sky"
-            strokeWidth="46"
-            strokeLinecap="round"
-            vectorEffect="non-scaling-stroke"
-            opacity=".55"
-          />
-          <path
-            d={riverPath(games.length)}
-            fill="none"
-            className="river-ripple stroke-card"
-            strokeWidth="3"
-            strokeLinecap="round"
-            vectorEffect="non-scaling-stroke"
-            opacity=".9"
-          />
+          <RiverStroke d={riverPath(games.length)} />
         </svg>
-        <ul className="relative">
+        <ul className="relative" style={{ paddingTop: LEAD }}>
           {games.map((game, i) => {
             const stars = progress.games[game.id]?.bestStars ?? 0;
             const left = i % 2 === 0;
@@ -217,36 +209,43 @@ export function Island({
   );
 }
 
-/** Ends align with island rivers; the connector bends gently without rectangular cut edges. */
+/**
+ * The river between two islands, or (`final`) from the last island down into the footer's water.
+ * It starts and ends at the middle, flowing straight down, exactly where the islands' rivers do,
+ * and bends softly around the flag that marks a new category.
+ */
 export function RiverJoin({ final = false }: { final?: boolean }) {
+  const height = final ? MOUTH : JOIN;
+  const bend: Point[] = final
+    ? [
+        [50, -3],
+        [57, 32],
+        [50, 66],
+        [50, height + 8],
+      ]
+    : [
+        [50, -3],
+        [38, height * 0.48],
+        [50, height + 3],
+      ];
+  // The ripple line fades out before the footer's water instead of being cut at its edge.
+  const ripple = final ? flow(bend.slice(0, 3)) : flow(bend);
   return (
-    <div aria-hidden data-testid="river-run" className="relative h-24 shrink-0">
+    <div
+      aria-hidden
+      data-testid="river-run"
+      className="pointer-events-none relative z-[1] shrink-0"
+      style={{ height }}
+    >
       <svg
-        viewBox="0 0 100 96"
+        viewBox={`0 0 100 ${height}`}
         preserveAspectRatio="none"
         className="absolute inset-0 size-full overflow-visible"
       >
-        <path
-          d="M50 -24 C50 6 65 12 65 28 C65 56 35 42 35 66 C35 84 50 84 50 120"
-          fill="none"
-          className="stroke-sky"
-          strokeWidth="46"
-          vectorEffect="non-scaling-stroke"
-          strokeLinecap="round"
-          opacity=".55"
-        />
-        <path
-          d="M50 -24 C50 6 65 12 65 28 C65 56 35 42 35 66 C35 84 50 84 50 120"
-          fill="none"
-          className="stroke-card"
-          strokeWidth="3"
-          vectorEffect="non-scaling-stroke"
-          strokeLinecap="round"
-          opacity=".9"
-        />
+        <RiverStroke d={flow(bend)} ripple={ripple} />
       </svg>
       {!final && (
-        <svg viewBox="0 0 48 64" className="absolute left-[65%] top-3 w-9">
+        <svg viewBox="0 0 48 64" className="absolute left-[60%] top-7 w-9">
           <path
             d="M24 6v51M13 59h22"
             className="stroke-river-deep"

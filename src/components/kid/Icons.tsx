@@ -137,15 +137,59 @@ export function BoatIcon(props: IconProps) {
   );
 }
 
-/** Tab "আমার ঝুলি": a cloth bag. */
-export function BagIcon(props: IconProps) {
+/**
+ * A lit lantern (ফানুস) with a crescent and a small star inside. One drawing, two uses: the
+ * "আমার তারা" tab (one colour, lit only on the open tab) and the picture on the collection page.
+ */
+function LanternShapes({
+  glass,
+  light,
+}: {
+  glass: { className?: string; opacity?: string };
+  light?: string;
+}) {
+  return (
+    <>
+      <circle cx="12" cy="2.9" r="1.5" fill="none" stroke="currentColor" strokeWidth="1.4" />
+      <path d="M7.5 8c.3-2.2 2.1-3.7 4.5-3.7s4.2 1.500 4.500 3.700Z" />
+      <path
+        d="M7.2 8.6h9.6c1.5 1.9 2.2 3.7 2.2 5.4s-.7 3.5-2.2 5.4H7.2C5.7 17.5 5 15.7 5 14s.7-3.5 2.2-5.4Z"
+        {...glass}
+      />
+      <ellipse cx="12" cy="14" rx="5.4" ry="4.7" className="lantern-glow fill-dawn" />
+      <g className={light}>
+        <path
+          d="M14.5 3.2a9 9 0 1 0 6.3 12.9A7.5 7.5 0 0 1 14.5 3.2Z"
+          transform="translate(6.4 9.7) scale(.36)"
+        />
+        <path
+          d="M18.5 4.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7Z"
+          transform="translate(4.3 8) scale(.6)"
+        />
+      </g>
+      <rect x="7.6" y="19.8" width="8.8" height="2.2" rx="1.1" />
+    </>
+  );
+}
+
+/** Tab "আমার তারা": the lantern; its light glows softly on the open tab. */
+export function LanternIcon(props: IconProps) {
   return (
     <svg {...base} {...props}>
-      <path d="M8.2 8.5h7.6c2.6 2.3 4.2 5 4.2 7.7 0 3-2.3 4.8-8 4.8s-8-1.8-8-4.8c0-2.7 1.6-5.4 4.2-7.7Z" />
-      <path
-        d="M8.6 3.6c.9-.9 2.2-.6 3.4.2 1.2-.8 2.5-1.1 3.4-.2.7.7.3 2-.6 3.3H9.2C8.3 5.6 7.9 4.3 8.6 3.6Z"
-        opacity=".55"
-      />
+      <LanternShapes glass={{ opacity: ".3" }} />
+    </svg>
+  );
+}
+
+/** The same lantern in the app's colours, always lit: the picture of the star collection. */
+export function LanternPicture({ className, ...props }: IconProps) {
+  return (
+    <svg
+      {...base}
+      {...props}
+      className={["lantern-lit text-river", className].filter(Boolean).join(" ")}
+    >
+      <LanternShapes glass={{ className: "fill-card" }} light="fill-river-deep" />
     </svg>
   );
 }

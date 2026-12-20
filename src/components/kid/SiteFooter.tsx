@@ -14,13 +14,13 @@ export const POLICY_LINKS = [
 export function PolicyLinks({ className }: { className?: string }) {
   return (
     <nav aria-label="নীতিমালা ও যোগাযোগ" className={className}>
-      <ul className="flex flex-wrap items-center justify-center gap-x-4">
+      <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
         {POLICY_LINKS.map((link) => (
           <li key={link.to}>
             <Link
               to={link.to}
               className={cn(
-                "inline-flex min-h-12 items-center rounded-lg px-1 type-small underline underline-offset-4",
+                "inline-flex min-h-12 items-center rounded-lg px-1 font-semibold type-small underline underline-offset-4",
                 "focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-ring/40",
               )}
             >
