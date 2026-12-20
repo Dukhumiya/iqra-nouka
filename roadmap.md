@@ -2,6 +2,8 @@
 
 All ten games are built and playable. Open items wait on the owner or an alem:
 
+- [x] Updated all 17 human-character illustrations with white Islamic caps; the head-wiping demonstration keeps the cap removed beside the child. Inspected all source illustrations across ten games and all edited pictures; browser-checked all 20 illustrated wudu/namaz lesson displays. No female human figures are currently present.
+
 - [x] Unified Islamic correct-answer praise and letter explanations; tested all pick rounds and quizzes in the first letters/adab lessons, including a wrong letter and the exact Alif teaching explanation
 - [ ] Generate and activate 86 new explanation recordings after the ElevenLabs paid-account blocker is resolved. Expanded batch: 319 clips, 31,202 characters including gentle cues; exceeds the earlier 24,000-character safe budget, so obtain revised spending approval before generation. Missing explanation recordings safely use existing generic Islamic praise until ready.
 
