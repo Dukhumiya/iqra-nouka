@@ -25,7 +25,7 @@ function num(id: string): Num {
   return found;
 }
 
-const explain = (n: Num) => `এটি ${n.bn}। আরবিতে বলে ${n.name}।`;
+const explain = (n: Num) => `এটি ${n.word}। আরবিতে বলে ${n.name}।`;
 
 /** "কোনটি ৩?" — tap the right Arabic digit. */
 function pick(answer: string, ids: string[]): RawRound {
@@ -34,6 +34,7 @@ function pick(answer: string, ids: string[]): RawRound {
     type: "pick",
     id: answer,
     prompt: `কোনটি ${target.bn}?`,
+    say: `কোনটি ${target.word}?`,
     options: ids.map(num).map((n) => ({ label: n.bn, glyph: n.glyph })),
     answerIndex: ids.indexOf(answer),
     explain: explain(target),
@@ -45,6 +46,7 @@ function howMany(answer: string, ids: string[]) {
   const target = num(answer);
   return {
     question: "এটি কত?",
+    say: `এটি কত? ${ids.map((id) => num(id).word).join(", ")}?`,
     glyph: target.glyph,
     options: ids.map((id) => num(id).bn),
     answerIndex: ids.indexOf(answer),
@@ -57,6 +59,7 @@ function which(answer: string, ids: string[]) {
   const target = num(answer);
   return {
     question: `${target.word} কোনটি?`,
+    say: `${target.word} কোনটি?`,
     options: ids.map((id) => num(id).glyph),
     answerIndex: ids.indexOf(answer),
     explain: explain(target),
@@ -83,6 +86,7 @@ function lesson(
       title: `${n.bn} — ${n.name}`,
       glyph: n.glyph,
       text: `এটি ${n.bn}। আরবিতে লেখে ${n.arabic}, আর পড়ি «${n.name}»।`,
+      say: `${n.word}, ${n.name}। এটি ${n.word}। আরবিতে পড়ি ${n.name}।`,
     })),
     extras: [
       {

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { QuizQuestion } from "@/games/types";
 import { playNarration, stopNarration } from "@/lib/narration";
-import { correctFeedback, correctFeedbackAudio } from "@/lib/feedback";
+import { correctFeedback, correctFeedbackAudio, gentleFeedback, gentleFeedbackAudio } from "@/lib/feedback";
 import { toBn } from "@/lib/bangla";
 import { cn } from "@/lib/utils";
 import { BigButton } from "@/components/kid/BigButton";
@@ -24,7 +24,7 @@ export function Quiz({ questions, onDone }: { questions: QuizQuestion[]; onDone:
       setCorrectCount((c) => c + 1);
       playNarration(correctFeedbackAudio(question.explain, "quiz-right"));
     } else {
-      playNarration("quiz-gentle");
+      playNarration(gentleFeedbackAudio(question.explain, "quiz-gentle"));
     }
   }
 
@@ -78,7 +78,7 @@ export function Quiz({ questions, onDone }: { questions: QuizQuestion[]; onDone:
       <div aria-live="polite">
         {answered && (
           <p className={cn("rounded-2xl px-4 py-3 text-center text-lg font-semibold", wasRight ? "bg-leaf text-leaf-foreground" : "bg-sky text-sky-foreground")}>
-            {wasRight ? correctFeedback(question.explain).text : `কোনো সমস্যা নেই, চলো জেনে নিই। ${question.explain}`}
+            {wasRight ? correctFeedback(question.explain).text : gentleFeedback(question.explain).text}
           </p>
         )}
       </div>

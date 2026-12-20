@@ -4,12 +4,11 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { GAMES } from "@/games/registry";
 import { correctFeedback, correctFeedbackAudio } from "@/lib/feedback";
+import { narrationLines } from "../../scripts/narration-lines";
 import fixed from "../../scripts/narration.json";
 
 type Clip = { id: string; voice: string; sha256: string; duration: number };
 type Manifest = { expected: number; completed: number; voice: string; clips: Clip[] };
-// The Arabic-preparation games have no recorded narration yet; their listen buttons stay silent.
-const VOICED = GAMES.filter((game) => game.verified !== false);
 const manifest = () => JSON.parse(readFileSync(resolve("scripts/male-narration-manifest.json"), "utf8")) as Manifest;
 
 describe("bundled male Bangla narration", () => {
@@ -27,9 +26,10 @@ describe("bundled male Bangla narration", () => {
     }
   });
 
-  it("covers fixed narration and audio references across all ten games", () => {
+  it("covers fixed narration and audio references across all games", () => {
     const available = new Set(manifest().clips.map((clip) => clip.id));
     for (const id of Object.keys(fixed)) expect(available.has(id), id).toBe(true);
+    for (const id of Object.keys(narrationLines())) expect(available.has(id), id).toBe(true);
     function check(value: unknown): void {
       if (Array.isArray(value)) { value.forEach(check); return; }
       if (!value || typeof value !== "object") return;
@@ -38,13 +38,12 @@ describe("bundled male Bangla narration", () => {
         else check(item);
       }
     }
-    expect(VOICED).toHaveLength(10);
-    check(VOICED);
+    check(GAMES);
   });
 
   it("plays the complete Islamic teaching explanation for every correct answer", () => {
     const available = new Set(manifest().clips.map((clip) => clip.id));
-    for (const game of VOICED) for (const lesson of game.lessons) {
+    for (const game of GAMES) for (const lesson of game.lessons) {
       const explanations = lesson.quiz.map((question) => question.explain);
       for (const round of lesson.rounds) {
         if (round.type === "pick") explanations.push(round.explain);

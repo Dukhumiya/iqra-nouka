@@ -56,6 +56,7 @@ export const firstWordsLessons = [
       title: `${w.name} ${w.emoji}`,
       glyph: w.glyph,
       text: `এই শব্দটি পড়ি «${w.name}»। মানে ${w.meaning}।`,
+      say: `${w.name}। এই শব্দটি পড়ি ${w.name}। মানে ${w.meaning}।`,
     })),
     extras: [
       {

@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { correctFeedback, correctFeedbackAudio } from "@/lib/feedback";
+import { correctFeedback, correctFeedbackAudio, gentleFeedback } from "@/lib/feedback";
 import { PickRound } from "@/components/game/PickRound";
 import { Quiz } from "@/components/game/Quiz";
 import { findGame } from "@/games/registry";
@@ -49,5 +49,16 @@ describe("answer-specific teaching audio", () => {
     render(<Quiz questions={questions} onDone={vi.fn()} />);
     fireEvent.click(screen.getByRole("button", { name: new RegExp(`^${wrong}$`) }));
     expect(playNarration).toHaveBeenLastCalledWith("quiz-gentle");
+  });
+  it("explains a wrong answer in an Arabic-preparation quiz with its own kind recording", () => {
+    const questions = findGame("harakat")?.lessons[0]?.quiz;
+    const question = questions?.[0];
+    if (!questions || !question) throw new Error("Missing harakat quiz");
+    const wrong = question.options[(question.answerIndex + 1) % question.options.length];
+    if (!wrong) throw new Error("Missing wrong option");
+    render(<Quiz questions={questions} onDone={vi.fn()} />);
+    fireEvent.click(screen.getByRole("button", { name: new RegExp(`^${wrong}$`) }));
+    expect(playNarration).toHaveBeenLastCalledWith(gentleFeedback(question.explain).audio);
+    expect(screen.getByText(`কোনো সমস্যা নেই, চলো জেনে নিই। ${question.explain}`)).toBeTruthy();
   });
 });

@@ -17,26 +17,28 @@ function zoneIndex(zone: string): number {
   return index;
 }
 
-const explain = (glyph: string, zone: string) => `${glyph} হরফের আওয়াজ ${zone} থেকে ওঠে।`;
+// Explanations name the letter in Bangla, so the narrator never has to read Arabic script.
+const explain = (name: string, zone: string) => `${name} হরফের আওয়াজ ${zone} থেকে ওঠে।`;
 
-function pick(id: string, glyph: string, zone: string): RawRound {
+function pick(id: string, glyph: string, name: string, zone: string): RawRound {
   return {
     type: "pick",
     id,
     prompt: `${glyph} হরফের আওয়াজ কোথা থেকে ওঠে?`,
+    say: `${name} হরফের আওয়াজ কোথা থেকে ওঠে?`,
     options: ZONES,
     answerIndex: zoneIndex(zone),
-    explain: explain(glyph, zone),
+    explain: explain(name, zone),
   };
 }
 
-function ask(glyph: string, zone: string) {
+function ask(glyph: string, name: string, zone: string) {
   return {
     question: "এই হরফের আওয়াজ কোথা থেকে ওঠে?",
     glyph,
     options: NAMES,
     answerIndex: zoneIndex(zone),
-    explain: explain(glyph, zone),
+    explain: explain(name, zone),
   };
 }
 
@@ -58,18 +60,21 @@ export const makhrajLessons = [
         title: "গলার হরফ",
         glyph: "ع",
         text: "এই হরফগুলোর আওয়াজ গলা থেকে ওঠে: ء ه ع ح غ خ।",
+        say: "গলার হরফ। এই হরফগুলোর আওয়াজ গলা থেকে ওঠে: হামযা, ছোট হা, আইন, বড় হা, গাইন আর খা।",
       },
       {
         id: "lips",
         title: "ঠোঁটের হরফ",
         glyph: "ب",
         text: "এই হরফগুলোর আওয়াজ ঠোঁট থেকে ওঠে: ب م و।",
+        say: "ঠোঁটের হরফ। এই হরফগুলোর আওয়াজ ঠোঁট থেকে ওঠে: বা, মীম আর ওয়াও।",
       },
       {
         id: "tongue",
         title: "জিহ্বার হরফ",
         glyph: "ت",
         text: "অনেক হরফের আওয়াজ জিহ্বা থেকে ওঠে। যেমন: ت د ر ل ن। আরও আছে।",
+        say: "জিহ্বার হরফ। অনেক হরফের আওয়াজ জিহ্বা থেকে ওঠে। যেমন: তা, দাল, রা, লাম আর নূন। আরও আছে।",
       },
     ],
     extras: [
@@ -82,16 +87,16 @@ export const makhrajLessons = [
     ],
     playIntro: "হরফ দেখে বলো, আওয়াজটি কোন ঘর থেকে ওঠে: গলা, ঠোঁট, নাকি জিহ্বা?",
     rounds: [
-      pick("ba", "ب", "ঠোঁট"),
-      pick("ain", "ع", "গলা"),
-      pick("mim", "م", "ঠোঁট"),
-      pick("hha", "ح", "গলা"),
-      pick("ta", "ت", "জিহ্বা"),
+      pick("ba", "ب", "বা", "ঠোঁট"),
+      pick("ain", "ع", "আইন", "গলা"),
+      pick("mim", "م", "মীম", "ঠোঁট"),
+      pick("hha", "ح", "বড় হা", "গলা"),
+      pick("ta", "ت", "তা", "জিহ্বা"),
     ],
     quiz: [
-      ask("ه", "গলা"),
-      ask("و", "ঠোঁট"),
-      ask("د", "জিহ্বা"),
+      ask("ه", "ছোট হা", "গলা"),
+      ask("و", "ওয়াও", "ঠোঁট"),
+      ask("د", "দাল", "জিহ্বা"),
       {
         question: "সঠিক আওয়াজ কার কাছে শিখব?",
         options: ["ক্বারী বা শিক্ষক", "নিজে নিজে", "ছোট ভাইয়ের কাছে"],
