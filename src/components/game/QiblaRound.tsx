@@ -112,8 +112,14 @@ export function QiblaRound({
   const locked = status === "correct" || status === "shown";
   const spot = rim(round.target);
 
+  // Each turn button says what it does on its first tap only, then stays quiet while turning.
+  const told = useRef<{ [K in -1 | 1]?: true }>({});
   function turn(direction: -1 | 1) {
     if (locked) return;
+    if (!told.current[direction]) {
+      told.current[direction] = true;
+      playNarration(direction === -1 ? "turn-left" : "turn-right");
+    }
     setStatus("turning");
     setAngle((a) => a + direction * QIBLA_STEP);
   }

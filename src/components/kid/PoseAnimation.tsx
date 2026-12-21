@@ -6,7 +6,16 @@ import { cn } from "@/lib/utils";
 const FRAME_MS = 950;
 
 /** Shows a movement as a few pictures fading into each other, once, ending on the last pose. */
-export function PoseAnimation({ frames, alt }: { frames: string[]; alt: string }) {
+export function PoseAnimation({
+  frames,
+  alt,
+  onTap,
+}: {
+  frames: string[];
+  alt: string;
+  /** Tapping the picture (not the "again" button), e.g. to hear the step. */
+  onTap?: () => void;
+}) {
   const last = frames.length - 1;
   const [run, setRun] = useState(0);
   const [index, setIndex] = useState(0);
@@ -34,7 +43,11 @@ export function PoseAnimation({ frames, alt }: { frames: string[]; alt: string }
         aria-label={alt}
         data-testid="pose"
         data-frame={index}
-        className="relative aspect-square w-full max-w-72 overflow-hidden rounded-card"
+        onClick={onTap}
+        className={cn(
+          "relative aspect-square w-full max-w-72 overflow-hidden rounded-card",
+          onTap && "cursor-pointer transition-transform active:scale-[0.96]",
+        )}
       >
         {[...new Set(frames)].map((src) => (
           <img

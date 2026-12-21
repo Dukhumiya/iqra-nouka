@@ -9,12 +9,15 @@ export function Visual({
   alt = "",
   size,
   still = false,
+  onTap,
 }: {
   visual: VisualData;
   alt?: string;
   size: "lg" | "md" | "sm";
   /** Inside a button: the large letter is shown written, without its pen strokes and "again" button. */
   still?: boolean;
+  /** For the letter that writes itself, which holds its own button and so cannot sit inside one. */
+  onTap?: () => void;
 }) {
   if (visual.image) {
     return (
@@ -73,7 +76,7 @@ export function Visual({
     );
   }
   if (visual.glyph && size === "lg" && !still && hasStrokes(visual.glyph))
-    return <WriteGlyph glyph={visual.glyph} label={alt} />;
+    return <WriteGlyph glyph={visual.glyph} label={alt} {...(onTap ? { onTap } : {})} />;
   if (visual.glyph) {
     // Only a bare single letter fills the box; a letter with marks, a pair, a whole word or several words are drawn smaller so nothing is cut off.
     const letters = visual.glyph.replace(/[\u064B-\u0652\u0640]/g, "").length;

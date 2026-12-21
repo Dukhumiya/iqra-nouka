@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { PlayRound } from "@/games/types";
 import { shuffleCards } from "@/lib/freeplay";
 import { playNarration } from "@/lib/narration";
+import { speakWord } from "@/lib/word-clips";
 import { cn } from "@/lib/utils";
 import { Visual } from "@/components/kid/Visual";
 import { RoundDone, RoundPrompt } from "./RoundDone";
@@ -34,6 +35,7 @@ export function MatchRound({
     if (!card || found.includes(card.pair) || open.includes(key)) return;
     if (open.length === 2) {
       setOpen([key]);
+      speakWord(card.face.label);
       return;
     }
     const other = cards.find((item) => item.key === open[0]);
@@ -46,7 +48,9 @@ export function MatchRound({
       if (pair) playNarration(pair.audio, all ? () => playNarration(round.doneAudio) : undefined);
       return;
     }
+    // A card turned up on its own says what it is.
     setOpen((list) => [...list, key]);
+    speakWord(card.face.label);
   }
 
   const said = round.pairs.find((pair) => pair.id === last)?.say;

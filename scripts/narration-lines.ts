@@ -5,6 +5,7 @@ import fixed from "./narration.json";
 import { GAMES } from "../src/games/registry";
 import { CORRECT_PRAISE } from "../src/lib/feedback";
 import {
+  appWordLines,
   cleanLine,
   lessonFeedbackLines,
   lessonLines,
@@ -25,5 +26,6 @@ export function narrationLines(): Record<string, string> {
   }
   // The answer words a child taps to hear, one clip per word across all games.
   for (const game of GAMES) for (const lesson of game.lessons) lessonWordLines(lesson).forEach(add);
+  appWordLines(GAMES).forEach(add);
   return lines;
 }

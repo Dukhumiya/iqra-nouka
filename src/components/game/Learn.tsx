@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { ExtraCard, LessonStep } from "@/games/types";
-import { stopNarration } from "@/lib/narration";
+import { playNarration, stopNarration } from "@/lib/narration";
 import { toBn } from "@/lib/bangla";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/kid/Button";
@@ -10,6 +10,8 @@ import { ArrowIcon } from "@/components/kid/Icons";
 import { ListenButton } from "@/components/kid/ListenButton";
 import { CitationCard } from "@/components/kid/CitationCard";
 import { Visual } from "@/components/kid/Visual";
+import { hasStrokes } from "@/components/kid/WriteGlyph";
+import { ListenPicture } from "@/components/kid/ListenPicture";
 import { PoseAnimation } from "@/components/kid/PoseAnimation";
 import { Garden } from "@/components/kid/Garden";
 
@@ -50,10 +52,30 @@ export function Learn({
 
       {step && (
         <article className={cardClass("card", "flex flex-col items-center gap-3 text-center")}>
+          {/* The picture says the step's line when tapped (never the recitation). */}
           {step.frames ? (
-            <PoseAnimation key={step.id} frames={step.frames} alt={step.title} />
+            <PoseAnimation
+              key={step.id}
+              frames={step.frames}
+              alt={step.title}
+              onTap={() => playNarration(step.audio)}
+            />
+          ) : !step.image && step.glyph && hasStrokes(step.glyph) ? (
+            <Visual
+              key={step.id}
+              visual={step}
+              alt={step.title}
+              size="lg"
+              onTap={() => playNarration(step.audio)}
+            />
           ) : (
-            <Visual key={step.id} visual={step} alt={step.title} size="lg" />
+            <ListenPicture
+              key={step.id}
+              audio={step.audio}
+              className="flex max-w-full justify-center rounded-[2.5rem]"
+            >
+              <Visual visual={step} alt={step.title} size="lg" />
+            </ListenPicture>
           )}
           <div className="flex flex-wrap items-center justify-center gap-2">
             <Chip>ধাপ {toBn(index + 1)}</Chip>
@@ -84,12 +106,12 @@ export function Learn({
 
       {extra && (
         <article className={cardClass("card", "flex flex-col items-center gap-3 text-center")}>
-          <span
+          <ListenPicture
+            audio={extra.audio}
             className="flex size-28 items-center justify-center rounded-full bg-dawn-light text-6xl"
-            aria-hidden
           >
-            {extra.emoji}
-          </span>
+            <span aria-hidden>{extra.emoji}</span>
+          </ListenPicture>
           <h2 className="type-title text-[1.75rem] leading-snug">{extra.title}</h2>
           <p className="type-body text-xl">{extra.text}</p>
           {extra.tips && (

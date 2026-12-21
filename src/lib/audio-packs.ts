@@ -2,7 +2,12 @@
 import fixed from "../../scripts/narration.json";
 import { GAMES } from "@/games/registry";
 import type { GameMeta } from "@/games/types";
-import { lessonFeedbackLines, lessonLines, lessonWordTexts } from "@/lib/narration-lines";
+import {
+  appWordLines,
+  lessonFeedbackLines,
+  lessonLines,
+  lessonWordTexts,
+} from "@/lib/narration-lines";
 import { wordSoundId } from "@/lib/word-clips";
 
 type Lesson = GameMeta["lessons"][number];
@@ -44,7 +49,15 @@ export function clipsForGames(games: GameMeta[]): string[] {
 }
 
 const inGames = new Set(clipsForGames(GAMES));
-/** Shared by every screen: Noor's greeting, the praise and gentle lines, the score line. */
-export const CORE_CLIPS: string[] = Object.keys(fixed).filter((id) => !inGames.has(id));
+/**
+ * Shared by every screen: Noor's greeting, the praise and gentle lines, the score line, and the
+ * app's own words (tabs, colours, arrows, the game names on the map).
+ */
+export const CORE_CLIPS: string[] = [
+  ...new Set([
+    ...Object.keys(fixed).filter((id) => !inGames.has(id)),
+    ...appWordLines(GAMES).map(([id]) => id),
+  ]),
+];
 
 export const ALL_CLIPS: string[] = [...new Set([...CORE_CLIPS, ...inGames])];

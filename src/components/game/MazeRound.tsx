@@ -11,16 +11,33 @@ import {
   type Direction,
 } from "@/lib/freeplay";
 import { playNarration } from "@/lib/narration";
+import { ARROW_LABELS } from "@/lib/app-words";
+import { speakWord } from "@/lib/word-clips";
 import { cn } from "@/lib/utils";
 import { RoundDone, RoundPrompt } from "./RoundDone";
 
 type MazeData = Extract<PlayRound, { type: "maze" }>;
 
 const ARROWS: { direction: Direction; label: string; turn: string; place: string }[] = [
-  { direction: "up", label: "উপরে", turn: "", place: "col-start-2" },
-  { direction: "left", label: "বাঁয়ে", turn: "-rotate-90", place: "col-start-1 row-start-2" },
-  { direction: "down", label: "নিচে", turn: "rotate-180", place: "col-start-2 row-start-2" },
-  { direction: "right", label: "ডানে", turn: "rotate-90", place: "col-start-3 row-start-2" },
+  { direction: "up", label: ARROW_LABELS.up, turn: "", place: "col-start-2" },
+  {
+    direction: "left",
+    label: ARROW_LABELS.left,
+    turn: "-rotate-90",
+    place: "col-start-1 row-start-2",
+  },
+  {
+    direction: "down",
+    label: ARROW_LABELS.down,
+    turn: "rotate-180",
+    place: "col-start-2 row-start-2",
+  },
+  {
+    direction: "right",
+    label: ARROW_LABELS.right,
+    turn: "rotate-90",
+    place: "col-start-3 row-start-2",
+  },
 ];
 const KEYS: Record<string, Direction> = {
   ArrowUp: "up",
@@ -168,7 +185,11 @@ export function MazeRound({
               key={arrow.direction}
               type="button"
               aria-label={arrow.label}
-              onClick={() => step(arrow.direction)}
+              onClick={() => {
+                // The arrow says its name; reaching the landing replaces it with the closing line.
+                speakWord(arrow.label);
+                step(arrow.direction);
+              }}
               className={cn(
                 "chunky flex size-16 items-center justify-center rounded-button bg-river text-primary-foreground [--ledge:var(--river-deep)] focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-ring/40",
                 arrow.place,

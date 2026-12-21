@@ -2,6 +2,7 @@
 // scripts/narration-lines.ts (the text that is recorded) and src/lib/audio-packs.ts (the clip ids).
 import type { GameMeta } from "@/games/types";
 import { correctFeedback, gentleFeedback } from "@/lib/feedback";
+import { APP_WORDS } from "@/lib/app-words";
 import { canVoiceWord, spokenWord, wordClipId } from "@/lib/word-clips";
 
 export type Line = [id: string, text: string];
@@ -86,19 +87,38 @@ export function lessonLines(lesson: Lesson): Line[] {
   return lines;
 }
 
-/** Every answer a child can tap in one lesson: its quiz options and the names on its pick cards. */
+/**
+ * Every word a child can tap in one lesson: quiz options, the names on pick, sort, match and
+ * empty find cards, and the name of the lesson's reward.
+ */
 export function lessonWordTexts(lesson: Lesson): string[] {
   const texts = new Set<string>();
   for (const question of lesson.quiz) for (const option of question.options) texts.add(option);
-  for (const round of lesson.rounds)
+  for (const round of lesson.rounds) {
     if (round.type === "pick") for (const option of round.options) texts.add(option.label);
+    if (round.type === "sort")
+      for (const step of lesson.steps) if (round.stepIds.includes(step.id)) texts.add(step.title);
+    if (round.type === "match")
+      for (const pair of round.pairs) texts.add(pair.a.label).add(pair.b.label);
+    if (round.type === "find")
+      for (const tile of round.tiles) if (!tile.hidden) texts.add(tile.cover.label);
+  }
+  if (lesson.reward) texts.add(lesson.reward.label);
   return [...texts];
 }
 
-/** One spoken word per answer the narrator may say; the same word is the same clip in every game. */
-export function lessonWordLines(lesson: Lesson): Line[] {
+const wordLines = (texts: Iterable<string>): Line[] => {
   const lines = new Map<string, string>();
-  for (const text of lessonWordTexts(lesson))
-    if (canVoiceWord(text)) lines.set(wordClipId(text), spokenWord(text));
+  for (const text of texts) if (canVoiceWord(text)) lines.set(wordClipId(text), spokenWord(text));
   return [...lines];
+};
+
+/** One spoken word per text the narrator may say; the same word is the same clip in every game. */
+export function lessonWordLines(lesson: Lesson): Line[] {
+  return wordLines(lessonWordTexts(lesson));
+}
+
+/** The words of the app itself (tabs, colours, arrows) and every game's name on the map. */
+export function appWordLines(games: readonly GameMeta[]): Line[] {
+  return wordLines([...APP_WORDS, ...games.map((game) => game.title)]);
 }

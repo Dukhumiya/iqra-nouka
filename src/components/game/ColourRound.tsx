@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { PlayRound } from "@/games/types";
 import { BLANK, PALETTE, PATTERNS } from "@/games/patterns";
 import { playNarration } from "@/lib/narration";
+import { speakWord } from "@/lib/word-clips";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/kid/Button";
 import { RoundDone, RoundPrompt } from "./RoundDone";
@@ -67,7 +68,10 @@ export function ColourRound({
                   data-testid="palette"
                   aria-label={colour.name}
                   aria-pressed={chosen === colour.hex}
-                  onClick={() => setChosen(colour.hex)}
+                  onClick={() => {
+                    setChosen(colour.hex);
+                    speakWord(colour.name);
+                  }}
                   className="flex min-w-16 flex-col items-center gap-1 rounded-2xl p-1 type-small font-bold focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-ring/40"
                 >
                   <span

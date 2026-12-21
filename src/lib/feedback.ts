@@ -1,4 +1,8 @@
 import availableClips from "./feedback-clips.json";
+import fixed from "../../scripts/narration.json";
+
+/** Shown and spoken (clip "real-show") when the child goes to show the parents: one source for both. */
+export const REAL_SHOW = fixed["real-show"];
 
 export const CORRECT_PRAISE = "মাশাআল্লাহ! একদম ঠিক হয়েছে।";
 

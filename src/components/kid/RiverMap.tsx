@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { speakWord } from "@/lib/word-clips";
 import noor from "@/assets/noor.webp";
 import type { GameMeta } from "@/games/types";
 import type { Progress } from "@/lib/progress";
@@ -192,6 +193,7 @@ export function Island({
                 <Link
                   to="/games/$gameId"
                   params={{ gameId: game.id }}
+                  onClick={() => speakWord(game.title)}
                   className={cn(
                     row,
                     "rounded-card focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-ring/40",

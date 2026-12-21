@@ -20,6 +20,7 @@ import { CSS } from "@dnd-kit/utilities";
 import type { LessonStep } from "@/games/types";
 import { MAX_SORT_TRIES, misplaced } from "@/lib/scoring";
 import { playNarration } from "@/lib/narration";
+import { speakWord } from "@/lib/word-clips";
 import { CORRECT_PRAISE } from "@/lib/feedback";
 import { toBn } from "@/lib/bangla";
 import { cn } from "@/lib/utils";
@@ -80,6 +81,8 @@ function SortCard({
       <div
         {...attributes}
         {...listeners}
+        data-testid="sort-body"
+        onClick={() => speakWord(step.title)}
         className={cn(
           "flex min-h-16 min-w-0 flex-1 items-center gap-3 rounded-button",
           !locked && "cursor-grab active:cursor-grabbing",

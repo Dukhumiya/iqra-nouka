@@ -12,6 +12,8 @@ import { collectionOf } from "@/lib/collection";
 import { OG_IMAGE, seo } from "@/lib/seo";
 import { pageTitle } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { speakWord } from "@/lib/word-clips";
+import { pictureTap } from "@/components/kid/ListenPicture";
 
 const TITLE = pageTitle("আমার তারা");
 const DESCRIPTION = "প্রতিটি খেলা শেষ করলে একটি স্টিকার আর তারা জমে তোমার তারার সংগ্রহে।";
@@ -71,9 +73,21 @@ function CollectionPage() {
             )}
             <Card
               data-category-theme={categoryFor(game).theme}
-              className="category-card-line flex h-full flex-col items-center gap-2 p-4 text-center"
+              className={cn(
+                "category-card-line flex h-full cursor-pointer flex-col items-center gap-2 p-4 text-center",
+                pictureTap,
+              )}
               data-testid="sticker"
               data-earned={stars > 0}
+              role="button"
+              tabIndex={0}
+              onClick={() => speakWord(game.title)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  speakWord(game.title);
+                }
+              }}
             >
               <span
                 className={cn(

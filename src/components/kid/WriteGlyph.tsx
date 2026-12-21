@@ -14,7 +14,16 @@ export function hasStrokes(glyph: string): boolean {
 }
 
 /** An Arabic letter that writes itself stroke by stroke, dots last, and can be written again. */
-export function WriteGlyph({ glyph, label }: { glyph: string; label: string }) {
+export function WriteGlyph({
+  glyph,
+  label,
+  onTap,
+}: {
+  glyph: string;
+  label: string;
+  /** Tapping the letter (not the "again" button), e.g. to hear the step. */
+  onTap?: () => void;
+}) {
   const id = useId().replace(/[^a-zA-Z0-9]/g, "");
   const [run, setRun] = useState(0);
   const letter = STROKES[glyph];
@@ -29,7 +38,13 @@ export function WriteGlyph({ glyph, label }: { glyph: string; label: string }) {
   });
   return (
     <span className="flex flex-col items-center gap-2">
-      <span className="flex size-52 items-center justify-center rounded-[2.5rem] bg-river-light text-river-deep">
+      <span
+        onClick={onTap}
+        className={
+          "flex size-52 items-center justify-center rounded-[2.5rem] bg-river-light text-river-deep" +
+          (onTap ? " cursor-pointer transition-transform active:scale-[0.96]" : "")
+        }
+      >
         <svg
           key={run}
           viewBox={`${x} ${y} ${side} ${side}`}

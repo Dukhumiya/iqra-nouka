@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { speakWord } from "@/lib/word-clips";
 import { GameIcon, gameTone } from "@/components/kid/GameIcon";
 import { ArrowIcon } from "@/components/kid/Icons";
 import { PolicyLinks } from "@/components/kid/SiteFooter";
@@ -59,6 +60,7 @@ function ListenPage() {
               <Link
                 to="/games/$gameId"
                 params={{ gameId: game.id }}
+                onClick={() => speakWord(game.title)}
                 className="chunky grid min-h-28 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 rounded-card bg-card p-4 text-ink [--ledge:var(--dusk-light)] focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-dawn"
               >
                 <span

@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { PlayRound } from "@/games/types";
 import { toBn } from "@/lib/bangla";
 import { playNarration } from "@/lib/narration";
+import { speakWord } from "@/lib/word-clips";
 import { cn } from "@/lib/utils";
 import { Visual } from "@/components/kid/Visual";
 import { RoundDone, RoundPrompt } from "./RoundDone";
@@ -28,7 +29,11 @@ export function FindRound({
     const tile = round.tiles.find((item) => item.id === id);
     if (!tile || finished || open.includes(id)) return;
     setOpen((list) => [...list, id]);
-    if (!tile.hidden) return;
+    if (!tile.hidden) {
+      // Nothing here: the cover says its own name.
+      speakWord(tile.cover.label);
+      return;
+    }
     setLast(id);
     const all = foundCount + 1 === hidden.length;
     playNarration(tile.hidden.audio, all ? () => playNarration(round.doneAudio) : undefined);

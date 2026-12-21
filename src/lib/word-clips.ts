@@ -18,6 +18,12 @@ export const NO_AI_VOICE: ReadonlySet<string> = new Set([
   "সুবহানা রাব্বিয়াল আ'লা",
   "সুবহানা রাব্বিয়াল আযীম",
   "লা হাওলা ওয়ালা কুওয়াতা ইল্লা বিল্লাহ",
+  // The adhan's phrases and the kalima: a qari or muezzin will record them.
+  "আশহাদু আল লা ইলাহা ইল্লাল্লাহ",
+  "আশহাদু আন্না মুহাম্মাদার রাসুলুল্লাহ",
+  "হাইয়া আলাস সালাহ",
+  "হাইয়া আলাল ফালাহ",
+  "লা ইলাহা ইল্লাল্লাহ",
 ]);
 
 /** Where a qari's recording says exactly that wording, the option plays it instead of staying silent. */
@@ -98,7 +104,8 @@ export function spokenWord(text: string): string {
     text
       .replace(/[০-৯]{2,}/g, (n) => NUMBERS[n] ?? n)
       .replace(/৳\s*(\S+)/g, "$1 টাকা")
-      .replace(/\s*—\s*/g, ", "),
+      .replace(/\s*—\s*/g, ", ")
+      .replace(/(?<![০-৯])\s*:\s*/g, ", "),
   );
 }
 

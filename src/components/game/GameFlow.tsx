@@ -9,7 +9,9 @@ import { breakDue } from "@/lib/break";
 import { starsFor } from "@/lib/progress";
 import { readSettings } from "@/lib/settings";
 import { maxScore, roundPoints } from "@/lib/scoring";
-import { stopNarration } from "@/lib/narration";
+import { playNarration, playSequence, stopNarration } from "@/lib/narration";
+import { REAL_SHOW } from "@/lib/feedback";
+import { wordSoundId } from "@/lib/word-clips";
 import { saveGameQuietly } from "@/lib/audio-save";
 import { toBn } from "@/lib/bangla";
 import { cn } from "@/lib/utils";
@@ -17,7 +19,8 @@ import { Button, buttonClass } from "@/components/kid/Button";
 import { Card } from "@/components/kid/Card";
 import { Chip } from "@/components/kid/Chip";
 import { GameIcon, gameTone } from "@/components/kid/GameIcon";
-import { CloseIcon } from "@/components/kid/Icons";
+import { CloseIcon, StarIcon } from "@/components/kid/Icons";
+import { ListenPicture, pictureTap } from "@/components/kid/ListenPicture";
 import { ListenButton } from "@/components/kid/ListenButton";
 import { Noor } from "@/components/kid/Noor";
 import { ProgressBeads } from "@/components/kid/ProgressBeads";
@@ -88,6 +91,16 @@ export function GameFlow({ game }: { game: GameMeta }) {
     }
   }
 
+  // The reward row says how many have been earned and what they are: "দুইটি", "নামের তারা".
+  function sayReward(label: string) {
+    const word = wordSoundId(label);
+    const clips = [
+      ...(roundIndex >= 1 && roundIndex <= 10 ? [`count-${roundIndex}`] : []),
+      ...(word ? [word] : []),
+    ];
+    playSequence(clips, () => {});
+  }
+
   // Asked only when one screen has ended and the next has not begun, never in the middle of one.
   function suggestBreak() {
     if (breakDue(readSettings().breakMinutes)) setResting(true);
@@ -132,16 +145,18 @@ export function GameFlow({ game }: { game: GameMeta }) {
 
       {stage === "start" && (
         <section className="flex flex-1 flex-col items-center gap-4 text-center">
-          <Scene game={game.id} className="w-full max-w-64 rounded-card shadow-soft">
-            <img
-              src={content.intro.image}
-              alt=""
-              width={640}
-              height={640}
-              fetchPriority="high"
-              className="aspect-square w-full object-cover"
-            />
-          </Scene>
+          <ListenPicture audio={content.intro.audio} className="w-full max-w-64 rounded-card">
+            <Scene game={game.id} className="w-full rounded-card shadow-soft">
+              <img
+                src={content.intro.image}
+                alt=""
+                width={640}
+                height={640}
+                fetchPriority="high"
+                className="aspect-square w-full object-cover"
+              />
+            </Scene>
+          </ListenPicture>
           <h1 className="type-display leading-snug">{game.title}</h1>
           {game.lessons.length > 1 && content.lessonTitle && (
             <Chip className="type-body font-bold">
@@ -178,16 +193,25 @@ export function GameFlow({ game }: { game: GameMeta }) {
             <ListenButton audio={content.playIntro.audio} label="শুনি" tone="card" />
           </Card>
           {content.reward && (
-            <p
-              className="rounded-card bg-card px-4 py-3 text-center text-xl font-bold shadow-soft"
+            <button
+              type="button"
+              onClick={() => sayReward(content.reward?.label ?? "")}
+              className={cn(
+                "flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-card bg-card px-4 py-3 text-center text-xl font-bold shadow-soft",
+                pictureTap,
+              )}
               data-testid="reward"
             >
-              {content.reward.label}:{" "}
-              <span aria-hidden>
-                {roundIndex === 0 ? "…" : content.reward.emoji.repeat(roundIndex)}
+              {content.reward.label}:
+              <span aria-hidden className="flex flex-wrap items-center justify-center gap-0.5">
+                {roundIndex === 0
+                  ? "…"
+                  : Array.from({ length: roundIndex }, (_, i) => (
+                      <StarIcon key={i} className="size-6 text-dawn-deep" />
+                    ))}
               </span>
               <span className="sr-only">{toBn(roundIndex)}টি</span>
-            </p>
+            </button>
           )}
           {round.type === "sort" && (
             <SortRound
@@ -238,7 +262,14 @@ export function GameFlow({ game }: { game: GameMeta }) {
       {/* The reward: stars light up one by one and the lantern glows. Soft light, nothing flashes. */}
       {stage === "score" && result && (
         <section className="flex flex-1 flex-col items-center gap-4 text-center">
-          <Stars count={result.stars} size="lg" animate />
+          <button
+            type="button"
+            data-testid="score-stars"
+            onClick={() => playNarration(`stars-${Math.max(0, Math.min(3, result.stars))}`)}
+            className={cn("rounded-card", pictureTap)}
+          >
+            <Stars count={result.stars} size="lg" animate />
+          </button>
           <div className="relative">
             <span
               aria-hidden
@@ -265,23 +296,20 @@ export function GameFlow({ game }: { game: GameMeta }) {
             tone="dawn-light"
             className="flex flex-1 flex-col items-center justify-center gap-5 px-6 py-8 text-center"
           >
-            <span
+            <ListenPicture
+              audio={content.realLife.audio}
               className={cn(
                 "flex size-36 items-center justify-center rounded-full border-4 border-card",
                 gameTone(game.id),
               )}
             >
               <GameIcon id={game.id} className="size-24" />
-            </span>
+            </ListenPicture>
             <h1 className="type-title">এখন বাস্তবে করো</h1>
             <p className="type-title leading-relaxed text-ink">{content.realLife.text}</p>
             <ListenButton audio={content.realLife.audio} label="শুনি" tone="card" />
             <div aria-live="polite">
-              {showing && (
-                <p className="type-body font-semibold">
-                  মাশাআল্লাহ! এবার ফোনটা রেখে আব্বু-আম্মুকে করে দেখাও।
-                </p>
-              )}
+              {showing && <p className="type-body font-semibold">{REAL_SHOW}</p>}
             </div>
           </Card>
           {showing ? (
@@ -289,7 +317,14 @@ export function GameFlow({ game }: { game: GameMeta }) {
               নদীতে ফিরি
             </Link>
           ) : (
-            <Button onClick={() => setShowing(true)}>আব্বু-আম্মুকে দেখাব</Button>
+            <Button
+              onClick={() => {
+                setShowing(true);
+                playNarration("real-show");
+              }}
+            >
+              আব্বু-আম্মুকে দেখাব
+            </Button>
           )}
         </section>
       )}
