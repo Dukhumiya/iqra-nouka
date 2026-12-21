@@ -1,9 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useRef } from "react";
 import { buttonClass } from "@/components/kid/Button";
 import { Card } from "@/components/kid/Card";
 import { ListenButton } from "@/components/kid/ListenButton";
 import { Noor } from "@/components/kid/Noor";
 import { Island, RiverJoin } from "@/components/kid/RiverMap";
+import { RiverTide } from "@/components/kid/RiverTide";
 import { PolicyLinks } from "@/components/kid/SiteFooter";
 import { GAMES, lessonFor, todaysGame } from "@/games/registry";
 import { useProgress } from "@/hooks/use-progress";
@@ -12,6 +14,8 @@ import { OG_IMAGE, seo } from "@/lib/seo";
 import { HOME_OG_TITLE, HOME_TITLE, SITE } from "@/lib/site";
 
 const TITLE = HOME_TITLE;
+/** The three promises at the foot of the home page. */
+const PROMISES = ["বিজ্ঞাপন নেই", "বাদ্যযন্ত্র নেই", "স্কোর শুধু এই ডিভাইসে"];
 const DESCRIPTION = SITE.descriptionBn;
 
 /** What search engines are told about the app. Facts only: no ratings, reviews or endorsements. */
@@ -50,6 +54,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  const mouth = useRef<HTMLElement>(null);
   const { progress, today } = useProgress();
   const playsById = Object.fromEntries(
     Object.entries(progress.games).map(([id, record]) => [id, record.plays]),
@@ -143,6 +148,7 @@ function Index() {
 
       {/* The mouth of the river: one wide water across the page, running down to the tab bar. */}
       <footer
+        ref={mouth}
         data-testid="river-mouth"
         className="river-mouth relative px-4 pb-[calc(6.5rem+env(safe-area-inset-bottom))] pt-2 text-center text-ink"
       >
@@ -161,12 +167,20 @@ function Index() {
         >
           <path d="M87 0h46c0 20 37 32 87 36H0C50 32 87 20 87 0Z" />
         </svg>
-        <div className="mx-auto flex w-full max-w-md flex-col items-center gap-2">
-          <p className="type-small font-semibold">
-            বিজ্ঞাপন নেই · বাদ্যযন্ত্র নেই · স্কোর শুধু এই ডিভাইসে
-          </p>
+        <div className="tide-sink mx-auto flex w-full max-w-md flex-col items-center gap-2">
+          <ul className="flex flex-wrap justify-center gap-2">
+            {PROMISES.map((promise) => (
+              <li
+                key={promise}
+                className="rounded-chip bg-card/70 px-3 py-1 type-small font-semibold"
+              >
+                {promise}
+              </li>
+            ))}
+          </ul>
           <PolicyLinks />
         </div>
+        <RiverTide mouth={mouth} />
       </footer>
     </div>
   );

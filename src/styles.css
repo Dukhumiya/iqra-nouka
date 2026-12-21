@@ -428,6 +428,47 @@
 /* The lantern's light: lit on the open tab and on the collection card, dark otherwise. */
 .lantern-glow { opacity: 0; }
 [aria-current="page"] .lantern-glow, .lantern-lit .lantern-glow { animation: lantern-glow 3.2s ease-in-out infinite; opacity: 0.7; }
+/*
+ * The tide in the river mouth, once per page load: water rolls in (1.4s), the boat sails across
+ * (2.8s), the water goes out (1.4s). RiverTide.tsx only changes data-step; the movement is here.
+ */
+.tide-sink { transition: opacity 600ms ease, transform 600ms ease; }
+[data-tide] .tide-sink { opacity: 0.15; transform: translateY(6px); }
+.tide-layer { transform: translateY(-100%); animation: tide-in 1.4s ease-out both; }
+[data-step="out"] .tide-layer { animation: tide-out 1.4s ease-in both; }
+.tide-back { background: color-mix(in oklab, var(--sky) 70%, white); fill: color-mix(in oklab, var(--sky) 70%, white); }
+.tide-front { background: var(--water); fill: var(--water); opacity: 0.92; }
+.tide-roll { animation: tide-roll 6s linear infinite; }
+.tide-back .tide-roll { animation-duration: 9s; }
+.tide-sail { transform: translateX(-20%); }
+[data-step="boat"] .tide-sail, [data-step="out"] .tide-sail { animation: tide-sail 2.8s linear both; }
+.tide-bob { animation: tide-bob 1.4s ease-in-out infinite; }
+.tide-wake { opacity: 0; animation: tide-wake 0.9s ease-out infinite; }
+@keyframes tide-in {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(0); }
+}
+@keyframes tide-out {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-100%); }
+}
+@keyframes tide-roll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes tide-sail {
+  0% { transform: translateX(-20%); }
+  100% { transform: translateX(120%); }
+}
+@keyframes tide-bob {
+  0%, 100% { transform: translateY(3px) rotate(-3deg); }
+  50% { transform: translateY(-3px) rotate(3deg); }
+}
+@keyframes tide-wake {
+  0% { transform: translateX(0); opacity: 0.8; }
+  100% { transform: translateX(-6px); opacity: 0; }
+}
+
 /* Glints on the water: short bright dashes far apart, drifting at the river's old pace. */
 .river-ripple { stroke-dasharray: 4 20; animation: river-ripple 3.75s linear infinite; }
 
