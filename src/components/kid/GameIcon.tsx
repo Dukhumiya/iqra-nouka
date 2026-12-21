@@ -118,7 +118,7 @@ function Ripple({
 
 const STAR = "M0-7l2 4.3 4.7.6-3.4 3.3.8 4.7L0 3.6l-4.1 2.3.8-4.7-3.4-3.3 4.7-.6Z";
 
-const SPARKLE = "M0-7l1.8 5.2L7 0 1.8 1.8 0 7l-1.8-5.2L-7 0l5.2-1.8Z";
+export const SPARKLE = "M0-7l1.8 5.2L7 0 1.8 1.8 0 7l-1.8-5.2L-7 0l5.2-1.8Z";
 
 const ICONS: Record<string, { tone: string; art: ReactNode }> = {
   "memory-cards": {

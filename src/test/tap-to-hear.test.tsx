@@ -29,12 +29,14 @@ vi.mock("@tanstack/react-router", async (original) => ({
     children,
     params: _params,
     activeOptions: _activeOptions,
+    activeProps: _activeProps,
     ...rest
   }: AnchorHTMLAttributes<HTMLAnchorElement> & {
     to: string;
     children?: ReactNode;
     params?: unknown;
     activeOptions?: unknown;
+    activeProps?: unknown;
   }) => (
     <a
       href={to}
