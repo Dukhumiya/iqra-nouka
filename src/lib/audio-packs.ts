@@ -2,7 +2,8 @@
 import fixed from "../../scripts/narration.json";
 import { GAMES } from "@/games/registry";
 import type { GameMeta } from "@/games/types";
-import { lessonFeedbackLines, lessonLines } from "@/lib/narration-lines";
+import { lessonFeedbackLines, lessonLines, lessonWordTexts } from "@/lib/narration-lines";
+import { wordSoundId } from "@/lib/word-clips";
 
 type Lesson = GameMeta["lessons"][number];
 
@@ -23,6 +24,11 @@ function addLesson(game: GameMeta, lesson: Lesson, out: Set<string>): void {
   for (const [id] of lessonLines(lesson)) out.add(id);
   clipFields(lesson, out);
   for (const [id] of lessonFeedbackLines(game, lesson)) out.add(id);
+  // The answer words (or a qari's recording of that wording), so tapping an option works offline.
+  for (const text of lessonWordTexts(lesson)) {
+    const id = wordSoundId(text);
+    if (id) out.add(id);
+  }
 }
 
 /** Every clip one game can play, its first lesson first. */

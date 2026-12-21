@@ -2,6 +2,7 @@
 // scripts/narration-lines.ts (the text that is recorded) and src/lib/audio-packs.ts (the clip ids).
 import type { GameMeta } from "@/games/types";
 import { correctFeedback, gentleFeedback } from "@/lib/feedback";
+import { canVoiceWord, spokenWord, wordClipId } from "@/lib/word-clips";
 
 export type Line = [id: string, text: string];
 
@@ -83,4 +84,21 @@ export function lessonLines(lesson: Lesson): Line[] {
   for (const q of lesson.quiz) add(q.audio, q.say ?? `${q.question} ${choices(q.options)}`);
   add(lesson.realLife.audio, lesson.realLife.text);
   return lines;
+}
+
+/** Every answer a child can tap in one lesson: its quiz options and the names on its pick cards. */
+export function lessonWordTexts(lesson: Lesson): string[] {
+  const texts = new Set<string>();
+  for (const question of lesson.quiz) for (const option of question.options) texts.add(option);
+  for (const round of lesson.rounds)
+    if (round.type === "pick") for (const option of round.options) texts.add(option.label);
+  return [...texts];
+}
+
+/** One spoken word per answer the narrator may say; the same word is the same clip in every game. */
+export function lessonWordLines(lesson: Lesson): Line[] {
+  const lines = new Map<string, string>();
+  for (const text of lessonWordTexts(lesson))
+    if (canVoiceWord(text)) lines.set(wordClipId(text), spokenWord(text));
+  return [...lines];
 }

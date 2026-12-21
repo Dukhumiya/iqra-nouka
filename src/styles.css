@@ -443,6 +443,23 @@
 .cover-lift { animation: cover-lift 0.36s ease-out both; }
 .maze-hint { animation: ghat-glow 1.2s ease-in-out 2; }
 
+/* An answer card saying its word: three slow bars; a still speaker when motion is off. */
+@keyframes sound-bar {
+  0% { transform: scaleY(0.4); }
+  100% { transform: scaleY(1); }
+}
+.sound-wave { display: inline-flex; height: 1.25rem; align-items: flex-end; gap: 3px; }
+.sound-wave i { display: block; width: 4px; height: 100%; border-radius: 9999px; background: currentColor; transform-origin: bottom; animation: sound-bar 0.7s ease-in-out infinite alternate; }
+.sound-wave i:nth-child(2) { animation-delay: 0.2s; }
+.sound-wave i:nth-child(3) { animation-delay: 0.4s; }
+.sound-still { display: none; }
+/* A name that appears once the round is solved. */
+@keyframes label-fade {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+.label-fade { animation: label-fade 0.3s ease-out both; }
+
 /* Type scale: a child's screen never goes below body (18px). */
 @utility type-display {
   font-size: 2.125rem;
@@ -484,6 +501,8 @@
   .write-stroke {
     stroke-dashoffset: 0;
   }
+  .sound-wave { display: none; }
+  .sound-still { display: block; }
 }
 .calm-motion *, .calm-motion *::before, .calm-motion *::after {
   animation: none !important;
@@ -492,6 +511,8 @@
 .calm-motion .write-stroke {
   stroke-dashoffset: 0;
 }
+.calm-motion .sound-wave { display: none; }
+.calm-motion .sound-still { display: block; }
 
 /* Shared category families: colours live here, never in game content. */
 [data-category-theme="daily"] {

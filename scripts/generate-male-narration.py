@@ -1,5 +1,6 @@
 """Build-time CLI speech generation; never used by the children's app.
-Usage: python3 scripts/generate-male-narration.py <lines.json> <staging-dir>
+Usage: python3 scripts/generate-male-narration.py <lines.json> <staging-dir> [--words]
+--words is for the one-word answer clips (src/lib/word-clips.ts): same narrator, said alone.
 Each CLI invocation renders one clip. Resume completed clips without new charges.
 """
 import concurrent.futures
@@ -15,11 +16,15 @@ VOICE = 'bn-in-podcaster-1'
 STYLE = ('Speak in a gentle adult male Bengali voice, with clear standard Bengali pronunciation close to Bangladeshi Bangla. '
          'Slow, warm, patient and encouraging like a madrasa ustad teaching a young child. '
          'No advertising delivery, no music. Speak only the supplied Bengali words.')
+WORD_STYLE = STYLE + ' Say only this word or short phrase, clearly and slowly, warm, with no extra words.'
 CONFIG = {'speechConfig': {'languageCode': 'bn-IN', 'voiceConfig': {'voice': VOICE}}}
 MAX_MILLI_CREDITS = 4800
 
 
 def main():
+    global STYLE
+    if '--words' in sys.argv[3:]:
+        STYLE = WORD_STYLE
     lines = json.loads(Path(sys.argv[1]).read_text())
     out = Path(sys.argv[2])
     out.mkdir(parents=True, exist_ok=True)

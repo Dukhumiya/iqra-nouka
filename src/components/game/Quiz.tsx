@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { QuizQuestion } from "@/games/types";
 import { playNarration, stopNarration } from "@/lib/narration";
+import { speakWord } from "@/lib/word-clips";
 import {
   correctFeedback,
   correctFeedbackAudio,
@@ -14,8 +15,15 @@ import { Card } from "@/components/kid/Card";
 import { Chip } from "@/components/kid/Chip";
 import { CheckIcon } from "@/components/kid/Icons";
 import { ListenButton } from "@/components/kid/ListenButton";
+import { CorrectBadge, WordSound } from "./OptionMarks";
 
-/** The child picks an answer, then taps "যাচাই করি"; the explanation rises from the bottom. */
+/** Every answer fits two lines on a small phone: a long one is written a little smaller. */
+const labelSize = (option: string) => {
+  const length = [...option].length;
+  return length > 34 ? "text-lg font-bold" : length > 22 ? "text-xl font-bold" : "type-title";
+};
+
+/** A tapped answer says its word and is selected; "যাচাই করি" checks it and the explanation rises from the bottom. */
 export function Quiz({
   questions,
   onDone,
@@ -93,11 +101,14 @@ export function Quiz({
             <button
               key={option}
               type="button"
-              onClick={() => setPicked(i)}
+              onClick={() => {
+                setPicked(i);
+                speakWord(option);
+              }}
               disabled={answered}
               aria-pressed={!answered && picked === i}
               className={cn(
-                "chunky flex min-h-[72px] w-full items-center justify-center gap-2 rounded-button border-4 px-5 py-2 type-title leading-snug focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-ring/40",
+                "chunky relative flex min-h-[72px] w-full items-center justify-center rounded-button border-4 px-7 py-2 leading-snug focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-ring/40",
                 !answered && picked !== i && "border-sand-deep bg-card [--ledge:var(--sand-deep)]",
                 !answered &&
                   picked === i &&
@@ -112,14 +123,22 @@ export function Quiz({
                 answered && !isAnswer && i !== chosen && "border-sand-deep bg-card opacity-60",
               )}
             >
-              {option}
-              {answered && isAnswer && <CheckIcon className="size-7 shrink-0" />}
+              {/* The word stays in the exact centre; the tick and the speaker sit in the corners. */}
+              <span
+                data-testid="option-label"
+                className={cn("line-clamp-2 text-center text-balance", labelSize(option))}
+              >
+                {option}
+              </span>
+              {answered && isAnswer && <CorrectBadge />}
+              {!answered && <WordSound text={option} hint />}
             </button>
           );
         })}
       </div>
       {!answered && (
         <Button onClick={check} disabled={picked === null} className="mt-auto">
+          <CheckIcon aria-hidden className="size-7 shrink-0" />
           যাচাই করি
         </Button>
       )}

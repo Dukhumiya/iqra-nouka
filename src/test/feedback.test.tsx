@@ -5,6 +5,7 @@ import { PickRound } from "@/components/game/PickRound";
 import { Quiz } from "@/components/game/Quiz";
 import { findGame } from "@/games/registry";
 import { playNarration } from "@/lib/narration";
+import { wordClipId } from "@/lib/word-clips";
 
 vi.mock("@/lib/narration", () => ({
   playNarration: vi.fn(), stopNarration: vi.fn(),
@@ -35,9 +36,16 @@ describe("answer-specific teaching audio", () => {
     const wrong = buttons[(round.answerIndex + 1) % buttons.length];
     const right = buttons[round.answerIndex];
     if (!wrong || !right) throw new Error("Missing answer options");
+    // A letter card says its own name when checked; the nudge or the praise follows that clip.
+    const afterName = () => vi.mocked(playNarration).mock.lastCall?.[1]?.();
     fireEvent.click(wrong);
+    expect(playNarration).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "যাচাই করি" }));
+    afterName();
     expect(playNarration).toHaveBeenLastCalledWith("pick-retry");
     fireEvent.click(right);
+    fireEvent.click(screen.getByRole("button", { name: "যাচাই করি" }));
+    afterName();
     expect(playNarration).toHaveBeenLastCalledWith(correctFeedback(round.explain).audio);
   });
   it("keeps quiz corrections gentle instead of playing correct-answer praise", () => {
@@ -48,7 +56,7 @@ describe("answer-specific teaching audio", () => {
     if (!wrong) throw new Error("Missing wrong option");
     render(<Quiz questions={questions} onDone={vi.fn()} />);
     fireEvent.click(screen.getByRole("button", { name: new RegExp(`^${wrong}$`) }));
-    expect(playNarration).not.toHaveBeenCalled();
+    expect(playNarration).toHaveBeenLastCalledWith(wordClipId(wrong), undefined);
     fireEvent.click(screen.getByRole("button", { name: "যাচাই করি" }));
     expect(playNarration).toHaveBeenLastCalledWith("quiz-gentle");
   });

@@ -8,10 +8,13 @@ export function Visual({
   visual,
   alt = "",
   size,
+  still = false,
 }: {
   visual: VisualData;
   alt?: string;
   size: "lg" | "md" | "sm";
+  /** Inside a button: the large letter is shown written, without its pen strokes and "again" button. */
+  still?: boolean;
 }) {
   if (visual.image) {
     return (
@@ -69,7 +72,7 @@ export function Visual({
       </span>
     );
   }
-  if (visual.glyph && size === "lg" && hasStrokes(visual.glyph))
+  if (visual.glyph && size === "lg" && !still && hasStrokes(visual.glyph))
     return <WriteGlyph glyph={visual.glyph} label={alt} />;
   if (visual.glyph) {
     // Only a bare single letter fills the box; a letter with marks, a pair, a whole word or several words are drawn smaller so nothing is cut off.

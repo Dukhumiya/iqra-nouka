@@ -4,7 +4,12 @@
 import fixed from "./narration.json";
 import { GAMES } from "../src/games/registry";
 import { CORRECT_PRAISE } from "../src/lib/feedback";
-import { cleanLine, lessonFeedbackLines, lessonLines } from "../src/lib/narration-lines";
+import {
+  cleanLine,
+  lessonFeedbackLines,
+  lessonLines,
+  lessonWordLines,
+} from "../src/lib/narration-lines";
 
 export function narrationLines(): Record<string, string> {
   const lines: Record<string, string> = { ...fixed };
@@ -18,5 +23,7 @@ export function narrationLines(): Record<string, string> {
     if (game.id === "wudu") continue; // written by hand in narration.json
     for (const lesson of game.lessons) lessonLines(lesson).forEach(add);
   }
+  // The answer words a child taps to hear, one clip per word across all games.
+  for (const game of GAMES) for (const lesson of game.lessons) lessonWordLines(lesson).forEach(add);
   return lines;
 }
