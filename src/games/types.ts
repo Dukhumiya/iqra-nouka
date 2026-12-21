@@ -25,8 +25,6 @@ export type LessonStep = Visual & {
   /** Narration wording when it differs from title + text. */
   say?: string;
   citation?: Citation;
-  /** A real qari's recording (clip id under /audio). Never an AI voice. */
-  recitation?: string;
 };
 
 export type ExtraCard = {

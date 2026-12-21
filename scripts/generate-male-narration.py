@@ -1,6 +1,7 @@
 """Build-time CLI speech generation; never used by the children's app.
 Usage: python3 scripts/generate-male-narration.py <lines.json> <staging-dir> [--words]
 --words is for the one-word answer clips (src/lib/word-clips.ts): same narrator, said alone.
+--arabic is for the Arabic clips (src/lib/arabic-clips.ts, ids "ar-..."): the owner's chosen Arabic voice.
 Each CLI invocation renders one clip. Resume completed clips without new charges.
 """
 import concurrent.futures
@@ -19,17 +20,28 @@ STYLE = ('Speak in a gentle adult male Bengali voice, with clear standard Bengal
 WORD_STYLE = STYLE + ' Say only this word or short phrase, clearly and slowly, warm, with no extra words.'
 CONFIG = {'speechConfig': {'languageCode': 'bn-IN', 'voiceConfig': {'voice': VOICE}}}
 MAX_MILLI_CREDITS = 4800
+# The owner's chosen voice for every Arabic writing in the app (2026-12-21).
+ARABIC_VOICE = 'ar-001-tutor-2'
+ARABIC_STYLE = ('Read in clear classical Arabic (fusha), pronouncing every vowel mark exactly as written, '
+                'slowly, calmly and reverently, like a teacher of Quran reading for a young child. '
+                'No music. Say only the supplied Arabic text, with no extra words.')
 
 
 def main():
-    global STYLE
+    global STYLE, VOICE, CONFIG
     if '--words' in sys.argv[3:]:
         STYLE = WORD_STYLE
+    arabic = '--arabic' in sys.argv[3:]
+    if arabic:
+        VOICE, STYLE = ARABIC_VOICE, ARABIC_STYLE
+        CONFIG = {'speechConfig': {'languageCode': 'ar-001', 'voiceConfig': {'voice': VOICE}}}
     lines = json.loads(Path(sys.argv[1]).read_text())
     out = Path(sys.argv[2])
     out.mkdir(parents=True, exist_ok=True)
     if any(not key or '/' in key or '..' in key for key in lines):
-        raise SystemExit('Only local Bangla clip IDs allowed, never qari recordings')
+        raise SystemExit('Only local clip IDs allowed')
+    if any(key.startswith('ar-') != arabic for key in lines):
+        raise SystemExit('Arabic clips (ar-...) take --arabic; Bangla clips never do')
     lock = threading.Lock()
     stopped = threading.Event()
     spent = 0

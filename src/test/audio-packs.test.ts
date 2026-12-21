@@ -15,12 +15,13 @@ describe("voice packs for offline play", () => {
     const manifest = JSON.parse(
       readFileSync(resolve("scripts/male-narration-manifest.json"), "utf8"),
     ) as { clips: { id: string }[] };
-    const bundled = [
-      ...manifest.clips.map((clip) => clip.id),
-      ...readdirSync(resolve("public/audio/qari")).map(
-        (name) => `qari/${name.replace(/\.mp3$/, "")}`,
-      ),
-    ].sort();
+    const arabic = JSON.parse(
+      readFileSync(resolve("scripts/arabic-voice-manifest.json"), "utf8"),
+    ) as { clips: { id: string }[] };
+    const bundled = [...manifest.clips, ...arabic.clips].map((clip) => clip.id).sort();
+    expect(readdirSync(resolve("public/audio")).filter((name) => name.endsWith(".mp3"))).toHaveLength(
+      bundled.length,
+    );
     expect([...new Set([...CORE_CLIPS, ...GAMES.flatMap(clipsForGame)])].sort()).toEqual(bundled);
     expect([...ALL_CLIPS].sort()).toEqual(bundled);
   });
@@ -41,7 +42,7 @@ describe("voice packs for offline play", () => {
     const surah = GAMES.find((game) => game.id === "surah");
     expect(clipsForGame(wudu!)).toContain("wudu-step-1");
     expect(CORE_CLIPS).not.toContain("wudu-step-1");
-    expect(clipsForGame(surah!).some((id) => id.startsWith("qari/"))).toBe(true);
+    expect(clipsForGame(surah!).some((id) => id.startsWith("ar-"))).toBe(true);
     for (const game of GAMES) {
       const first = game.lessons[0]!;
       expect(clipsForGame(game)[0], game.id).toBe(first.intro.audio);

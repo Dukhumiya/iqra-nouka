@@ -1,5 +1,5 @@
 // "কুরআনের চেনা শব্দ" — eight words that appear in the Qur'an, each with the ayah where it is found.
-// Only the single word is shown, never a full ayah; no recitation clip is used.
+// Only the single word is shown, never a full ayah.
 // NOTE: wording, Bangla transliteration and sources must be reviewed by an alem/qari before publishing.
 import cover from "@/assets/covers/letters.webp";
 import { defineLesson, type RawRound } from "./define";

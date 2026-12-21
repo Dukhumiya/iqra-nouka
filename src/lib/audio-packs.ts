@@ -9,10 +9,11 @@ import {
   lessonWordTexts,
 } from "@/lib/narration-lines";
 import { wordSoundId } from "@/lib/word-clips";
+import { arabicLines } from "@/lib/arabic-clips";
 
 type Lesson = GameMeta["lessons"][number];
 
-/** Every "audio" (narrator) and "recitation" (qari) clip id written anywhere in the data. */
+/** Every "audio" (narrator) clip id written anywhere in the data. */
 function clipFields(value: unknown, out: Set<string>): void {
   if (Array.isArray(value)) {
     for (const item of value) clipFields(item, out);
@@ -20,7 +21,7 @@ function clipFields(value: unknown, out: Set<string>): void {
   }
   if (!value || typeof value !== "object") return;
   for (const [key, item] of Object.entries(value)) {
-    if ((key === "audio" || key === "recitation") && typeof item === "string") out.add(item);
+    if (key === "audio" && typeof item === "string") out.add(item);
     else clipFields(item, out);
   }
 }
@@ -29,11 +30,12 @@ function addLesson(game: GameMeta, lesson: Lesson, out: Set<string>): void {
   for (const [id] of lessonLines(lesson)) out.add(id);
   clipFields(lesson, out);
   for (const [id] of lessonFeedbackLines(game, lesson)) out.add(id);
-  // The answer words (or a qari's recording of that wording), so tapping an option works offline.
+  // The answer words and every Arabic writing, so tapping them works offline.
   for (const text of lessonWordTexts(lesson)) {
     const id = wordSoundId(text);
     if (id) out.add(id);
   }
+  for (const [id] of arabicLines(lesson)) out.add(id);
 }
 
 /** Every clip one game can play, its first lesson first. */

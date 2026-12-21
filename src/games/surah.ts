@@ -1,12 +1,12 @@
 // "ছোট সূরা মুখস্থ" — Al-Ikhlas and Al-Kawthar, ayah by ayah.
-// Arabic text: Qur'an (simple script). Recitation: recordings of Shaykh Mahmoud Khalil Al-Husary (muallim),
-// bundled in /public/audio/qari. No AI voice ever recites the Qur'an; the Bangla narration reads only the meaning.
+// Arabic text: Qur'an (simple script), said by the app's Arabic voice (src/lib/arabic-clips.ts) from the
+// citation card; the Bangla narration reads only the meaning.
 // NOTE: transliteration and meanings must be reviewed by an alem before publishing.
 import cover from "@/assets/covers/surah.webp";
 import { defineLesson, type RawLesson } from "./define";
 import type { Citation } from "./types";
 
-type Ayah = Citation & { id: string; file: string };
+type Ayah = Citation & { id: string };
 
 function surahLesson(key: string, name: string, about: string, ayat: Ayah[], quiz: RawLesson["quiz"]) {
   const first = ayat[0];
@@ -21,7 +21,7 @@ function surahLesson(key: string, name: string, about: string, ayat: Ayah[], qui
   return defineLesson(key, {
     lessonTitle: `সূরা ${name}`,
     intro: {
-      text: `আজ আমরা সূরা ${name} শিখব। ${about} প্রতিটি আয়াত কারী সাহেবের তিলাওয়াতে শুনব, তারপর সাথে সাথে পড়ব।`,
+      text: `আজ আমরা সূরা ${name} শিখব। ${about} প্রতিটি আয়াত আরবিতে শুনব, তারপর সাথে সাথে পড়ব।`,
       image: cover,
     },
     steps: [
@@ -31,7 +31,6 @@ function surahLesson(key: string, name: string, about: string, ayat: Ayah[], qui
         emoji: "🌙",
         text: "সূরা শুরু করার আগে আমরা বিসমিল্লাহ পড়ি।",
         say: "সূরা শুরু করার আগে আমরা বিসমিল্লাহ পড়ি। এর অর্থ: পরম করুণাময়, অতি দয়ালু আল্লাহর নামে। তিলাওয়াত শুনতে নিচের বোতামে চাপ দাও।",
-        recitation: "qari/001001",
         citation: {
           arabic: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
           transliteration: "বিসমিল্লাহির রাহমানির রাহীম।",
@@ -45,7 +44,6 @@ function surahLesson(key: string, name: string, about: string, ayat: Ayah[], qui
         emoji: "📖",
         text: `আয়াত ${["১", "২", "৩", "৪"][i] ?? ""}। তিলাওয়াত শোনো, তারপর ৩ বার নিজে পড়ো।`,
         say: `এই আয়াতের অর্থ: ${a.meaning} তিলাওয়াত শুনতে নিচের বোতামে চাপ দাও, তারপর তিনবার নিজে পড়ো।`,
-        recitation: `qari/${a.file}`,
         citation: { arabic: a.arabic, transliteration: a.transliteration, meaning: a.meaning, source: a.source },
       })),
     ],
@@ -71,16 +69,16 @@ function surahLesson(key: string, name: string, about: string, ayat: Ayah[], qui
 }
 
 const ikhlas: Ayah[] = [
-  { id: "a1", file: "112001", arabic: "قُلْ هُوَ اللَّهُ أَحَدٌ", transliteration: "কুল হুওয়াল্লাহু আহাদ।", meaning: "বলো, তিনি আল্লাহ, এক।", source: "সূরা আল-ইখলাস ১১২:১" },
-  { id: "a2", file: "112002", arabic: "اللَّهُ الصَّمَدُ", transliteration: "আল্লাহুস সামাদ।", meaning: "আল্লাহ কারো মুখাপেক্ষী নন, সবাই তাঁর মুখাপেক্ষী।", source: "সূরা আল-ইখলাস ১১২:২" },
-  { id: "a3", file: "112003", arabic: "لَمْ يَلِدْ وَلَمْ يُولَدْ", transliteration: "লাম ইয়ালিদ ওয়া লাম ইউলাদ।", meaning: "তিনি কাউকে জন্ম দেননি, আর তাঁকেও কেউ জন্ম দেয়নি।", source: "সূরা আল-ইখলাস ১১২:৩" },
-  { id: "a4", file: "112004", arabic: "وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ", transliteration: "ওয়া লাম ইয়াকুল্লাহূ কুফুওয়ান আহাদ।", meaning: "আর তাঁর সমান কেউ নেই।", source: "সূরা আল-ইখলাস ১১২:৪" },
+  { id: "a1", arabic: "قُلْ هُوَ اللَّهُ أَحَدٌ", transliteration: "কুল হুওয়াল্লাহু আহাদ।", meaning: "বলো, তিনি আল্লাহ, এক।", source: "সূরা আল-ইখলাস ১১২:১" },
+  { id: "a2", arabic: "اللَّهُ الصَّمَدُ", transliteration: "আল্লাহুস সামাদ।", meaning: "আল্লাহ কারো মুখাপেক্ষী নন, সবাই তাঁর মুখাপেক্ষী।", source: "সূরা আল-ইখলাস ১১২:২" },
+  { id: "a3", arabic: "لَمْ يَلِدْ وَلَمْ يُولَدْ", transliteration: "লাম ইয়ালিদ ওয়া লাম ইউলাদ।", meaning: "তিনি কাউকে জন্ম দেননি, আর তাঁকেও কেউ জন্ম দেয়নি।", source: "সূরা আল-ইখলাস ১১২:৩" },
+  { id: "a4", arabic: "وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ", transliteration: "ওয়া লাম ইয়াকুল্লাহূ কুফুওয়ান আহাদ।", meaning: "আর তাঁর সমান কেউ নেই।", source: "সূরা আল-ইখলাস ১১২:৪" },
 ];
 
 const kawsar: Ayah[] = [
-  { id: "a1", file: "108001", arabic: "إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ", transliteration: "ইন্না আ'তাইনাকাল কাওসার।", meaning: "নিশ্চয়ই আমি তোমাকে কাওসার দান করেছি।", source: "সূরা আল-কাওসার ১০৮:১" },
-  { id: "a2", file: "108002", arabic: "فَصَلِّ لِرَبِّكَ وَانْحَرْ", transliteration: "ফাসাল্লি লিরাব্বিকা ওয়ানহার।", meaning: "তাই তোমার রবের জন্য সালাত পড়ো ও কুরবানি করো।", source: "সূরা আল-কাওসার ১০৮:২" },
-  { id: "a3", file: "108003", arabic: "إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ", transliteration: "ইন্না শানিআকা হুওয়াল আবতার।", meaning: "নিশ্চয়ই তোমার শত্রুই শিকড়-কাটা।", source: "সূরা আল-কাওসার ১০৮:৩" },
+  { id: "a1", arabic: "إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ", transliteration: "ইন্না আ'তাইনাকাল কাওসার।", meaning: "নিশ্চয়ই আমি তোমাকে কাওসার দান করেছি।", source: "সূরা আল-কাওসার ১০৮:১" },
+  { id: "a2", arabic: "فَصَلِّ لِرَبِّكَ وَانْحَرْ", transliteration: "ফাসাল্লি লিরাব্বিকা ওয়ানহার।", meaning: "তাই তোমার রবের জন্য সালাত পড়ো ও কুরবানি করো।", source: "সূরা আল-কাওসার ১০৮:২" },
+  { id: "a3", arabic: "إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ", transliteration: "ইন্না শানিআকা হুওয়াল আবতার।", meaning: "নিশ্চয়ই তোমার শত্রুই শিকড়-কাটা।", source: "সূরা আল-কাওসার ১০৮:৩" },
 ];
 
 export const surahLessons = [

@@ -9,6 +9,8 @@ import { wordClipId } from "@/lib/word-clips";
 
 vi.mock("@/lib/narration", () => ({
   playNarration: vi.fn(), stopNarration: vi.fn(),
+  // A card with Arabic says its clips, then goes on; the clips are not what these tests check.
+  playSequence: vi.fn((ids: string[], done: () => void) => done()),
   useNarration: () => ({ playingId: null, play: vi.fn(), stop: vi.fn() }),
 }));
 afterEach(() => { cleanup(); vi.clearAllMocks(); });

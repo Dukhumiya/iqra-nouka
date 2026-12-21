@@ -1,5 +1,5 @@
 import { useNarration } from "@/lib/narration";
-import { wordSoundId } from "@/lib/word-clips";
+import { optionSoundIds } from "@/lib/word-clips";
 import { CheckIcon, SpeakerIcon } from "@/components/kid/Icons";
 
 /** The tick on the right answer: a badge on the card's corner, so the word itself never moves. */
@@ -22,11 +22,20 @@ export function CorrectBadge() {
  * The card's bottom corner: a faint speaker says "this card can talk"; while its word is being
  * said, three slow bars move (a still speaker when motion is switched off).
  */
-export function WordSound({ text, hint }: { text: string; hint: boolean }) {
+export function WordSound({
+  text,
+  glyph,
+  hint,
+}: {
+  text: string;
+  /** The card's large writing; Arabic there is said before the name. */
+  glyph?: string | undefined;
+  hint: boolean;
+}) {
   const { playingId } = useNarration();
-  const id = wordSoundId(text);
-  if (!id) return null;
-  if (playingId === id)
+  const ids = optionSoundIds(glyph ? { label: text, glyph } : { label: text });
+  if (!ids.length) return null;
+  if (playingId !== null && ids.includes(playingId))
     return (
       <span aria-hidden data-testid="word-playing" className="absolute bottom-2 right-2">
         <span className="sound-wave text-river">

@@ -2,7 +2,7 @@ import { useState } from "react";
 import type { PlayRound } from "@/games/types";
 import { playNarration } from "@/lib/narration";
 import { correctFeedback, correctFeedbackAudio } from "@/lib/feedback";
-import { speakWord } from "@/lib/word-clips";
+import { speakOption } from "@/lib/word-clips";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/kid/Button";
 import { Card } from "@/components/kid/Card";
@@ -42,13 +42,13 @@ export function PickRound({
     const option = round.options[index];
     if (!option) return;
     if (solved) {
-      speakWord(option.label);
+      speakOption(option);
       return;
     }
     if (wrong.includes(index)) return;
     setPicked(index);
     // Saying the name of a listen-and-find card would give the answer away.
-    if (!find) speakWord(option.label);
+    if (!find) speakOption(option);
   }
 
   function check() {
@@ -60,7 +60,7 @@ export function PickRound({
     if (right) setSolved(true);
     else setWrong((w) => [...w, picked]);
     setPicked(null);
-    if (find) speakWord(option.label, feedback);
+    if (find) speakOption(option, feedback);
     else feedback();
   }
 
@@ -130,7 +130,7 @@ export function PickRound({
                 </span>
                 {!hidden && <span aria-hidden className="w-(--tile)" />}
                 {solved && isAnswer && <CorrectBadge />}
-                <WordSound text={option.label} hint={find ? solved : !solved && !tried} />
+                <WordSound text={option.label} glyph={option.glyph} hint={find ? solved : !solved && !tried} />
               </button>
             </li>
           );

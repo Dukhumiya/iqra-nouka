@@ -52,9 +52,9 @@ export function voiceLevel(): number | null {
   return Math.min(1, Math.sqrt(sum / samples.length) * 5);
 }
 
-/** The Bangla narrator is speaking (a qari's recitation is not Noor's voice). */
+/** The Bangla narrator is speaking (the Arabic voice is not Noor's voice). */
 export function isNarratorClip(id: string | null): boolean {
-  return id !== null && !id.startsWith("qari/");
+  return id !== null && !id.startsWith("ar-");
 }
 
 export function stopNarration(): void {

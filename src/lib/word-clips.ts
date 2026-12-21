@@ -1,11 +1,15 @@
 // One voice clip per answer word, shared by every game: tapping an option lets a child who
 // cannot read yet hear it. Pure except for speakWord, which only plays as the result of a tap.
 import { cleanLine } from "@/lib/narration-lines";
-import { playNarration } from "@/lib/narration";
+import { playNarration, playSequence } from "@/lib/narration";
+import { ARABIC_FOR_WORD, arabicClipId, isArabicOnly } from "@/lib/arabic-clips";
 
 const ARABIC = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
 
-/** Qur'an wording and full duas written in Bangla letters: never spoken by the narrator's AI voice. */
+/**
+ * Qur'an wording and full duas written in Bangla letters: never spoken by the Bangla narrator.
+ * Where the app has their Arabic (ARABIC_FOR_WORD), the Arabic voice says them.
+ */
 // Written exactly as cleanLine leaves them (kept so by test).
 export const NO_AI_VOICE: ReadonlySet<string> = new Set([
   "কুল হুওয়াল্লাহু আহাদ।",
@@ -18,24 +22,13 @@ export const NO_AI_VOICE: ReadonlySet<string> = new Set([
   "সুবহানা রাব্বিয়াল আ'লা",
   "সুবহানা রাব্বিয়াল আযীম",
   "লা হাওলা ওয়ালা কুওয়াতা ইল্লা বিল্লাহ",
-  // The adhan's phrases and the kalima: a qari or muezzin will record them.
+  // The adhan's phrases and the kalima.
   "আশহাদু আল লা ইলাহা ইল্লাল্লাহ",
   "আশহাদু আন্না মুহাম্মাদার রাসুলুল্লাহ",
   "হাইয়া আলাস সালাহ",
   "হাইয়া আলাল ফালাহ",
   "লা ইলাহা ইল্লাল্লাহ",
 ]);
-
-/** Where a qari's recording says exactly that wording, the option plays it instead of staying silent. */
-export const QARI_FOR_WORD: Readonly<Record<string, string>> = {
-  "কুল হুওয়াল্লাহু আহাদ।": "qari/112001",
-  "আল্লাহুস সামাদ।": "qari/112002",
-  "লাম ইয়ালিদ ওয়া লাম ইউলাদ।": "qari/112003",
-  "ওয়া লাম ইয়াকুল্লাহূ কুফুওয়ান আহাদ।": "qari/112004",
-  "ইন্না আ'তাইনাকাল কাওসার।": "qari/108001",
-  "ফাসাল্লি লিরাব্বিকা ওয়ানহার।": "qari/108002",
-  "ইন্না শানিআকা হুওয়াল আবতার।": "qari/108003",
-};
 
 /** The same word in any game is the same clip: "word-" and a 32-bit FNV-1a hash of the cleaned text. */
 export function wordClipId(text: string): string {
@@ -46,15 +39,35 @@ export function wordClipId(text: string): string {
   return `word-${hash.toString(16).padStart(8, "0")}`;
 }
 
-/** False for Arabic script and for wording the narrator must not say. */
+/** True when the Bangla narrator may say it: no Arabic script, no protected wording. */
 export function canVoiceWord(text: string): boolean {
   return !ARABIC.test(text) && !NO_AI_VOICE.has(cleanLine(text));
 }
 
-/** The clip an option plays when tapped: the narrator's word, a qari's recording, or nothing. */
+/** The clip a text plays when tapped: the narrator's word, the Arabic voice, or nothing. */
 export function wordSoundId(text: string): string | null {
+  if (isArabicOnly(text)) return arabicClipId(text);
   if (canVoiceWord(text)) return wordClipId(text);
-  return QARI_FOR_WORD[cleanLine(text)] ?? null;
+  const arabic = ARABIC_FOR_WORD[cleanLine(text)];
+  return arabic ? arabicClipId(arabic) : null;
+}
+
+/** A card with Arabic writing says the Arabic first, then its Bangla name. */
+export function optionSoundIds(option: { label: string; glyph?: string }): string[] {
+  const ids: string[] = [];
+  if (option.glyph && isArabicOnly(option.glyph)) ids.push(arabicClipId(option.glyph));
+  const label = wordSoundId(option.label);
+  if (label && !ids.includes(label)) ids.push(label);
+  return ids;
+}
+
+/** Says a card (see optionSoundIds), then calls `then`; a silent card calls `then` right away. */
+export function speakOption(option: { label: string; glyph?: string }, then?: () => void): void {
+  const ids = optionSoundIds(option);
+  const only = ids[0];
+  if (ids.length > 1) playSequence(ids, () => then?.());
+  else if (only) playNarration(only, then);
+  else then?.();
 }
 
 // How the voice says what the screen writes with digits and signs. A letter the voice cannot

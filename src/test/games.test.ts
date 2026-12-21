@@ -92,11 +92,14 @@ describe("namaz content (Hanafi)", () => {
 });
 
 describe("surah lessons", () => {
-  it("use a qari's recording for every ayah, never a narration clip", () => {
+  it("show every ayah in a citation card, where the Arabic voice says it", () => {
     const surah = findGame("surah");
     expect(surah?.lessons.map((l) => l.steps.length)).toEqual([5, 4]);
     for (const lesson of surah?.lessons ?? []) {
-      for (const step of lesson.steps) expect(step.recitation, step.id).toMatch(/^qari\/\d{6}$/);
+      for (const step of lesson.steps) {
+        expect(step.citation?.arabic, step.id).toMatch(/[\u0600-\u06FF]/);
+        expect("recitation" in step, step.id).toBe(false);
+      }
     }
   });
 });

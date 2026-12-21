@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { ExtraCard, LessonStep } from "@/games/types";
 import { playNarration, stopNarration } from "@/lib/narration";
 import { toBn } from "@/lib/bangla";
+import { arabicClipId, isArabicOnly } from "@/lib/arabic-clips";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/kid/Button";
 import { cardClass } from "@/components/kid/Card";
@@ -52,7 +53,7 @@ export function Learn({
 
       {step && (
         <article className={cardClass("card", "flex flex-col items-center gap-3 text-center")}>
-          {/* The picture says the step's line when tapped (never the recitation). */}
+          {/* The picture says the step's line when tapped. */}
           {step.frames ? (
             <PoseAnimation
               key={step.id}
@@ -97,10 +98,11 @@ export function Learn({
             </p>
           )}
           <ListenButton audio={step.audio} label="শুনি" />
-          {step.citation && <CitationCard citation={step.citation} />}
-          {step.recitation && (
-            <ListenButton audio={step.recitation} label="তিলাওয়াত শোনো" tone="river" />
+          {step.glyph && isArabicOnly(step.glyph) && (
+            <ListenButton audio={arabicClipId(step.glyph)} label="আরবি শুনি" tone="river" />
           )}
+          {step.citation && <CitationCard citation={step.citation} />}
+
         </article>
       )}
 

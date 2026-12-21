@@ -4,7 +4,7 @@
   "style": "Speak in a gentle adult male Bengali voice, with clear standard Bengali pronunciation close to Bangladeshi Bangla. Slow, warm, patient and encouraging like a madrasa ustad teaching a young child. No advertising delivery, no music. Speak only the supplied Bengali words.",
   "expected": 2507,
   "completed": 2507,
-  "milli_credits": 14532,
+  "milli_credits": 14556,
   "clips": [
     {
       "id": "home-salam",
@@ -1978,13 +1978,13 @@
     },
     {
       "id": "ikhlas-start",
-      "fingerprint": "0e8f85790bddc55d33f31bb5f453c825e011282e8a4b2086c968023f41f7b63e",
+      "fingerprint": "c8f712a973b460a5d7ea90e0c597adc0efc148e29f06910ba27215f4a1a8ab7f",
       "model": "google/gemini-3.8-flash-tts",
       "voice": "bn-in-podcaster-1",
-      "job": "speech_0cnsdxf4x98pyt0pa4h42janv1",
-      "milli_credits": 15,
-      "duration": 16.16,
-      "sha256": "faeed420768b868cb6e3e2151a582fbd6bd58cb98ae5d1d652fdca20d4b85770"
+      "job": "speech_5j8xvk0sp08djt83jqbbh7qem1",
+      "milli_credits": 13,
+      "duration": 13.76,
+      "sha256": "2eb990749626cee9ba71fbe60ff26b84edbb431a73c8d34a263a1513d2bef81d"
     },
     {
       "id": "ikhlas-s-bismillah",
@@ -2128,13 +2128,13 @@
     },
     {
       "id": "kawsar-start",
-      "fingerprint": "30bc52b185a5bfe24040b7d90203591e6ab09ddf1ab44ee94818db81f7a62f15",
+      "fingerprint": "3838a700abc3dfa2223eed840d3b0a267bb4fbe80c816af1e607c0df0f936340",
       "model": "google/gemini-3.8-flash-tts",
       "voice": "bn-in-podcaster-1",
-      "job": "speech_0f1vq3rzk183j9ph9z8cqx5fxt",
+      "job": "speech_5kjsvkr30j95b9w8skyzxr4ekm",
       "milli_credits": 11,
-      "duration": 12.28,
-      "sha256": "619aa0acc9a1d9a977dd9f56a2ddb2df8856e5f22eb4372810465bdc05c2e74a"
+      "duration": 12.24,
+      "sha256": "7f2a46c5c80d14b7538de8b87af681314179d89c9cac825a89dc161d4bfee3ab"
     },
     {
       "id": "kawsar-s-bismillah",

@@ -9,11 +9,11 @@ import { GAMES, findGame } from "@/games/registry";
 import type { PlayRound } from "@/games/types";
 import { clipsForGame } from "@/lib/audio-packs";
 import { correctFeedback, gentleFeedback } from "@/lib/feedback";
-import { playNarration } from "@/lib/narration";
+import { arabicClipId } from "@/lib/arabic-clips";
+import { playNarration, playSequence } from "@/lib/narration";
 import { cleanLine, lessonWordLines, lessonWordTexts } from "@/lib/narration-lines";
 import {
   NO_AI_VOICE,
-  QARI_FOR_WORD,
   SPOKEN_AS,
   canVoiceWord,
   speakWord,
@@ -24,6 +24,7 @@ import {
 
 vi.mock("@/lib/narration", () => ({
   playNarration: vi.fn(),
+  playSequence: vi.fn(),
   stopNarration: vi.fn(),
   useNarration: () => ({ playingId: null, play: vi.fn(), stop: vi.fn() }),
 }));
@@ -55,7 +56,7 @@ describe("one clip per answer word", () => {
     expect(wordClipId("সূর্য")).not.toBe(wordClipId("মানুষ"));
   });
 
-  it("never voices Arabic script, Qur'an wording or a full dua", () => {
+  it("never gives Arabic script, Qur'an wording or a full dua to the Bangla narrator", () => {
     expect(canVoiceWord("আল্লাহ")).toBe(true);
     expect(canVoiceWord("আলহামদুলিল্লাহ")).toBe(true);
     expect(canVoiceWord("আর-রহিম")).toBe(true);
@@ -65,23 +66,21 @@ describe("one clip per answer word", () => {
       expect(cleanLine(text), text).toBe(text);
       expect(canVoiceWord(text), text).toBe(false);
     }
-    for (const [text, clip] of Object.entries(QARI_FOR_WORD)) {
-      expect(NO_AI_VOICE.has(text), text).toBe(true);
-      expect(clip).toMatch(/^qari\//);
-      expect(existsSync(resolve(`public/audio/${clip}.mp3`)), clip).toBe(true);
-      expect(wordSoundId(text)).toBe(clip);
-    }
+    // No Arabic of these two is written in the app, so they stay silent.
     expect(wordSoundId("সুবহানা রাব্বিয়াল আ'লা")).toBeNull();
+    expect(wordSoundId("সুবহানা রাব্বিয়াল আযীম")).toBeNull();
   });
 
-  it("plays the word, a qari's recording of that wording, or nothing", () => {
+  it("plays the narrator's word, the Arabic voice, or nothing", () => {
     const then = vi.fn();
     speakWord("মানুষ", then);
     expect(playNarration).toHaveBeenLastCalledWith(wordClipId("মানুষ"), then);
     speakWord("কুল হুওয়াল্লাহু আহাদ।");
-    expect(playNarration).toHaveBeenLastCalledWith("qari/112001", undefined);
-    vi.mocked(playNarration).mockClear();
+    expect(playNarration).toHaveBeenLastCalledWith(arabicClipId("قُلْ هُوَ اللَّهُ أَحَدٌ"), undefined);
     speakWord("٣", then);
+    expect(playNarration).toHaveBeenLastCalledWith(arabicClipId("٣"), then);
+    vi.mocked(playNarration).mockClear();
+    speakWord("সুবহানা রাব্বিয়াল আ'লা", then);
     expect(playNarration).not.toHaveBeenCalled();
     expect(then).toHaveBeenCalledTimes(1);
   });
@@ -229,16 +228,20 @@ describe("pick cards: tap to hear, then যাচাই", () => {
     expect(playNarration).not.toHaveBeenCalled();
 
     fireEvent.click(screen.getByRole("button", { name: "যাচাই করি" }));
-    // The card says its own name first; the praise follows when that clip ends.
-    expect(played()).toEqual([wordClipId(answer.label)]);
-    const then = vi.mocked(playNarration).mock.calls[0]?.[1];
+    // The card says its Arabic, then its own name; the praise follows when those clips end.
+    expect(playNarration).not.toHaveBeenCalled();
+    const [ids, then] = vi.mocked(playSequence).mock.calls[0] ?? [];
+    expect(ids).toEqual([arabicClipId(answer.glyph!), wordClipId(answer.label)]);
     then?.();
     expect(playNarration).toHaveBeenLastCalledWith(correctFeedback(round.explain).audio);
 
     const otherIndex = (round.answerIndex + 1) % cards.length;
     expect(cards[otherIndex]).toBeEnabled();
     fireEvent.click(cards[otherIndex]!);
-    expect(played().at(-1)).toBe(wordClipId(round.options[otherIndex]!.label));
+    expect(vi.mocked(playSequence).mock.calls.at(-1)?.[0]).toEqual([
+      arabicClipId(round.options[otherIndex]!.glyph!),
+      wordClipId(round.options[otherIndex]!.label),
+    ]);
     expect(screen.getAllByTestId("word-hint")).toHaveLength(round.options.length);
   });
 });
