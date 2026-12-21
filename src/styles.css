@@ -559,3 +559,25 @@
 .category-card-line { border: 1px solid var(--category-line); }
 .category-label { background: var(--category-tint); color: var(--category-heading); border: 1px solid var(--category-line); }
 .category-divider { border-color: var(--category-line); }
+.category-tint { background: var(--category-tint); }
+.category-bar { background: var(--category-banner); }
+/* Numbered steps: small river circles with Bangla digits. */
+.step-list { counter-reset: step; list-style: none; }
+.step-list > li { counter-increment: step; position: relative; padding-left: 2.5rem; }
+.step-list > li::before {
+  content: counter(step, bengali);
+  position: absolute;
+  left: 0;
+  top: 0.05rem;
+  display: flex;
+  width: 1.75rem;
+  height: 1.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: var(--river);
+  color: var(--primary-foreground);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1;
+}

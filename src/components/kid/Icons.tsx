@@ -221,6 +221,87 @@ export function GuardianIcon(props: IconProps) {
   );
 }
 
+/** Points down; a section that opens turns it over. */
+export function ChevronIcon(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <path
+        d="M5.5 9l6.5 6.5L18.5 9"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="3.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+/** Settings: two sliders. */
+export function SlidersIcon(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <rect x="3" y="6.4" width="18" height="2.6" rx="1.3" />
+      <rect x="3" y="15" width="18" height="2.6" rx="1.3" />
+      <circle cx="15.5" cy="7.7" r="3.4" />
+      <circle cx="8.5" cy="16.3" r="3.4" />
+    </svg>
+  );
+}
+
+/** Kept on the phone: an arrow coming down into a tray. */
+export function SaveIcon(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M10.4 4.1a1.6 1.6 0 0 1 3.2 0v6.6l1.9-1.9a1.6 1.6 0 0 1 2.3 2.3l-4.7 4.6a1.6 1.6 0 0 1-2.2 0l-4.7-4.6a1.6 1.6 0 0 1 2.3-2.3l1.9 1.9Z" />
+      <rect x="3.5" y="18" width="17" height="3.2" rx="1.6" />
+    </svg>
+  );
+}
+
+export function PhoneIcon(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <path
+        fillRule="evenodd"
+        d="M8.5 2h7A2.5 2.5 0 0 1 18 4.5v15a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 6 19.500v-15A2.500 2.500 0 0 1 8.500 2Zm0 2.600v12.400h7V4.600Zm3.500 13.700a1.200 1.200 0 1 0 0 2.400 1.200 1.200 0 0 0 0-2.400Z"
+      />
+    </svg>
+  );
+}
+
+export function InfoIcon(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <path
+        fillRule="evenodd"
+        d="M12 2.500a9.500 9.500 0 1 0 0 19 9.500 9.500 0 0 0 0-19Zm0 4a1.500 1.500 0 1 1 0 3 1.500 1.500 0 0 1 0-3Zm-1.400 5.200a1.400 1.400 0 0 1 2.800 0v5a1.400 1.400 0 0 1-2.800 0Z"
+      />
+    </svg>
+  );
+}
+
+/** A page of writing. */
+export function PageIcon(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <path
+        fillRule="evenodd"
+        d="M7 2.500h10A2.500 2.500 0 0 1 19.500 5v14a2.500 2.500 0 0 1-2.500 2.500H7A2.500 2.500 0 0 1 4.500 19V5A2.500 2.500 0 0 1 7 2.500Zm1.700 4.800a1.100 1.100 0 0 0 0 2.200h6.600a1.100 1.100 0 0 0 0-2.200Zm0 3.900a1.100 1.100 0 0 0 0 2.200h6.600a1.100 1.100 0 0 0 0-2.200Zm0 3.900a1.100 1.100 0 0 0 0 2.200h3.600a1.100 1.100 0 0 0 0-2.200Z"
+      />
+    </svg>
+  );
+}
+
+export function TrashIcon(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M9.500 2.500h5a1.500 1.500 0 0 1 1.500 1.500v1h3.200a1.300 1.300 0 0 1 0 2.600H4.800a1.300 1.300 0 0 1 0-2.600H8V4a1.500 1.500 0 0 1 1.500-1.500Z" />
+      <path d="M6 9.300h12l-.8 10.100a2.300 2.300 0 0 1-2.300 2.100H9.100a2.300 2.300 0 0 1-2.300-2.100Z" />
+    </svg>
+  );
+}
+
 /** The app's mark: a golden boat and a sliver of moon on river green. */
 export function LogoMark({ className }: { className?: string }) {
   return (

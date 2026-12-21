@@ -2,7 +2,9 @@ import { useEffect, useState } from "react";
 import { SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { Button } from "./Button";
-import { MenuDotsIcon, ShareIcon } from "./Icons";
+import { CardHeading } from "./CardHeading";
+import { MenuDotsIcon, PhoneIcon, ShareIcon } from "./Icons";
+import { SegmentTick, segmentClass, segmentTrack } from "./Segmented";
 
 type InstallPrompt = Event & {
   prompt: () => Promise<void>;
@@ -80,9 +82,9 @@ export function InstallApp() {
   return (
     <section
       aria-label="অ্যাপ ইনস্টল"
-      className="flex flex-col gap-3 rounded-card bg-card p-5 shadow-soft"
+      className="flex flex-col gap-3 rounded-card bg-card p-5 text-ink shadow-soft"
     >
-      <h2 className="text-xl font-bold">অভিভাবকের জন্য: মোবাইলে রাখুন</h2>
+      <CardHeading icon={PhoneIcon}>অভিভাবকের জন্য: মোবাইলে রাখুন</CardHeading>
       <p className="type-body text-soft-ink">
         হোম স্ক্রিনে "{SITE.nameBn}" আইকন থেকে খুলতে পারবেন। {hasSW ? "একবার ইন্টারনেটে খুললে পরে ইন্টারনেট ছাড়াও চলবে।" : "ইন্টারনেট লাগবে।"}
       </p>
@@ -94,7 +96,7 @@ export function InstallApp() {
       ) : (
         <>
           <h3 className="type-body font-bold">ইনস্টল করার নিয়ম</h3>
-          <div role="tablist" aria-label="কোন ফোন" className="grid grid-cols-2 gap-2">
+          <div role="tablist" aria-label="কোন ফোন" className={cn(segmentTrack, "grid-cols-2")}>
             {DEVICES.map((item) => (
               <button
                 key={item.id}
@@ -104,13 +106,9 @@ export function InstallApp() {
                 aria-selected={device === item.id}
                 aria-controls="install-steps"
                 onClick={() => setDevice(item.id)}
-                className={cn(
-                  "min-h-16 rounded-button border-2 px-2 type-body font-bold leading-snug focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-ring/40",
-                  device === item.id
-                    ? "border-river bg-river-light text-river-deep"
-                    : "border-sand-deep bg-card text-ink",
-                )}
+                className={segmentClass(device === item.id, "type-body font-bold")}
               >
+                <SegmentTick selected={device === item.id} />
                 {item.label}
               </button>
             ))}
@@ -119,7 +117,7 @@ export function InstallApp() {
             id="install-steps"
             role="tabpanel"
             aria-labelledby={`install-tab-${device}`}
-            className="flex list-decimal flex-col gap-2 rounded-button bg-sand py-4 pl-10 pr-4 type-body marker:font-bold marker:text-river-deep"
+            className="step-list flex flex-col gap-3 rounded-button bg-sand p-4 type-body"
           >
             {device === "android" ? (
               <>

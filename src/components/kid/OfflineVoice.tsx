@@ -17,7 +17,8 @@ import { updateSettings } from "@/lib/settings";
 import { Button } from "./Button";
 import { Card } from "./Card";
 import { CategoryLabel } from "./CategoryLabel";
-import { CheckIcon } from "./Icons";
+import { CardHeading } from "./CardHeading";
+import { CheckIcon, SaveIcon } from "./Icons";
 import { ProgressBeads } from "./ProgressBeads";
 
 const NO_ROOM = "ফোনে জায়গা কম। কিছু জায়গা খালি করে আবার চেষ্টা করুন।";
@@ -70,10 +71,10 @@ export function OfflineVoice({ pagesReady }: { pagesReady: boolean }) {
       className="flex flex-col gap-3"
       data-testid="offline-voice"
     >
-      <h2 id="offline-voice" className="text-xl font-bold">
+      <CardHeading id="offline-voice" icon={SaveIcon}>
         ইন্টারনেট ছাড়া খেলা
-      </h2>
-      <ul className="flex flex-col gap-1 type-body" role="status">
+      </CardHeading>
+      <ul className="flex flex-col gap-1 rounded-button bg-sand p-3 type-body" role="status">
         <li>
           অ্যাপের পাতা: <strong>{pagesReady ? "জমা আছে" : "এখনো জমা হয়নি"}</strong>
         </li>
@@ -87,7 +88,7 @@ export function OfflineVoice({ pagesReady }: { pagesReady: boolean }) {
         {used !== null && <li>ফোনে ব্যবহৃত জায়গা: প্রায় {formatMB(used)}</li>}
       </ul>
       {!available && (
-        <p className="rounded-button bg-sand p-3 type-small text-soft-ink">
+        <p className="type-small text-soft-ink">
           প্রকাশিত অ্যাপটি একবার ইন্টারনেট চালু রেখে খুললে এখান থেকে কণ্ঠ জমানো যাবে।
         </p>
       )}
