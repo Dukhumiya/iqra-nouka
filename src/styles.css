@@ -402,7 +402,7 @@
 }
 @keyframes river-ripple {
   0% { stroke-dashoffset: 0; }
-  100% { stroke-dashoffset: -64; }
+  100% { stroke-dashoffset: -48; }
 }
 @utility animate-kid-hop {
   animation: kid-hop 0.6s ease-out both;
@@ -428,7 +428,164 @@
 /* The lantern's light: lit on the open tab and on the collection card, dark otherwise. */
 .lantern-glow { opacity: 0; }
 [aria-current="page"] .lantern-glow, .lantern-lit .lantern-glow { animation: lantern-glow 3.2s ease-in-out infinite; opacity: 0.7; }
-.river-ripple { stroke-dasharray: 10 22; animation: river-ripple 5s linear infinite; }
+/* Glints on the water: short bright dashes far apart, drifting at the river's old pace. */
+.river-ripple { stroke-dasharray: 4 20; animation: river-ripple 3.75s linear infinite; }
+
+/*
+ * Game icons on the river map: one small movement each, then a long rest (6s, moving for the first 1.2s).
+ * A landing's --gi-delay makes the icons take turns; they run only while their landing is on screen.
+ * Each motion has a second copy (-once) that a touch or hover plays straight away.
+ */
+.gi {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: var(--gi-name) 6s ease-in-out calc(var(--gi-delay, 0s) + var(--gi-step, 0s)) infinite;
+  animation-play-state: paused;
+}
+[data-awake] .gi { animation-play-state: running; }
+.gi-now .gi { animation: var(--gi-once) 1.2s ease-in-out var(--gi-step, 0s) 1; }
+.gi-drip { --gi-name: gi-drip; --gi-once: gi-drip-once; }
+.gi-drip[data-part="ripple"] { --gi-name: gi-ripple; --gi-once: gi-ripple-once; opacity: 0; }
+.gi-steam { --gi-name: gi-steam; --gi-once: gi-steam-once; }
+.gi-twinkle { --gi-name: gi-twinkle; --gi-once: gi-twinkle-once; }
+.gi-sway { --gi-name: gi-sway; --gi-once: gi-sway-once; }
+.gi-swing { --gi-name: gi-swing; --gi-once: gi-swing-once; }
+.gi-glow { --gi-name: gi-glow; --gi-once: gi-glow-once; }
+.gi-rise { --gi-name: gi-rise; --gi-once: gi-rise-once; }
+.gi-rise[data-part="rays"] { --gi-name: gi-rays; --gi-once: gi-rays-once; }
+.gi-drop-in { --gi-name: gi-drop-in; --gi-once: gi-drop-in-once; }
+.gi-float { --gi-name: gi-float; --gi-once: gi-float-once; }
+.gi-peek { --gi-name: gi-peek; --gi-once: gi-peek-once; }
+.gi-flutter { --gi-name: gi-flutter; --gi-once: gi-flutter-once; }
+
+@keyframes gi-drip {
+  0%, 20%, 100% { transform: none; }
+  8% { transform: translateY(3px) scale(1.06, 0.88); }
+  14% { transform: translateY(0) scale(0.98, 1.04); }
+}
+@keyframes gi-drip-once {
+  0%, 100% { transform: none; }
+  40% { transform: translateY(3px) scale(1.06, 0.88); }
+  70% { transform: translateY(0) scale(0.98, 1.04); }
+}
+@keyframes gi-ripple {
+  0%, 6% { transform: scale(0.4); opacity: 0; }
+  12% { transform: scale(1); opacity: 0.8; }
+  20%, 100% { transform: scale(1.5); opacity: 0; }
+}
+@keyframes gi-ripple-once {
+  0%, 30% { transform: scale(0.4); opacity: 0; }
+  60% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+@keyframes gi-steam {
+  0% { transform: none; opacity: 1; }
+  14% { transform: translateY(-6px); opacity: 0; }
+  14.2% { transform: none; opacity: 0; }
+  20%, 100% { transform: none; opacity: 1; }
+}
+@keyframes gi-steam-once {
+  0% { transform: none; opacity: 1; }
+  70% { transform: translateY(-6px); opacity: 0; }
+  71% { transform: none; opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes gi-twinkle {
+  0%, 20%, 100% { transform: scale(1); opacity: 1; }
+  6% { transform: scale(0.85); opacity: 0.7; }
+  13% { transform: scale(1.12); opacity: 1; }
+}
+@keyframes gi-twinkle-once {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  30% { transform: scale(0.85); opacity: 0.7; }
+  65% { transform: scale(1.12); opacity: 1; }
+}
+@keyframes gi-sway {
+  0%, 20%, 100% { transform: rotate(0deg); }
+  5% { transform: rotate(var(--gi-turn, 6deg)); }
+  13% { transform: rotate(calc(var(--gi-turn, 6deg) * -1)); }
+}
+@keyframes gi-sway-once {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(var(--gi-turn, 6deg)); }
+  65% { transform: rotate(calc(var(--gi-turn, 6deg) * -1)); }
+}
+@keyframes gi-swing {
+  0%, 20%, 100% { transform: rotate(0deg); }
+  4% { transform: rotate(14deg); }
+  9% { transform: rotate(-10deg); }
+  13% { transform: rotate(5deg); }
+  17% { transform: rotate(-2deg); }
+}
+@keyframes gi-swing-once {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(14deg); }
+  45% { transform: rotate(-10deg); }
+  65% { transform: rotate(5deg); }
+  85% { transform: rotate(-2deg); }
+}
+@keyframes gi-glow {
+  0%, 20%, 100% { opacity: 1; }
+  8% { opacity: 0.55; }
+}
+@keyframes gi-glow-once {
+  0%, 100% { opacity: 1; }
+  40% { opacity: 0.55; }
+}
+@keyframes gi-rise {
+  0%, 20%, 100% { transform: none; }
+  10% { transform: translateY(-3px); }
+}
+@keyframes gi-rise-once {
+  0%, 100% { transform: none; }
+  50% { transform: translateY(-3px); }
+}
+@keyframes gi-rays {
+  0%, 20%, 100% { transform: rotate(0deg); }
+  10% { transform: rotate(8deg); }
+}
+@keyframes gi-rays-once {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(8deg); }
+}
+@keyframes gi-drop-in {
+  0% { transform: none; opacity: 1; }
+  12% { transform: translateY(5px); opacity: 0; }
+  12.2% { transform: none; opacity: 0; }
+  20%, 100% { transform: none; opacity: 1; }
+}
+@keyframes gi-drop-in-once {
+  0% { transform: none; opacity: 1; }
+  60% { transform: translateY(5px); opacity: 0; }
+  61% { transform: none; opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes gi-float {
+  0%, 20%, 100% { transform: none; }
+  10% { transform: translateY(-2px); }
+}
+@keyframes gi-float-once {
+  0%, 100% { transform: none; }
+  50% { transform: translateY(-2px); }
+}
+@keyframes gi-peek {
+  0%, 20%, 100% { transform: none; }
+  7% { transform: translateY(7px); }
+  14% { transform: translateY(-1.5px); }
+}
+@keyframes gi-peek-once {
+  0%, 100% { transform: none; }
+  35% { transform: translateY(7px); }
+  70% { transform: translateY(-1.5px); }
+}
+@keyframes gi-flutter {
+  0%, 20%, 100% { transform: none; }
+  10% { transform: translateY(-2px) rotate(-3deg); }
+}
+@keyframes gi-flutter-once {
+  0%, 100% { transform: none; }
+  50% { transform: translateY(-2px) rotate(-3deg); }
+}
 
 /* Free play: a turned card, a lifted cover and the cells the boat can reach. Soft, short, never flashing. */
 @keyframes card-turn {

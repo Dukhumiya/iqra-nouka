@@ -1,4 +1,6 @@
 import { Link } from "@tanstack/react-router";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { prefersCalm } from "@/lib/settings";
 import { speakWord } from "@/lib/word-clips";
 import noor from "@/assets/noor.webp";
 import type { GameMeta } from "@/games/types";
@@ -64,12 +66,79 @@ function RiverStroke({ d, ripple = d }: { d: string; ripple?: string }) {
         d={ripple}
         fill="none"
         className="river-ripple stroke-card"
-        strokeWidth="3"
+        strokeWidth="2.5"
         strokeLinecap="round"
+        strokeDasharray="4 20"
         vectorEffect="non-scaling-stroke"
-        opacity=".9"
+        opacity=".75"
       />
     </>
+  );
+}
+
+/** One watcher for every landing on the map: an icon moves only while its landing is on screen. */
+let landingWatch: IntersectionObserver | undefined;
+
+function watchLanding(landing: Element): () => void {
+  if (typeof IntersectionObserver === "undefined") {
+    landing.setAttribute("data-awake", "");
+    return () => {};
+  }
+  landingWatch ??= new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) entry.target.toggleAttribute("data-awake", entry.isIntersecting);
+    },
+    { rootMargin: "100px" },
+  );
+  landingWatch.observe(landing);
+  return () => landingWatch?.unobserve(landing);
+}
+
+/** Seconds a landing's icon waits, so the icons on the map take turns. */
+export function landingDelay(index: number): number {
+  return Math.round(((index * 0.7) % 6) * 10) / 10;
+}
+
+/** A game's place on the river. A touch or a hovering mouse plays its icon's movement once, at once. */
+function Landing({
+  index,
+  today,
+  children,
+}: {
+  index: number;
+  today: boolean;
+  children: ReactNode;
+}) {
+  const ref = useRef<HTMLLIElement>(null);
+  const left = useRef(0);
+  useEffect(() => (ref.current ? watchLanding(ref.current) : undefined), []);
+  const playNow = () => {
+    const landing = ref.current;
+    if (!landing || landing.classList.contains("gi-now") || prefersCalm()) return;
+    left.current = landing.querySelectorAll(".gi").length;
+    if (left.current > 0) landing.classList.add("gi-now");
+  };
+  const rest = () => ref.current?.classList.remove("gi-now");
+  return (
+    <li
+      ref={ref}
+      className="relative"
+      style={{ height: ROW, "--gi-delay": `${landingDelay(index)}s` } as CSSProperties}
+      data-today={today}
+      data-landing
+      onPointerDown={playNow}
+      onPointerEnter={(event) => {
+        if (event.pointerType === "mouse") playNow();
+      }}
+      onPointerLeave={rest}
+      onAnimationEnd={(event) => {
+        if (!event.animationName.endsWith("-once")) return;
+        left.current -= 1;
+        if (left.current <= 0) rest();
+      }}
+    >
+      {children}
+    </li>
   );
 }
 
@@ -117,12 +186,15 @@ export function Island({
   progress,
   todayId,
   category,
+  firstIndex = 0,
 }: {
   title: string;
   games: GameMeta[];
   progress: Progress;
   todayId: string | undefined;
   category?: Category;
+  /** How many landings the islands above this one hold; keeps the icons' turns going down the map. */
+  firstIndex?: number;
 }) {
   const headingId = `island-${games[0]?.id ?? "x"}`;
   const appearance =
@@ -179,7 +251,7 @@ export function Island({
                   }
                   data-done={stars > 0}
                 >
-                  <GameIcon id={game.id} className="size-14" />
+                  <GameIcon id={game.id} className="size-14" animated />
                 </span>
                 <span className="category-card-line flex min-w-0 flex-1 flex-col items-center gap-1 rounded-button bg-card px-2 py-2 text-center shadow-soft">
                   <span className="type-body font-bold leading-snug text-ink">{game.title}</span>
@@ -189,7 +261,7 @@ export function Island({
             );
             const row = cn("flex h-full items-center gap-2 px-3", !left && "flex-row-reverse");
             return (
-              <li key={game.id} className="relative" style={{ height: ROW }} data-today={today}>
+              <Landing key={game.id} index={firstIndex + i} today={today}>
                 <Link
                   to="/games/$gameId"
                   params={{ gameId: game.id }}
@@ -202,7 +274,7 @@ export function Island({
                   {body}
                 </Link>
                 {today && <NoorBoat />}
-              </li>
+              </Landing>
             );
           })}
         </ul>

@@ -122,7 +122,7 @@ function Index() {
 
         {/* The river runs on between the islands and down into the water at the foot of the page. */}
         <div className="relative flex flex-col pt-6">
-          {islandsOf(GAMES).map((island, index) => (
+          {islandsOf(GAMES).map((island, index, islands) => (
             <div key={island.title}>
               {index > 0 && <RiverJoin />}
               <Island
@@ -131,6 +131,9 @@ function Index() {
                 games={island.games}
                 progress={progress}
                 todayId={lesson?.id}
+                firstIndex={islands
+                  .slice(0, index)
+                  .reduce((n, before) => n + before.games.length, 0)}
               />
             </div>
           ))}

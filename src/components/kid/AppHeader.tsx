@@ -12,7 +12,7 @@ export function AppHeader() {
   const { progress, ready } = useProgress();
   const { totalStars } = collectionOf(GAMES, progress);
   return (
-    <header className="sticky top-0 z-30 border-b-2 border-sand-deep bg-card/95">
+    <header className="sticky top-0 z-30 border-b-2 border-sand-deep bg-card shadow-[0_6px_16px_-12px_var(--ink)]">
       <div className="mx-auto grid w-full max-w-md grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-2 px-4 py-2">
         <Link
           to="/"
