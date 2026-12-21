@@ -57,4 +57,4 @@ use the editor.
 - A card's `glyph` is drawn as Arabic (Amiri, right to left, pen strokes) only when it holds Arabic script; any other glyph is Bangla writing sized by `banglaFit` (`src/lib/bangla.ts`). Why: Bangla letters, digits and sums share cards.
 - Free-play rounds (match, colour, maze, find) cannot be failed: finishing gives full points; no timer, no try counter. Why: pressure-free play.
 - Category presentation data (`src/games/categories.ts`) supplies a rotating `theme` for shared CSS and category labels, never changing groups or progress. Why: one colour family per category.
-- Whatever a child taps speaks: one clip per word (`src/lib/word-clips.ts`, `app-words.ts`); Arabic script and `NO_AI_VOICE` texts are never recorded. In quiz and pick a tap selects, "যাচাই করি" answers. Why: non-readers hear it.
+- Whatever a child taps speaks: one clip per word (`src/lib/word-clips.ts`, `app-words.ts`); Arabic script and `NO_AI_VOICE` texts are never recorded. In quiz and pick a tap selects, "যাচাই করি" answers. Why: non-readers hear.
